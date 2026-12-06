@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Risorse · Frequenze</title>
+<meta name="description" content="Il design system di ogni storia di Frequenze: palette, tipografia, texture e regole dei grafici.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;800&family=IBM+Plex+Mono:wght@400;600&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0e0c;--panel:#171512;--cream:#efe6d2;--dim:#8d8574;--amber:#ffb347;--line:#2b2822}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--cream);font:18px/1.62 'Fraunces',Georgia,serif}
+a{color:var(--cream)}
+a:hover{color:var(--amber)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:18px 28px}
+.top nav{display:flex;gap:8px;flex-wrap:wrap}
+.back,.top nav a{font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid var(--line);padding:10px 12px}
+.top nav a[aria-current]{border-color:var(--amber);color:var(--amber)}
+.back:hover,.back:focus-visible,.top nav a:hover,.top nav a:focus-visible{border-color:var(--amber);color:var(--amber);outline:none}
+main{max-width:900px;margin:0 auto;padding:30px 28px 80px}
+h1{margin:0 0 6px;font:800 clamp(48px,7vw,96px)/.9 'Big Shoulders Display',sans-serif;text-transform:uppercase}
+.kick{font:13px 'IBM Plex Mono',monospace;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin:0 0 24px}
+p{margin:0 0 1em;max-width:62ch}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:14px 1fr auto;align-items:center;gap:16px;padding:20px 4px}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+summary .dot{width:14px;height:14px;border-radius:50%;background:var(--c)}
+summary b{font:800 30px/1 'Big Shoulders Display',sans-serif;text-transform:uppercase;letter-spacing:.02em}
+summary small{display:block;font:12px 'IBM Plex Mono',monospace;color:var(--dim);letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
+summary::after{content:'+';font:400 28px/1 'IBM Plex Mono',monospace;color:var(--dim);grid-column:3;grid-row:1}
+details[open] summary::after{content:'–';color:var(--amber)}
+.body{padding:0 4px 28px 34px}
+.src{margin:0 0 18px;padding-left:22px;font-size:16px}
+.src li{margin:0 0 10px}
+.src li::marker{font:600 12px 'IBM Plex Mono',monospace;color:var(--dim)}
+.note{font:13px/1.55 'IBM Plex Mono',monospace;color:var(--dim);max-width:70ch}
+.go{display:inline-block;font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:1px solid var(--c,var(--amber));color:var(--c,var(--amber));padding:9px 12px;margin-top:4px}
+h3{font:600 12px 'IBM Plex Mono',monospace;color:var(--amber);letter-spacing:.12em;text-transform:uppercase;margin:24px 0 10px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.sw div{border:1px solid var(--line);font:12px/1.35 'IBM Plex Mono',monospace}
+.sw i{display:block;height:46px;background:var(--v)}
+.sw span{display:block;padding:7px 8px}
+.sw span em{font-style:normal;color:var(--dim);display:block}
+.ty{display:grid;gap:10px}
+.ty div{border-left:2px solid var(--line);padding:2px 0 2px 12px;font-size:16px}
+.ty div span{font:12px 'IBM Plex Mono',monospace;color:var(--dim);display:block}
+ul.sg{margin:0;padding-left:20px;font-size:16px}
+ul.sg li{margin:0 0 8px}
+@media (max-width:600px){.top{padding:14px 16px}main{padding:20px 16px 60px}.body{padding-left:4px}summary b{font-size:26px}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bebas+Neue&family=DM+Serif+Display&family=Source+Serif+4:opsz,wght@8..60,400&family=Newsreader:opsz,wght@6..72,400&family=DM+Sans:opsz,wght@9..40,400&family=Fraunces:opsz,wght@9..144,900&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="top"><a class="back" href="../">← Atlante</a><nav aria-label="Pagine"><a href="../fonti/">Fonti</a><a href="../risorse/" aria-current="page">Risorse</a><a href="../chi-sono/">Chi sono</a></nav></div>
+<main>
+
+<h1>Risorse</h1>
+<p class="kick">Come sono fatte le storie</p>
+<p>Ogni storia di Frequenze ha una sua identità visiva, pensata per il genere che racconta: una fanzine fotocopiata per il grunge, un 45 giri ad acquerello per i Beatles. Qui trovi il design system di ognuna: colori, caratteri, texture e le regole che seguono i grafici.</p>
+<p>Tutti i font sono gratuiti su Google Fonts e tutte le illustrazioni sono disegnate nel codice, senza foto né copertine.</p>
+
+<details style="--c:#d9603f">
+ <summary><i class="dot"></i><span><b>Rumore di fondo</b><small>Fanzine fotocopiata, 1992</small></span></summary>
+ <div class="body">
+  <p>Una fanzine trovata su un tavolo bagnato nel 1992: fogli strappati e incollati col nastro, titoli fatti di lettere ritagliate, un solo colore spot. Capitoli chiari (foglio) e scuri (asfalto) si alternano lungo lo scroll.</p>
+  <h3>Superfici e colore spot</h3>
+  <div class="sw"><div><i style="--v:#e9e6df"></i><span>Foglio<em>#e9e6df</em></span></div><div><i style="--v:#141414"></i><span>Asfalto<em>#141414</em></span></div><div><i style="--v:#fffdf8"></i><span>Carta grafici<em>#fffdf8</em></span></div><div><i style="--v:#5d5a54"></i><span>Didascalie<em>#5d5a54</em></span></div><div><i style="--v:#b5381f"></i><span>Ruggine (spot)<em>#b5381f</em></span></div><div><i style="--v:rgba(226,214,160,.62)"></i><span>Nastro<em>rgba(226,214,160,.62)</em></span></div></div>
+  <h3>Un colore per band, sempre lo stesso</h3>
+  <div class="sw"><div><i style="--v:#b5381f"></i><span>Nirvana<em>#b5381f</em></span></div><div><i style="--v:#5b6b3a"></i><span>Pearl Jam<em>#5b6b3a</em></span></div><div><i style="--v:#2c4a8c"></i><span>Soundgarden<em>#2c4a8c</em></span></div><div><i style="--v:#e3d14a"></i><span>Alice in Chains<em>#e3d14a</em></span></div><div><i style="--v:#6b3d7a"></i><span>Mudhoney / Sub Pop<em>#6b3d7a</em></span></div><div><i style="--v:#c08a2b"></i><span>Mother Love Bone<em>#c08a2b</em></span></div></div>
+  <h3>Tipografia</h3>
+  <div class="ty"><div style="font-family:'Archivo Black',sans-serif">TITOLI A RITAGLI<span>Archivo Black + DM Serif Display + Bebas Neue mescolati</span></div><div style="font-family:'DM Serif Display',serif">Superunknown raggiunge Nevermind<span>DM Serif Display · titoli dei grafici e citazioni</span></div><div style="font-family:'Bebas Neue',sans-serif">SUB POP · 1988<span>Bebas Neue · logotipo, schede, nomi</span></div><div style="font-family:'Source Serif 4',serif">Il rumore di fondo di una città piovosa…<span>Source Serif 4 · testo</span></div><div style="font-family:'IBM Plex Mono',monospace">track 05 · 1991<span>IBM Plex Mono · dati, assi, etichette</span></div></div>
+  <h3>Texture e segni</h3>
+  <ul class="sg"><li>Grana frattale fissa su tutta la pagina e filtro «xerox» sulle illustrazioni</li><li>Retino a tre densità, usato anche per le aree senza dati</li><li>Bordi strappati, nastro adesivo, ombre dure come ritagli incollati, angoli sempre vivi</li><li>Pioggia in sottofondo che cambia intensità a ogni capitolo; flanella sbiadita dietro la Track 02</li></ul>
+  <h3>Regole dei grafici</h3>
+  <ul class="sg"><li>Il titolo dice la scoperta, il sottotitolo unità e periodo, la fonte sta sotto ogni grafico</li><li>Numeri sempre in mono, storie sempre in serif</li><li>Un dato mancante si mostra come vuoto (tratteggio o retino), mai inventato</li><li>I grafici si disegnano una volta sola quando entrano in vista; con «riduci movimento» restano fermi</li></ul>
+  <a class="go" href="../grunge/">Apri la storia →</a>
+ </div>
+</details>
+
+<details style="--c:#e3c34a">
+ <summary><i class="dot"></i><span><b>Quattro giri</b><small>Un 45 giri ad acquerello</small></span></summary>
+ <div class="body">
+  <p>Il nome gioca sul 45 giri e sui quattro ragazzi di Liverpool. Tutto nasce dal disco: l’etichetta tonda, i solchi, la puntina che avanza. È un’identità originale: non usa il logo dei Beatles né le loro copertine.</p>
+  <h3>Palette: i quattro colori-membro</h3>
+  <div class="sw"><div><i style="--v:#c8452f"></i><span>Vermiglio · John<em>#c8452f</em></span></div><div><i style="--v:#2f5d9e"></i><span>Cobalto · Paul<em>#2f5d9e</em></span></div><div><i style="--v:#d49a2a"></i><span>Senape · George<em>#d49a2a</em></span></div><div><i style="--v:#3f7f5c"></i><span>Verde · Ringo<em>#3f7f5c</em></span></div><div><i style="--v:#15131a"></i><span>Inchiostro<em>#15131a</em></span></div><div><i style="--v:#f6f0e3"></i><span>Carta<em>#f6f0e3</em></span></div></div>
+  <h3>Tipografia</h3>
+  <div class="ty"><div style="font-family:'Fraunces',serif"><b style="font-weight:900">Quattro giri</b><span>Fraunces nero e morbido · titoli, con le curve delle copertine anni ’60</span></div><div style="font-family:'Big Shoulders Display',sans-serif"><b>1957 · 292 · 55.600</b><span>Big Shoulders Display · anni e numeri</span></div><div style="font-family:'Newsreader',serif">Una festa di parrocchia a Woolton<span>Newsreader · il racconto</span></div><div style="font-family:'DM Sans',sans-serif">Etichette e dati<span>DM Sans · etichette</span></div></div>
+  <h3>Segni ricorrenti</h3>
+  <ul class="sg"><li>L’etichetta tonda con l’anno su ogni scheda</li><li>I quattro punti colorati che indicano il gruppo</li><li>Fogli di carta dai bordi morbidi</li><li>I solchi del disco nella barra di avanzamento</li></ul>
+  <h3>Illustrazione</h3>
+  <p style="font-size:16px">Acquerello su carta ruvida: velature sovrapposte, bordi che sbavano, grana visibile. Figure in controluce, slanciate e senza volto, una sola luce per tavola. Anche barre e campioni dei grafici sono stesi ad acquerello, e ogni membro ha sempre il suo colore.</p>
+  <a class="go" href="https://mmviti.github.io/quattrogiri/#identita">Vedi l’identità nella storia →</a>
+ </div>
+</details>
+
+<details style="--c:#ffb347">
+ <summary><i class="dot"></i><span><b>L’atlante</b><small>Una radio a valvole, di notte</small></span></summary>
+ <div class="body">
+  <p>Il sistema comune a tutte le storie. La mappa è una radio: si sceglie un luogo, si gira la manopola dei decenni e ci si sintonizza su un genere. Ogni storia poi ridefinisce gli stessi ruoli (sfondo, testo, colore spot) con il suo tema.</p>
+  <h3>Colori</h3>
+  <div class="sw"><div><i style="--v:#0f0e0c"></i><span>Fondo<em>#0f0e0c</em></span></div><div><i style="--v:#171512"></i><span>Pannello<em>#171512</em></span></div><div><i style="--v:#efe6d2"></i><span>Testo<em>#efe6d2</em></span></div><div><i style="--v:#8d8574"></i><span>Didascalie<em>#8d8574</em></span></div><div><i style="--v:#ffb347"></i><span>Ambra (spot)<em>#ffb347</em></span></div><div><i style="--v:#ff5a36"></i><span>Ago<em>#ff5a36</em></span></div></div>
+  <h3>Tipografia</h3>
+  <div class="ty"><div style="font-family:'Big Shoulders Display',sans-serif"><b>FREQUENZE</b><span>Big Shoulders Display · titoli</span></div><div style="font-family:'Fraunces',serif">Ogni genere ha la sua città<span>Fraunces · testo</span></div><div style="font-family:'IBM Plex Mono',monospace">ANNI ’90 · SEATTLE<span>IBM Plex Mono · etichette e quadrante</span></div></div>
+  <h3>Componenti condivisi</h3>
+  <ul class="sg"><li>Cornice dei grafici: titolo-scoperta, sottotitolo, legenda, fonte</li><li>Tooltip e schede informative</li><li>Pulsante «← Atlante» in ogni storia</li><li>Manopola dei decenni e scheda della stazione</li></ul>
+ </div>
+</details>
+</main>
+</body>
+</html>
