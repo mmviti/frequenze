@@ -17,6 +17,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .app{display:grid;grid-template-rows:auto 1fr auto;height:100vh;height:100dvh}
 header{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:18px 28px 6px}
 h1{margin:0;font:800 clamp(34px,4.6vw,64px)/.9 'Big Shoulders Display',sans-serif;letter-spacing:.01em;text-transform:uppercase}
+header .lead{margin:12px 0 0;max-width:68ch;font:400 15px/1.5 'Fraunces',Georgia,serif;color:var(--cream);opacity:.85}
 h1 small{display:block;font:400 13px/1.4 'IBM Plex Mono',monospace;letter-spacing:.06em;color:var(--dim);text-transform:none;margin-top:8px}
 .snd{background:none;border:1px dashed var(--dim);padding:8px 12px;font:13px 'IBM Plex Mono',monospace;min-height:40px}
 .snd[aria-pressed=true]{border:1px solid var(--amber);color:var(--amber)}
@@ -64,7 +65,7 @@ h1 small{display:block;font:400 13px/1.4 'IBM Plex Mono',monospace;letter-spacin
 .scale.drag .needle{transition:none}
 .scale:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 @media (max-width:760px){
- header{padding:14px 16px 4px;flex-wrap:wrap;align-items:flex-start}.hbtns{flex-wrap:wrap}.snd,.pal-btn{font-size:12px;padding:6px 9px;min-height:36px}h1 small{display:none}
+ header{padding:14px 16px 4px;flex-wrap:wrap;align-items:flex-start}.hbtns{flex-wrap:wrap}.snd,.pal-btn{font-size:12px;padding:6px 9px;min-height:36px}h1 small{display:none}header .lead{font-size:14px;margin-top:8px}
  .card{left:12px;right:12px;width:auto;top:auto;bottom:8px}
  .hint{display:none}
  .dial{padding:8px 12px 16px;gap:12px}.freq{font-size:32px;min-width:2.6em}
@@ -97,7 +98,7 @@ h1 small{display:block;font:400 13px/1.4 'IBM Plex Mono',monospace;letter-spacin
 <body>
 <div class="app">
 <header>
- <h1>Frequenze<small>un atlante dei generi musicali · sintonizza un decennio, scegli una città</small></h1>
+ <div class="intro"><h1>Frequenze<small>un atlante dei generi musicali · sintonizza un decennio, scegli una città</small></h1><p class="lead">Ogni genere musicale nasce in un posto e in un momento precisi. Frequenze è un atlante che li mette sulla mappa e racconta ognuno con una storia a scorrimento fatta di dati verificati e grafici interattivi. Gira la manopola su un decennio, scegli una città e sintonizzati.</p></div>
  <div class="hbtns"><a class="pal-btn" href="fonti/" style="text-decoration:none;display:inline-flex;align-items:center">Fonti</a><a class="pal-btn" href="risorse/" style="text-decoration:none;display:inline-flex;align-items:center">Risorse</a><a class="pal-btn" id="about" href="chi-sono/" style="text-decoration:none;display:inline-flex;align-items:center">Chi sono</a><button class="pal-btn" id="palb" aria-expanded="false" aria-controls="pal">Palinsesto</button><button class="snd" id="snd" aria-pressed="false">♪ fruscio spento</button></div>
 </header>
 <div class="stage">
