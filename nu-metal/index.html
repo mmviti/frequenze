@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="it" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sette corde · Il nu metal raccontato con i dati</title>
+<meta name="theme-color" content="#0b0d10">
+<link rel="canonical" href="https://mmviti.github.io/frequenze/nu-metal/">
+<meta name="description" content="Il nu metal raccontato con i dati, 1993–2003: Korn, Deftones, Limp Bizkit, System of a Down, Slipknot e Linkin Park, da Bakersfield a Meteora, con formazioni, classifiche Billboard e Official Charts, certificazioni RIAA.">
+<meta property="og:title" content="Sette corde · Il nu metal raccontato con i dati">
+<meta property="og:description" content="Formazioni, classifiche, vendite, studi e tour del nu metal 1993–2003 in una storia interattiva.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mmviti.github.io/frequenze/nu-metal/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Sette corde: il nu metal raccontato con i dati","inLanguage":"it","datePublished":"2026-12-07","url":"https://mmviti.github.io/frequenze/nu-metal/","isPartOf":{"@type":"WebSite","name":"Frequenze","url":"https://mmviti.github.io/frequenze/"},"about":["Nu metal","Korn","Deftones","Limp Bizkit","System of a Down","Slipknot","Linkin Park","Bakersfield"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=IBM+Plex+Mono:wght@400;600&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: storia finita: dati veri, cromo e glitch.
+   IDEA: uno schermo di fine anni '90: titoli cromati, righe di scansione, immagini spezzate. Ogni capitolo è una traccia.
+   COLOUR: nero schermo #0b0d10, alluminio #e6e9ed, cromo #9fb7d9, spot verde tossico #a8ff3e (su chiaro #3f6b00).
+   TYPE: titoli Unbounded 800, testo Archivo, dati IBM Plex Mono (filo comune di Frequenze). */
+:root{--ink:#0b0d10;--paper:#e6e9ed;--surface:#f6f7f9;--grey:#525a66;--hair:#c3c9d1;--chrome:#9fb7d9;--spot:#a8ff3e;--spotD:#3f6b00;--note:#fff27a;--nav:182px;
+--korn:#3d7bff;--deftones:#b48cff;--limp:#ff3b30;--soad:#ffb000;--slipknot:#ff6a00;--lp:#00c2b8;--other:#8b96a3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 'Archivo',system-ui,sans-serif;overflow-x:clip}
+.mono,.nav,.tk,.cap,.note,.chip,.step small,.hint,.sub2,button,select,.lg,.tip,.card{font-family:'IBM Plex Mono',ui-monospace,monospace}
+button,select{font-size:14px;cursor:pointer}
+a{color:inherit}
+main{margin-left:var(--nav)}
+h1,h2,h3{font-family:'Unbounded',sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.05}
+.nav{position:fixed;inset:0 auto 0 0;width:var(--nav);background:var(--ink);color:var(--paper);padding:18px 12px;z-index:20;display:flex;flex-direction:column;gap:2px;font-size:13px;overflow:auto}
+.nav .back{color:var(--paper);text-decoration:none;border:1px solid #39414c;padding:8px 10px;margin-bottom:14px;display:block;min-height:40px}
+.nav .back:hover{background:#1a1f26}
+.nav b{font:800 19px/1.1 'Unbounded',sans-serif;margin-bottom:12px;color:var(--chrome)}
+.nav a.t{color:#aeb7c2;text-decoration:none;padding:6px 4px;display:grid;grid-template-columns:2.2em 1fr;line-height:1.25}
+.nav a.t.on{color:#fff;box-shadow:inset 3px 0 0 var(--spot);background:#161b22}
+.nav a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--spot);outline-offset:2px}
+.nav .snd{margin-top:auto;background:none;border:1px dashed #39414c;color:var(--paper);padding:10px;min-height:44px;text-align:left}
+.mbar{display:none}
+.ph{position:relative;border:2px dashed currentColor;min-height:280px;display:grid;place-items:center;text-align:center;padding:16px;color:var(--grey);background:linear-gradient(to top right,transparent calc(50% - 1px),currentColor 50%,transparent calc(50% + 1px)),linear-gradient(to top left,transparent calc(50% - 1px),currentColor 50%,transparent calc(50% + 1px))}
+.ph span{background:var(--bg,var(--paper));color:var(--ink);padding:6px 10px;font:13px/1.4 'IBM Plex Mono',monospace;max-width:34ch}
+.note{background:var(--note);color:#111;font-size:13px;line-height:1.45;padding:12px 14px;max-width:400px;box-shadow:0 6px 14px -8px rgba(0,0,0,.5);margin:14px 0}
+.note::before{content:'NOTA WIREFRAME · ';font-weight:600}
+.intro{min-height:100vh;background:var(--ink);color:var(--paper);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4vw;align-items:center;padding:8vh 5vw}
+.intro h1{font-size:clamp(46px,7.4vw,112px);margin:0 0 14px;text-transform:uppercase;background:linear-gradient(180deg,#f4f6f8 0%,#c9d3df 45%,#5b6573 52%,#9fb7d9 70%,#e6edf5 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.intro .sub{font-size:clamp(19px,2vw,26px);line-height:1.35;margin:0 0 18px;color:#d5dbe2;max-width:32ch}
+.intro .ph{--bg:var(--ink);min-height:60vh;color:#6d7785}.intro .ph span{color:var(--paper)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.kpi{border-top:2px solid var(--chrome);padding-top:8px}
+.kpi b{font:800 clamp(24px,2.8vw,38px)/1.05 'Unbounded',sans-serif;display:block;color:var(--spot)}
+.kpi span{display:block;font:12px/1.4 'IBM Plex Mono',monospace;color:#b9c2cd}
+.hint{font-size:13px;color:#b9c2cd}
+.ch{padding:clamp(48px,8vw,110px) 5vw;border-top:1px solid var(--hair);position:relative}
+.ch.dk{background:var(--ink);color:var(--paper);border-top-color:#222831}
+.ch.dk .ph{color:#6d7785}.ch.dk .ph span{--bg:var(--ink);color:var(--paper)}
+.tk{font-size:13px;letter-spacing:.08em;color:var(--grey);margin:0 0 6px;text-transform:uppercase}
+.dk .tk{color:#aeb7c2}
+.chh{max-width:820px;margin-bottom:28px}
+.chh h2{font-size:clamp(32px,4.4vw,60px);margin:0 0 12px;text-transform:uppercase}
+.kick{font-size:clamp(19px,1.9vw,24px);line-height:1.32;margin:0 0 14px;max-width:46ch;font-weight:600}
+.lede{max-width:66ch;margin:0 0 .8em}
+.cf{background:var(--surface);color:var(--ink);border:1px solid #2a313b;padding:18px 18px 12px;margin:22px 0;border-radius:3px}
+.dk .cf{background:#161a20;color:var(--paper);border-color:#39414c}
+.cf h3{font-size:clamp(18px,2vw,24px);margin:0 0 6px}
+.sub2{font-size:12.5px;color:var(--grey);margin:0 0 10px}
+.dk .sub2,.dk .lg,.dk .cap,.dk .cap a{color:#aeb7c2}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--grey);margin:0 0 8px}
+.lg i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px;border:1px solid currentColor}
+.lg i.dash{border:0;border-top:2px dashed currentColor;height:0;width:18px;vertical-align:3px}
+.ctrl{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;align-items:center}
+.chip{border:1.5px solid currentColor;background:transparent;color:inherit;padding:7px 10px;min-height:38px;font-size:13px;border-radius:2px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+.dk .chip[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+select{border:1.5px solid currentColor;background:transparent;color:inherit;padding:7px 8px;min-height:38px}
+.dk select option{color:#111}
+.scr{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.scr svg{display:block;width:100%;height:auto}
+.cap{font-size:12px;color:var(--grey);margin:8px 0 0;line-height:1.5}
+.cap a{color:var(--grey)}
+svg text{font-family:'IBM Plex Mono',monospace;font-size:11px}svg text:not([fill]){fill:currentColor}
+svg .halo{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.dk svg .halo{stroke:#161a20}
+svg .ax text{fill:var(--grey)}.dk svg .ax text{fill:#93a0ae}
+svg .ax line{stroke:var(--hair)}.dk svg .ax line{stroke:#2c333d}
+svg .hit{cursor:pointer}
+svg .dim{opacity:.15}
+.tip{position:fixed;z-index:50;pointer-events:none;background:#161a20;color:var(--paper);border:1px solid var(--chrome);font-size:12px;line-height:1.45;padding:8px 10px;max-width:290px;opacity:0;transition:opacity .12s}
+.tip b{color:#fff}
+.card{border:1px solid currentColor;padding:10px 12px;font-size:13px;line-height:1.5;margin-top:10px;min-height:48px}
+.scrolly{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4vw}
+.steps{padding-bottom:30vh}
+.step{min-height:70vh;display:flex;flex-direction:column;justify-content:center}
+.step>div{background:#161a20;color:var(--paper);border:1px solid #39414c;padding:16px 18px;opacity:.35;transition:opacity .3s}
+.step.on>div{opacity:1;border-color:var(--spot)}
+.step small{display:block;font-size:12px;color:#aeb7c2;margin-bottom:4px}
+.step p{margin:0}
+.fig{position:sticky;top:6vh;height:84vh;display:flex;flex-direction:column}
+.fig .cf{flex:1;display:flex;flex-direction:column;margin:0}
+.fig .scr{flex:1;display:flex;align-items:center}
+.src{columns:2;column-gap:4vw;font-size:14px}
+.src li{break-inside:avoid;margin-bottom:6px;overflow-wrap:anywhere}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){
+ :root{--nav:0px}
+ .nav{transform:translateX(-100%);transition:transform .25s;width:260px}
+ .nav.open{transform:none}
+ .mbar{display:flex;position:sticky;top:0;z-index:21;background:var(--ink);color:var(--paper);align-items:center;gap:10px;padding:8px 12px;font:13px 'IBM Plex Mono',monospace}
+ .mbar button{background:none;border:1px solid #39414c;color:var(--paper);min-height:40px;padding:6px 10px}
+ .intro,.scrolly{grid-template-columns:1fr}
+ .intro .ph{min-height:36vh}
+ .kpis{grid-template-columns:1fr}
+ .scr svg{min-width:820px}
+ .fig{top:52px;height:auto;z-index:2;order:-1}
+ .fig .cf .scr,.fig .cf .lg,.fig .cf .cap{display:none}
+ .fig .cf{padding:10px 12px}
+ .src{columns:1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== UI: cromo e glitch ===== */
+.ch.dk::before,.intro::before{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);z-index:0}
+.intro{position:relative;overflow:hidden}
+.ch>*,.intro>*{position:relative;z-index:1}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.chh h2{position:relative;background:linear-gradient(180deg,#2a313b 0%,#0b0d10 46%,#525a66 54%,#0b0d10 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dk .chh h2{background-image:linear-gradient(180deg,#ffffff 0%,#c9d3df 46%,#7e8a99 52%,#9fb7d9 72%,#eef3f8 100%)}
+.chh h2::before,.chh h2::after,.intro h1::before,.intro h1::after{content:attr(data-g);position:absolute;inset:0;pointer-events:none;opacity:0;-webkit-text-fill-color:currentColor}
+.chh h2::before,.intro h1::before{color:#ff2e63}
+.chh h2::after,.intro h1::after{color:#00e5ff}
+.intro h1{position:relative}
+.gl::before{animation:gA .42s steps(6) 1 both}
+.gl::after{animation:gB .42s steps(6) 1 both}
+@keyframes gA{0%{opacity:.85;transform:translate(-6px,0);clip-path:inset(10% 0 62% 0)}35%{transform:translate(5px,0);clip-path:inset(55% 0 20% 0)}70%{transform:translate(-3px,0);clip-path:inset(30% 0 48% 0)}100%{opacity:0;transform:none;clip-path:inset(0)}}
+@keyframes gB{0%{opacity:.85;transform:translate(6px,0);clip-path:inset(60% 0 8% 0)}35%{transform:translate(-5px,0);clip-path:inset(18% 0 60% 0)}70%{transform:translate(3px,0);clip-path:inset(72% 0 5% 0)}100%{opacity:0;transform:none;clip-path:inset(0)}}
+.cf{position:relative;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 10px 28px -18px rgba(0,0,0,.55)}
+.cf::before{content:'';position:absolute;left:-1px;right:-1px;top:-1px;height:4px;background:linear-gradient(90deg,#5b6573,#e6edf5 22%,#9fb7d9 48%,#3d4652 70%,#e6edf5 88%,#7e8a99);border-radius:3px 3px 0 0}
+.dk .cf{box-shadow:0 0 0 1px rgba(159,183,217,.06),0 18px 40px -24px #000}
+.fig .cf::before{display:none}
+.ill{display:block;overflow:visible}
+.intro .ill{width:100%;max-height:82vh}
+.step>div{box-shadow:-3px 0 0 #ff2e63,3px 0 0 #00e5ff}.step.on>div{box-shadow:-2px 0 0 #ff2e63,2px 0 0 #00e5ff,0 0 0 1px var(--spot)}
+.kpi b{font-size:clamp(20px,2.1vw,30px)}
+.quote{margin:40px 0 0;max-width:780px}
+.quote p{font:800 clamp(26px,3.4vw,46px)/1.1 'Unbounded',sans-serif;margin:16px 0 14px}
+.quote footer{font-size:12.5px;color:var(--grey);line-height:1.55}
+.quote .ill{width:100%;max-width:560px}
+#src section{border-top:1px solid #39414c;padding:12px 0}
+#src h3{font-size:18px;margin:0 0 6px;color:var(--chrome)}
+#src ul{margin:0;padding-left:1.1em;columns:2;column-gap:4vw;font-size:14px}
+#src li{break-inside:avoid;margin-bottom:4px;overflow-wrap:anywhere}
+.card:empty{display:none}
+.help{border-left:3px solid var(--spot);padding:8px 12px;max-width:64ch;font-size:15px;background:#161a20}
+.js .cf svg .an{opacity:0}
+.js .cf svg .an.pop{transform:scale(.2);transform-box:fill-box;transform-origin:center}
+.js .cf svg .an.bar{transform:scaleX(0);transform-box:fill-box;transform-origin:left center}
+.js .cf svg .an.draw{stroke-dasharray:3000;stroke-dashoffset:3000}
+.js .cf.in svg .an{opacity:1;transform:none;transition:opacity .35s ease var(--d,0s),transform .55s cubic-bezier(.3,1.3,.5,1) var(--d,0s)}
+.js .cf.in svg .an.draw{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s ease var(--d,0s),opacity .2s}
+.js .cf.in svg .an.dim,.cf svg .dim{opacity:.15}
+@media (max-width:900px){#src ul{columns:1}.cf .scr::before{content:'scorri il grafico →';position:sticky;left:0;display:block;font:12px 'IBM Plex Mono',monospace;color:var(--grey);margin-bottom:6px}.dk .cf .scr::before{color:#aeb7c2}}
+@media (prefers-reduced-motion:reduce){.js .cf svg .an{opacity:1;transform:none;stroke-dashoffset:0}.gl::before,.gl::after{animation:none}}
+</style>
+</head>
+<body>
+<div class="mbar"><button id="mnu" aria-expanded="false" aria-controls="nav">☰ Scaletta</button><span>Sette corde</span></div>
+<nav class="nav" id="nav" aria-label="Scaletta">
+ <a class="back" href="../">← Atlante</a>
+ <b>Sette corde</b>
+</nav>
+<div class="tip" id="tip" role="tooltip"></div>
+<main>
+
+<section class="intro" id="c01" data-t="Sette corde">
+ <div>
+  <p class="tk">Track 01 · Il nu metal, 1993–2003</p>
+  <h1>Sette corde</h1>
+  <p class="sub">Da Bakersfield al disco più venduto del 2001 negli Stati Uniti: dieci anni di nu metal raccontati con i dati.</p>
+  <p class="lede">Nel 1993 a Bakersfield, in California, nascono i Korn: chitarre a sette corde accordate in basso, una sezione ritmica che pesta, testi cupi. Sono considerati i pionieri del nu metal. Fra il 1998 e il 2005 il genere porta al n. 1 della Billboard 200 album di Korn, Limp Bizkit, System of a Down, Linkin Park, Staind e Disturbed.</p>
+  <div class="kpis">
+   <div class="kpi"><b id="k1">–</b><span>copie di Chocolate Starfish dei Limp Bizkit nella prima settimana (2000)</span></div>
+   <div class="kpi"><b id="k2">–</b><span>album delle sei band al n. 1 negli Stati Uniti fra il 1998 e il 2005</span></div>
+   <div class="kpi"><b id="k3">–</b><span>musicisti nell'albero delle formazioni</span></div>
+  </div>
+  <p class="hint">Scorri o usa la scaletta · l'audio è spento, lo accendi dalla scaletta</p>
+ </div>
+ <svg id="illIntro" class="ill" viewBox="0 0 520 700" role="img" aria-label="Illustrazione: la paletta cromata di una chitarra a sette corde, spezzata in fasce sfalsate come un segnale disturbato"></svg>
+</section>
+
+<section class="ch" id="c02" data-t="La radice comune">
+ <div class="chh"><p class="tk">Track 02 · Formazioni 1988–2026</p>
+  <h2>La radice comune</h2>
+  <p class="kick">Da L.A.P.D. e Sexart ai Korn, da House of Pain ai Limp Bizkit, da Grey Daze ai Linkin Park: le formazioni del nu metal, musicista per musicista.</p>
+  <p class="lede">Il nu metal non nasce in una sola città, ma le sue band si toccano: i Korn escono da L.A.P.D. e dai Sexart di Jonathan Davis e Ryan Shuck, che poi fonderà gli Orgy; DJ Lethal arriva nei Limp Bizkit da House of Pain; Chester Bennington canta nei Grey Daze di Phoenix prima dei Linkin Park.</p></div>
+ <figure class="cf" id="f-tree">
+  <h3>Tre band su sei nascono da un gruppo precedente</h3>
+  <p class="sub2">Una barra per ogni musicista e periodo · anni 1988–2026 · antenati e band di contorno in grigio</p>
+  <div class="ctrl"><label class="vh" for="selP">Musicista</label><select id="selP"></select>
+   <button class="chip" id="onlyX" aria-pressed="false">Solo chi cambia band</button>
+   <label class="mono" style="font-size:13px">Anno <input type="range" id="yr" min="1988" max="2027" value="2027" style="vertical-align:middle"> <b id="yrv">tutti</b></label></div>
+  <p class="lg"><span><i style="background:var(--korn)"></i>Korn</span><span><i style="background:var(--deftones)"></i>Deftones</span><span><i style="background:var(--limp)"></i>Limp Bizkit</span><span><i style="background:var(--soad)"></i>System of a Down</span><span><i style="background:var(--slipknot)"></i>Slipknot</span><span><i style="background:var(--lp)"></i>Linkin Park</span><span><i style="background:var(--other)"></i>antenati e contorno</span><span><i class="dash"></i>anni da confermare</span></p>
+  <div class="scr"><svg id="tree" viewBox="0 0 900 860" role="img" aria-label="Formazioni delle band nu metal dal 1988 al 2026"></svg></div>
+  <div class="card" id="treeCard">Tocca una barra o scegli un musicista dal menu.</div>
+  <p class="cap">Fonti: pagine Wikipedia delle band e degli elenchi dei membri; NPR per il ritorno di Sam Rivers nel 2018. Gli anni di Sexart, Soil e L.A.P.D. non sono indicati dalle fonti: le barre tratteggiate sono stime da confermare.</p>
+ </figure>
+</section>
+
+<section class="ch dk" id="c03" data-t="Korn, Bakersfield">
+ <div class="chh"><p class="tk">Track 03 · Korn · Bakersfield, 1993–2003</p>
+  <h2>Korn, Bakersfield</h2>
+  <p class="kick">Dal n. 72 dell'esordio prodotto da Ross Robinson al n. 1 di Follow the Leader (1998) e Issues (1999).</p>
+  <p class="lede">Il primo album dei Korn esce l'11 ottobre 1994 e arriva al massimo al n. 72 della Billboard 200, più di un anno dopo. Due anni più tardi Life Is Peachy esordisce al n. 3 con 106.000 copie; Follow the Leader è il primo n. 1, con 268.000 copie nella prima settimana.</p></div>
+ <figure class="cf" id="f-korn">
+  <h3>Dal n. 72 al n. 1 in quattro anni</h3>
+  <p class="sub2">Picco nella Billboard 200 (pieno) e nella classifica britannica (vuoto) · scala logaritmica · album 1994–2005</p>
+  <p class="lg"><span><i style="background:var(--korn)"></i>Billboard 200</span><span><i style="background:transparent"></i>Official Charts (UK)</span><span><i class="dash"></i>non in classifica o non registrato</span></p>
+  <div class="scr"><svg id="korn" viewBox="0 0 900 364" role="img" aria-label="Picchi in classifica degli album dei Korn"></svg></div>
+  <p class="cap">Fonti: discografia dei Korn su Wikipedia (picchi Billboard e certificazioni RIAA), Official Charts. La RIAA non restituisce i Korn nella ricerca: certificazioni da confermare. Take a Look in the Mirror: la stessa pagina dice esordio n. 19 nel testo e picco n. 9 in tabella.</p>
+ </figure>
+</section>
+
+<section class="ch" id="c04" data-t="Deftones, Sacramento">
+ <div class="chh"><p class="tk">Track 04 · Deftones · Sacramento, 1988–2008</p>
+  <h2>Deftones, Sacramento</h2>
+  <p class="kick">I più vecchi del gruppo, gli unici con lo stesso produttore per quattro album, i primi a uscire dal genere con White Pony (2000).</p>
+  <p class="lede">I Deftones nascono nel 1988, cinque anni prima dei Korn. Terry Date produce i loro primi quattro album; White Pony esordisce al n. 3 dietro Britney Spears ed Eminem e porta alla band il Grammy 2001 per la miglior interpretazione metal con Elite.</p></div>
+ <figure class="cf" id="f-def">
+  <h3>Tre batteristi in cinque anni, poi Abe Cunningham dal 1993 a oggi</h3>
+  <p class="sub2">Formazione e album dei Deftones · 1988–2026 · rombo = album con picco Billboard 200</p>
+  <div class="scr"><svg id="def" viewBox="0 0 900 340" role="img" aria-label="Linea del tempo dei Deftones"></svg></div>
+  <div class="card" id="defCard">Tocca un album o una barra.</div>
+  <p class="cap">Fonti: Wikipedia (Deftones, pagine degli album), database RIAA. Adrenaline non entra nella Billboard 200 (n. 23 nella Heatseekers) ma è disco di platino nel 2008.</p>
+ </figure>
+</section>
+
+<section class="ch dk" id="c05" data-t="Limp Bizkit, Jacksonville">
+ <div class="chh"><p class="tk">Track 05 · Limp Bizkit · Jacksonville, 1994–2003</p>
+  <h2>Limp Bizkit, Jacksonville</h2>
+  <p class="kick">Da un demo fatto ascoltare al bassista dei Korn a 1.054.511 copie in una settimana: il record rock dell'era SoundScan.</p>
+  <p class="lede">Fred Durst porta i Korn a bere birra e farsi tatuare quando passano da Jacksonville, e convince Fieldy ad ascoltare un demo. I Korn li portano in tour. Tre anni dopo, Chocolate Starfish and the Hot Dog Flavored Water vende 1.054.511 copie nella prima settimana, circa 400.000 il primo giorno.</p></div>
+ <svg id="illTT" class="ill" viewBox="0 0 520 200" role="img" aria-label="Illustrazione: un giradischi da DJ cromato con il braccio sul disco" style="max-width:520px;width:100%;margin:0 0 10px"></svg>
+ <figure class="cf" id="f-fw">
+  <h3>Chocolate Starfish vende più di Meteora e Significant Other</h3>
+  <p class="sub2">Copie vendute negli Stati Uniti nella prima settimana (Nielsen SoundScan) · album 1996–2005</p>
+  <div class="ctrl" id="fwCtl"></div>
+  <div class="scr"><svg id="fw" viewBox="0 0 900 520" role="img" aria-label="Vendite della prima settimana degli album nu metal"></svg></div>
+  <p class="cap">Fonti: pagine Wikipedia degli album, che riportano i dati SoundScan da Billboard e MTV News; comunicato Sony per Hypnotize. Issues: 575.000 copie senza indicazione esplicita della prima settimana. Mancano Slipknot, Iowa e gli album dei Deftones prima del 1997.</p>
+ </figure>
+</section>
+
+<section class="ch" id="c06" data-t="System of a Down, Glendale">
+ <div class="chh"><p class="tk">Track 06 · System of a Down · Glendale, 1994–2006</p>
+  <h2>System of a Down, Glendale</h2>
+  <p class="kick">Toxicity esce il 4 settembre 2001 e Billboard lo annuncia al n. 1 il 13 settembre; nel 2005 Mezmerize e Hypnotize esordiscono entrambi in vetta.</p>
+  <p class="lede">I System of a Down, figli della diaspora armena di Los Angeles, firmano con la American di Rick Rubin dopo un concerto al Roxy il 12 settembre 1997. Il primo album si ferma al n. 124; Toxicity vende circa 220.000 copie nella prima settimana. Nel 2005 sono la prima band a esordire due volte al n. 1 con album di inediti nello stesso anno.</p></div>
+ <figure class="cf" id="f-n1">
+  <h3 id="n1T">Gli album nu metal al n. 1 in otto anni</h3>
+  <p class="sub2">Album nu metal al n. 1 della Billboard 200, per data di uscita · 1998–2005 · una riga per band</p>
+  <div class="scr"><svg id="n1" viewBox="0 0 900 360" role="img" aria-label="Calendario degli album nu metal al numero uno"></svg></div>
+  <div class="card" id="n1Card">Tocca un album.</div>
+  <p class="cap">Fonti: discografie Wikipedia (picchi Billboard 200), pagina di Toxicity (articolo Billboard del 13/9/2001), comunicato Sony del 30/11/2005.</p>
+ </figure>
+</section>
+
+<section class="ch dk" id="c07" data-t="Slipknot, Des Moines">
+ <div class="chh"><p class="tk">Track 07 · Slipknot · Des Moines, 1995–2026</p>
+  <h2>Slipknot, Des Moines</h2>
+  <p class="kick">Nove persone numerate da 0 a 8: chi ha occupato ogni numero, anno per anno.</p>
+  <p class="lede">Gli Slipknot nascono nel 1995 in Iowa, lontani dalla California. Il primo album, prodotto da Ross Robinson all'Indigo Ranch come quello dei Korn, diventa nel 2000 il primo disco di platino nella storia della Roadrunner. Iowa (2001) arriva al n. 1 nel Regno Unito.</p></div>
+ <figure class="cf" id="f-sk">
+  <h3>Dal 1999 al 2010 i nove numeri restano agli stessi nove</h3>
+  <p class="sub2">Chi occupa ogni numero degli Slipknot · 1995–2026 · fuori numero: i membri senza numero</p>
+  <div class="scr"><svg id="sk" viewBox="0 0 900 470" role="img" aria-label="I numeri degli Slipknot e chi li ha occupati"></svg></div>
+  <p class="cap">Fonte: Wikipedia, elenco dei membri degli Slipknot. Paul Gray (#2) muore nel 2010; Joey Jordison (#1) è licenziato nel 2013 e muore nel 2021.</p>
+ </figure>
+</section>
+
+<section class="ch" id="c08" data-t="Linkin Park, Agoura Hills">
+ <div class="chh"><p class="tk">Track 08 · Linkin Park · Agoura Hills, 1996–2003</p>
+  <h2>Linkin Park, Agoura Hills</h2>
+  <p class="kick">Hybrid Theory esordisce al n. 16 con 50.000 copie, diventa l'album più venduto del 2001 negli Stati Uniti e resta 215 settimane nella classifica britannica.</p>
+  <p class="lede">Gli Xero diventano Hybrid Theory quando entra Chester Bennington, nel marzo 1999, e Linkin Park su consiglio della Warner. L'esordio parte piano: n. 16 e 50.000 copie. Nel 2001 ne vende 4,8 milioni negli Stati Uniti; arriva al n. 2 solo nel 2002.</p></div>
+ <figure class="cf" id="f-wk">
+  <h3>Hybrid Theory: 215 settimane, più di Meteora, Chocolate Starfish e Toxicity messi insieme</h3>
+  <p class="sub2">Settimane nella classifica album britannica (Official Charts) · album 1996–2007</p>
+  <div class="scr"><svg id="wk" viewBox="0 0 900 520" role="img" aria-label="Settimane in classifica nel Regno Unito"></svg></div>
+  <p class="cap">Fonte: Official Charts, pagine artista. Alcuni album non entrano nella top 100 britannica (Korn 1994, System of a Down 1998 fino al 2025, Adrenaline).</p>
+ </figure>
+</section>
+
+<section class="ch dk" id="c09" data-t="Confronto">
+ <div class="chh"><p class="tk">Track 09 · Sei band a confronto · 1994–2007</p>
+  <h2>Chi arriva più in alto</h2>
+  <p class="kick">Picco nella Billboard 200 e certificazioni RIAA di ogni album, dalle sei band principali a Papa Roach, Staind, P.O.D., Disturbed e Orgy.</p>
+  <p class="lede">Ogni bolla è un album: più in alto è arrivato in classifica, più su sta; più copie ha certificato la RIAA, più è grande. Il nu metal tocca il n. 1 per la prima volta con Follow the Leader nel 1998.</p></div>
+ <figure class="cf" id="f-bub">
+  <h3>Dal 1998 al 2003 quasi ogni bolla grande sta sopra il n. 5</h3>
+  <p class="sub2">Anno di uscita × picco Billboard 200 (scala log) · area ∝ multipli di platino RIAA (Oro = 0,5, Diamante = 10)</p>
+  <div class="ctrl" id="bubCtl"></div>
+  <div class="scr"><svg id="bub" viewBox="0 0 900 460" role="img" aria-label="Grafico a bolle degli album nu metal"></svg></div>
+  <p class="cap">Fonti: discografie Wikipedia, database RIAA. Adrenaline non è nella Billboard 200 e manca dal grafico.</p>
+ </figure>
+</section>
+
+<section class="ch" id="c10" data-t="La scena">
+ <div class="chh"><p class="tk">Track 10 · Studi, produttori e tour · 1994–2001</p>
+  <h2>La scena</h2>
+  <p class="kick">Due studi e quattro produttori: Indigo Ranch a Malibu, NRG a North Hollywood, Ross Robinson, Terry Date, Rick Rubin e Don Gilmore.</p>
+  <p class="lede">Una scena senza città ha comunque i suoi luoghi: allo studio Indigo Ranch di Malibu Ross Robinson registra Korn, Life Is Peachy, Three Dollar Bill, Y'all e Slipknot; all'NRG di North Hollywood passano Follow the Leader, Significant Other, Chocolate Starfish, Hybrid Theory e Meteora.</p></div>
+ <div class="scrolly">
+  <div class="steps" id="scSteps"></div>
+  <div class="fig"><figure class="cf">
+   <h3 id="scT">Sei città, tre stati</h3>
+   <p class="lg"><span><i style="background:var(--chrome)"></i>città d'origine</span><span><i style="background:var(--spot)"></i>studio</span><span><i style="background:#fff;border-style:dashed"></i>festival</span></p>
+   <div class="scr"><svg id="scMap" viewBox="0 0 600 420" role="img" aria-label="Mappa degli Stati Uniti con città, studi e festival del nu metal"></svg></div>
+   <p class="cap">Mappa schematica: posizioni approssimate al centro della città o del quartiere.</p>
+  </figure></div>
+ </div>
+ <figure class="cf" id="f-mx">
+  <h3>Ross Robinson firma i primi album di Korn, Limp Bizkit e Slipknot</h3>
+  <p class="sub2">Produttori × album · 1994–2004 · un quadrato per ogni credito</p>
+  <div class="scr"><svg id="mx" viewBox="0 0 900 400" role="img" aria-label="Matrice produttori per album"></svg></div>
+  <p class="cap">Fonti: infobox delle pagine Wikipedia degli album. Le band sono quasi sempre coprodottrici: non sono mostrate.</p>
+ </figure>
+ <figure class="cf" id="f-tour">
+  <h3>Family Values, Woodstock '99, Family Values: tre tour in tre anni</h3>
+  <p class="sub2">Tour e festival con le sei band · 1998–2001</p>
+  <div class="scr"><svg id="tour" viewBox="0 0 900 220" role="img" aria-label="Calendario dei tour"></svg></div>
+  <p class="cap">Fonti: Wikipedia (Family Values Tour, Woodstock '99). Date del Family Values 1998 non indicate dalla fonte: barra tratteggiata.</p>
+ </figure>
+</section>
+
+<section class="ch dk" id="c11" data-t="Le perdite">
+ <div class="chh"><p class="tk">Track 11 · Le perdite · 2008–2025</p>
+  <h2>Le perdite</h2>
+  <p class="kick">Chi Cheng, Paul Gray, Chester Bennington, Joey Jordison e Sam Rivers: cinque musicisti delle sei band morti fra il 2010 e il 2025.</p>
+  <p class="lede">Paul Gray degli Slipknot muore nel 2010 per un'overdose accidentale di morfina e fentanyl, negli anni in cui gli oppioidi sintetici cominciano a crescere negli Stati Uniti. Joey Jordison e Sam Rivers muoiono di malattia, senza che sia stata pubblicata una causa ufficiale.</p>
+  <p class="help">Se stai attraversando un momento difficile, non sei da solo: in Italia Telefono Amico risponde al <a href="tel:+390223272327">02 2327 2327</a> tutti i giorni dalle 9 alle 24 (<a href="https://www.telefonoamico.it/">telefonoamico.it</a>). In caso di pericolo immediato chiama il 112.</p></div>
+ <figure class="cf" id="f-loss">
+  <h3>Le morti per oppioidi sintetici crescono di 57 volte dal 2002 al 2022</h3>
+  <p class="sub2">Morti per overdose di oppioidi sintetici diversi dal metadone negli Stati Uniti, all'anno · 1993–2024 · croci: musicisti delle sei band, per causa ufficiale</p>
+  <div class="ctrl" id="lossCtl"></div>
+  <p class="lg"><span><i class="dash"></i>anni senza dati NCHS in questa serie</span><span>✕ morte di un musicista</span></p>
+  <div class="scr"><svg id="loss" viewBox="0 0 900 380" role="img" aria-label="Morti per oppioidi sintetici e morti dei musicisti"></svg></div>
+  <div class="card" id="lossCard">Tocca una croce per i dettagli.</div>
+  <p class="cap">Fonti: NCHS Data Brief 491 (2002–2022) e 549 (2023–2024), CDC; pagine Wikipedia dei musicisti; Complex per Sam Rivers. La serie comprende fentanyl, suoi analoghi e tramadolo.</p>
+ </figure>
+</section>
+
+<section class="ch" id="c12" data-t="Quello che resta">
+ <div class="chh"><p class="tk">Track 12 · Dopo il 2003</p>
+  <h2>Quello che resta</h2>
+  <p class="kick">Dopo il 2003 le sei band prendono strade diverse: pause, cambi di formazione, ritorni al n. 1.</p>
+  <p class="lede">I System of a Down vanno in pausa nel 2006, i Korn perdono Head nel 2005 e Silveria nel 2006, i Linkin Park tornano nel 2024 con una nuova voce. Qui il picco di ogni album nella Billboard 200 fino al 2007: dopo il 2003 System of a Down, Slipknot e Linkin Park tornano al n. 1 o al n. 2.</p></div>
+ <div id="sm" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px"></div>
+ <p class="cap">Fonti: discografie Wikipedia e database RIAA. Fascia azzurra = 1993–2003.</p>
+ <blockquote class="quote">
+  <svg id="illTune" class="ill" viewBox="0 0 560 170" role="img" aria-label="Le sette corde di una chitarra accordata Si, Mi, La, Re, Sol, Si, Mi"></svg>
+  <p lang="en">«The last big movement was us. Other bands helped along the way, but we spearheaded that whole thing.»</p>
+  <footer class="mono">Jonathan Davis dei Korn in un'intervista a <a href="https://www.kerrang.com/amp/korns-jonathan-davis-on-nu-metal-the-last-big-movement-was-us">Kerrang!</a> (2019). In italiano: «L'ultimo grande movimento siamo stati noi. Altre band hanno aiutato, ma quella cosa l'abbiamo guidata noi».</footer>
+ </blockquote>
+</section>
+
+<section class="ch dk" id="fonti" data-t="Fonti">
+ <h2>Fonti</h2>
+ <p class="lede">Tutte le pagine da cui vengono i dati, consultate il 6 dicembre 2026 e raggruppate per sito. Le certificazioni sono controllate sul database RIAA (tranne i Korn), i picchi nel Regno Unito su Official Charts; quelli negli Stati Uniti vengono dalle discografie Wikipedia che citano Billboard, perché billboard.com non è consultabile da qui.</p>
+ <h3 style="margin-top:28px">Fonti in disaccordo</h3>
+ <ul id="disc" class="mono" style="font-size:13px"></ul>
+ <h3>Dati che mancano</h3>
+ <ul id="miss" class="mono" style="font-size:13px"></ul>
+ <div id="src"></div>
+ <p class="cap" style="margin-top:30px">Sette corde è una storia di <a href="../">Frequenze</a>, l'atlante dei generi musicali. Testi originali; nessun testo di canzone, foto o copertina: le illustrazioni sono disegnate nel codice.</p>
+</section>
+</main>
+<script>
+const D={"meta": {"titolo": "Sette corde", "perimetro": "Il nu metal negli Stati Uniti, da Bakersfield (Korn, 1993) a Meteora (2003)", "raccolti_il": "2026-12-06", "nota": "Ogni valore ha la sua fonte. Picchi USA dalle discografie Wikipedia che citano Billboard (billboard.com non si apre da qui). Certificazioni controllate sul database RIAA per Linkin Park, Limp Bizkit, Deftones, System of a Down e Slipknot; per i Korn il database restituisce un altro artista e restano i valori Wikipedia. Picchi UK e settimane controllati su officialcharts.com."}, "band": [{"id": "korn", "nome": "Korn", "citta": "Bakersfield, California", "serie": 1, "nascita": "1993", "fonte": "https://en.wikipedia.org/wiki/Korn"}, {"id": "deftones", "nome": "Deftones", "citta": "Sacramento, California", "serie": 2, "nascita": "1988", "fonte": "https://en.wikipedia.org/wiki/Deftones"}, {"id": "limp", "nome": "Limp Bizkit", "citta": "Jacksonville, Florida", "serie": 3, "nascita": "1994", "fonte": "https://en.wikipedia.org/wiki/Limp_Bizkit"}, {"id": "soad", "nome": "System of a Down", "citta": "Glendale, California", "serie": 4, "nascita": "1994", "fonte": "https://en.wikipedia.org/wiki/System_of_a_Down"}, {"id": "slipknot", "nome": "Slipknot", "citta": "Des Moines, Iowa", "serie": 5, "nascita": "1995", "fonte": "https://en.wikipedia.org/wiki/List_of_Slipknot_band_members"}, {"id": "lp", "nome": "Linkin Park", "citta": "Agoura Hills, California", "serie": 6, "nascita": "1996", "nota": "Si chiamano Xero (1996–1999) e Hybrid Theory (1999–2000) prima di diventare Linkin Park.", "fonte": "https://en.wikipedia.org/wiki/Linkin_Park"}, {"id": "lapd", "nome": "L.A.P.D.", "citta": "Bakersfield, California", "antenato": "korn", "nota": "Album Who's Laughing Now (1991); poi brevemente Creep, prima dei Korn.", "fonte": "https://en.wikipedia.org/wiki/Korn"}, {"id": "sexart", "nome": "Sexart", "citta": "Bakersfield, California", "antenato": "korn", "nota": "Fondati da Ryan Shuck e Jonathan Davis; Wikipedia non dà gli anni.", "fonte": "https://en.wikipedia.org/wiki/Orgy_(band)"}, {"id": "orgy", "nome": "Orgy", "citta": "Los Angeles", "contorno": true, "nascita": "1997", "nota": "Prima band della Elementree Records, l'etichetta dei Korn.", "fonte": "https://en.wikipedia.org/wiki/Orgy_(band)"}, {"id": "soil", "nome": "Soil", "citta": "Glendale, California", "antenato": "soad", "fonte": "https://en.wikipedia.org/wiki/System_of_a_Down"}, {"id": "housepain", "nome": "House of Pain", "citta": "Los Angeles", "antenato": "limp", "nascita": "1990", "fine": "1996", "fonte": "https://en.wikipedia.org/wiki/House_of_Pain"}, {"id": "greydaze", "nome": "Grey Daze", "citta": "Phoenix, Arizona", "antenato": "lp", "nascita": "1993", "fonte": "https://en.wikipedia.org/wiki/Grey_Daze"}, {"id": "papa", "nome": "Papa Roach", "citta": "Vacaville, California", "contorno": true, "fonte": "https://en.wikipedia.org/wiki/Papa_Roach_discography"}, {"id": "staind", "nome": "Staind", "citta": "Springfield, Massachusetts", "contorno": true, "fonte": "https://en.wikipedia.org/wiki/Staind_discography"}, {"id": "pod", "nome": "P.O.D.", "citta": "San Diego, California", "contorno": true, "fonte": "https://en.wikipedia.org/wiki/P.O.D._discography"}, {"id": "disturbed", "nome": "Disturbed", "citta": "Chicago, Illinois", "contorno": true, "fonte": "https://en.wikipedia.org/wiki/Disturbed_discography"}, {"id": "coal", "nome": "Coal Chamber", "citta": "Los Angeles", "contorno": true, "nascita": "1992", "nota": "Suonano al primo Ozzfest (1996); Sharon Osbourne diventa la loro manager.", "fonte": "https://en.wikipedia.org/wiki/Coal_Chamber"}], "membri": [{"persona": "Jonathan Davis", "band": "korn", "da": 1993, "a": 2026, "ruolo": "voce", "fonte": "https://en.wikipedia.org/wiki/List_of_Korn_band_members"}, {"persona": "James \"Munky\" Shaffer", "band": "korn", "da": 1993, "a": 2026, "ruolo": "chitarra", "fonte": "https://en.wikipedia.org/wiki/List_of_Korn_band_members"}, {"persona": "Brian \"Head\" Welch", "band": "korn", "da": 1993, "a": 2005, "ruolo": "chitarra", "fonte": "https://en.wikipedia.org/wiki/List_of_Korn_band_members", "nota": "Lascia all'inizio del 2005."}, {"persona": "Brian \"Head\" Welch", "band": "korn", "da": 2013, "a": 2026, "ruolo": "chitarra", "fonte": "https://en.wikipedia.org/wiki/List_of_Korn_band_members"}, {"persona": "Reginald \"Fieldy\" Arvizu", "band": "korn", "da": 1993, "a": 2021, "ruolo": "basso", "fonte": "https://en.wikipedia.org/wiki/List_of_Korn_band_members", "nota": "Pausa da giugno 2021, poi uscita definitiva."}, {"persona": "David Silveria", "band": "korn", "da": 1993, "a": 2006, "ruolo": "batteria", "fonte": "https://en.wikipedia.org/wiki/List_of_Korn_band_members", "nota": "«Pausa temporanea» da dicembre 2006."}, {"persona": "Ray Luzier", "band": "korn", "da": 2008, "a": 2026, "ruolo": "batteria", "fonte": "https://en.wikipedia.org/wiki/List_of_Korn_band_members"}, {"persona": "Richard Morrill", "band": "lapd", "da": 1989, "a": 1991, "ruolo": "voce", "fonte": "https://en.wikipedia.org/wiki/Korn", "verifica": "Anno d'inizio non indicato; lascia dopo Who's Laughing Now (1991)."}, {"persona": "James \"Munky\" Shaffer", "band": "lapd", "da": 1989, "a": 1993, "ruolo": "chitarra", "fonte": "https://en.wikipedia.org/wiki/Korn", "verifica": "Anno d'inizio di L.A.P.D. da confermare."}, {"persona": "Reginald \"Fieldy\" Arvizu", "band": "lapd", "da": 1989, "a": 1993, "ruolo": "basso", "fonte": "https://en.wikipedia.org/wiki/Korn", "verifica": "Anno d'inizio di L.A.P.D. da confermare."}, {"persona": "David Silveria", "band": "lapd", "da": 1989, "a": 1993, "ruolo": "batteria", "fonte": "https://en.wikipedia.org/wiki/Korn", "verifica": "Entra a 16 anni; anno da confermare."}, {"persona": "Jonathan Davis", "band": "sexart", "da": 1991, "a": 1993, "ruolo": "voce", "fonte": "https://en.wikipedia.org/wiki/Orgy_(band)", "verifica": "Wikipedia non dà gli anni di Sexart."}, {"persona": "Ryan Shuck", "band": "sexart", "da": 1991, "a": 1993, "ruolo": "chitarra", "fonte": "https://en.wikipedia.org/wiki/Orgy_(band)", "verifica": "Wikipedia non dà gli anni di Sexart."}, {"persona": "Ryan Shuck", "band": "orgy", "da": 1997, "a": 2005, "ruolo": "chitarra", "fonte": "https://en.wikipedia.org/wiki/Orgy_(band)"}, {"persona": "Jay Gordon", "band": "orgy", "da": 1997, "a": 2005, "ruolo": "voce", "fonte": "https://en.wikipedia.org/wiki/Orgy_(band)"}, {"persona": "Amir Derakh", "band": "orgy", "da": 1997, "a": 2005, "ruolo": "chitarra", "fonte": "https://en.wikipedia.org/wiki/Orgy_(band)"}, {"persona": "Paige Haley", "band": "orgy", "da": 1997, "a": 2005, "ruolo": "basso", "fonte": "https://en.wikipedia.org/wiki/Orgy_(band)"}, {"persona": "Bobby Hewitt", "band": "orgy", "da": 1997, "a": 2005, "ruolo": "batteria", "fonte": "https://en.wikipedia.org/wiki/Orgy_(band)"}, {"persona": "Chino Moreno", "band": "deftones", "da": 1988, "a": 2026, "ruolo": "voce", "fonte": "https://en.wikipedia.org/wiki/Deftones"}, {"persona": "Stephen Carpenter", "band": "deftones", "da": 1988, "a": 2026, "ruolo": "chitarra", "fonte": "https://en.wikipedia.org/wiki/Deftones"}, {"persona": "Abe Cunningham", "band": "deftones", "da": 1988, "a": 1990, "ruolo": "batteria", "fonte": "https://en.wikipedia.org/wiki/Deftones", "nota": "Lascia per i Phallucy."}, {"persona": "Abe Cunningham", "band": "deftones", "da": 1993, "a": 2026, "ruolo": "batteria", "fonte": "https://en.wikipedia.org/wiki/Deftones"}, {"persona": "Dominic Garcia", "band": "deftones", "da": 1988, "a": 1991, "ruolo": "basso, poi batteria", "fonte": "https://en.wikipedia.org/wiki/Deftones"}, {"persona": "Chi Cheng", "band": "deftones", "da": 1990, "a": 2008, "ruolo": "basso", "fonte": "https://en.wikipedia.org/wiki/Deftones", "nota": "Incidente stradale il 4/11/2008."}, {"persona": "John Taylor", "band": "deftones", "da": 1991, "a": 1993, "ruolo": "batteria", "fonte": "https://en.wikipedia.org/wiki/Deftones"}, {"persona": "Frank Delgado", "band": "deftones", "da": 1999, "a": 2026, "ruolo": "tastiere, giradischi", "fonte": "https://en.wikipedia.org/wiki/Deftones", "nota": "In tour con la band dal 1996."}, {"persona": "Sergio Vega", "band": "deftones", "da": 2009, "a": 2021, "ruolo": "basso", "fonte": "https://en.wikipedia.org/wiki/Deftones"}, {"persona": "Fred Durst", "band": "limp", "da": 1994, "a": 2026, "ruolo": "voce", "fonte": "https://en.wikipedia.org/wiki/Limp_Bizkit"}, {"persona": "Sam Rivers", "band": "limp", "da": 1994, "a": 2015, "ruolo": "basso", "fonte": "https://en.wikipedia.org/wiki/Limp_Bizkit", "nota": "Lascia per una malattia al fegato (NPR)."}, {"persona": "Sam Rivers", "band": "limp", "da": 2018, "a": 2025, "ruolo": "basso", "fonte": "https://www.npr.org/2025/10/19/nx-s1-5579565/sam-rivers-limp-bizkit-dies"}, {"persona": "John Otto", "band": "limp", "da": 1994, "a": 2026, "ruolo": "batteria", "fonte": "https://en.wikipedia.org/wiki/Limp_Bizkit"}, {"persona": "Wes Borland", "band": "limp", "da": 1995, "a": 2001, "ruolo": "chitarra", "fonte": "https://en.wikipedia.org/wiki/Limp_Bizkit", "verifica": "Anno d'ingresso da confermare; lascia nell'ottobre 2001."}, {"persona": "Wes Borland", "band": "limp", "da": 2004, "a": 2026, "ruolo": "chitarra", "fonte": "https://en.wikipedia.org/wiki/Limp_Bizkit", "nota": "Rientra nell'agosto 2004 e torna per la reunion del 2009."}, {"persona": "Mike Smith", "band": "limp", "da": 2001, "a": 2004, "ruolo": "chitarra", "fonte": "https://en.wikipedia.org/wiki/Limp_Bizkit", "nota": "Lascia nell'agosto 2004."}, {"persona": "DJ Lethal", "band": "limp", "da": 1996, "a": 2012, "ruolo": "giradischi", "fonte": "https://en.wikipedia.org/wiki/Limp_Bizkit", "verifica": "Anno d'ingresso: «prima del primo album»."}, {"persona": "DJ Lethal", "band": "limp", "da": 2018, "a": 2026, "ruolo": "giradischi", "fonte": "https://en.wikipedia.org/wiki/Limp_Bizkit"}, {"persona": "Everlast", "band": "housepain", "da": 1990, "a": 1996, "ruolo": "voce", "fonte": "https://en.wikipedia.org/wiki/House_of_Pain"}, {"persona": "Danny Boy", "band": "housepain", "da": 1990, "a": 1996, "ruolo": "voce", "fonte": "https://en.wikipedia.org/wiki/House_of_Pain"}, {"persona": "DJ Lethal", "band": "housepain", "da": 1990, "a": 1996, "ruolo": "giradischi", "fonte": "https://en.wikipedia.org/wiki/House_of_Pain", "verifica": "Entra dopo la nascita del gruppo, anno non indicato."}, {"persona": "Serj Tankian", "band": "soad", "da": 1994, "a": 2026, "ruolo": "voce", "fonte": "https://en.wikipedia.org/wiki/System_of_a_Down", "nota": "Pausa della band 2006–2010."}, {"persona": "Daron Malakian", "band": "soad", "da": 1994, "a": 2026, "ruolo": "chitarra", "fonte": "https://en.wikipedia.org/wiki/System_of_a_Down"}, {"persona": "Shavo Odadjian", "band": "soad", "da": 1994, "a": 2026, "ruolo": "basso", "fonte": "https://en.wikipedia.org/wiki/System_of_a_Down"}, {"persona": "Ontronik \"Andy\" Khachaturian", "band": "soad", "da": 1994, "a": 1997, "ruolo": "batteria", "fonte": "https://en.wikipedia.org/wiki/System_of_a_Down", "nota": "Si rompe una mano; lo sostituisce Dolmayan a metà 1997."}, {"persona": "John Dolmayan", "band": "soad", "da": 1997, "a": 2026, "ruolo": "batteria", "fonte": "https://en.wikipedia.org/wiki/System_of_a_Down"}, {"persona": "Serj Tankian", "band": "soil", "da": 1993, "a": 1994, "ruolo": "voce", "fonte": "https://en.wikipedia.org/wiki/System_of_a_Down", "verifica": "Anno di nascita dei Soil da confermare."}, {"persona": "Daron Malakian", "band": "soil", "da": 1993, "a": 1994, "ruolo": "chitarra", "fonte": "https://en.wikipedia.org/wiki/System_of_a_Down", "verifica": "Anno di nascita dei Soil da confermare."}, {"persona": "Dave Hakopyan", "band": "soil", "da": 1993, "a": 1994, "ruolo": "basso", "fonte": "https://en.wikipedia.org/wiki/System_of_a_Down", "verifica": "Anno di nascita dei Soil da confermare."}, {"persona": "Domingo \"Dingo\" Laranio", "band": "soil", "da": 1993, "a": 1994, "ruolo": "batteria", "fonte": "https://en.wikipedia.org/wiki/System_of_a_Down", "verifica": "Anno di nascita dei Soil da confermare."}, {"persona": "Shavo Odadjian", "band": "soil", "da": 1993, "a": 1994, "ruolo": "manager, poi chitarra", "fonte": "https://en.wikipedia.org/wiki/System_of_a_Down", "verifica": "Anno da confermare."}, {"persona": "Sid Wilson", "band": "slipknot", "da": 1998, "a": 2026, "ruolo": "giradischi (#0)", "fonte": "https://en.wikipedia.org/wiki/List_of_Slipknot_band_members", "num": "0", "nota": "Allontanato nell'agosto 2026."}, {"persona": "Joey Jordison", "band": "slipknot", "da": 1995, "a": 2013, "ruolo": "batteria (#1)", "fonte": "https://en.wikipedia.org/wiki/List_of_Slipknot_band_members", "num": "1", "nota": "Licenziato nel dicembre 2013."}, {"persona": "Paul Gray", "band": "slipknot", "da": 1995, "a": 2010, "ruolo": "basso (#2)", "fonte": "https://en.wikipedia.org/wiki/List_of_Slipknot_band_members", "num": "2"}, {"persona": "Greg \"Cuddles\" Welts", "band": "slipknot", "da": 1997, "a": 1998, "ruolo": "percussioni (#3)", "fonte": "https://en.wikipedia.org/wiki/List_of_Slipknot_band_members", "num": "3"}, {"persona": "Chris Fehn", "band": "slipknot", "da": 1998, "a": 2019, "ruolo": "percussioni (#3)", "fonte": "https://en.wikipedia.org/wiki/List_of_Slipknot_band_members", "num": "3"}, {"persona": "Josh \"Gnar\" Brainard", "band": "slipknot", "da": 1995, "a": 1998, "ruolo": "chitarra (#4)", "fonte": "https://en.wikipedia.org/wiki/List_of_Slipknot_band_members", "num": "4"}, {"persona": "Jim Root", "band": "slipknot", "da": 1999, "a": 2026, "ruolo": "chitarra (#4)", "fonte": "https://en.wikipedia.org/wiki/List_of_Slipknot_band_members", "num": "4"}, {"persona": "Craig \"133\" Jones", "band": "slipknot", "da": 1996, "a": 2023, "ruolo": "campionatori (#5)", "fonte": "https://en.wikipedia.org/wiki/List_of_Slipknot_band_members", "num": "5"}, {"persona": "Shawn \"Clown\" Crahan", "band": "slipknot", "da": 1995, "a": 2026, "ruolo": "percussioni (#6)", "fonte": "https://en.wikipedia.org/wiki/List_of_Slipknot_band_members", "num": "6"}, {"persona": "Mick Thomson", "band": "slipknot", "da": 1996, "a": 2026, "ruolo": "chitarra (#7)", "fonte": "https://en.wikipedia.org/wiki/List_of_Slipknot_band_members", "num": "7"}, {"persona": "Corey Taylor", "band": "slipknot", "da": 1997, "a": 2026, "ruolo": "voce (#8)", "fonte": "https://en.wikipedia.org/wiki/List_of_Slipknot_band_members", "num": "8"}, {"persona": "Anders Colsefni", "band": "slipknot", "da": 1995, "a": 1997, "ruolo": "voce", "fonte": "https://en.wikipedia.org/wiki/List_of_Slipknot_band_members"}, {"persona": "Donnie Steele", "band": "slipknot", "da": 1995, "a": 1996, "ruolo": "chitarra", "fonte": "https://en.wikipedia.org/wiki/List_of_Slipknot_band_members"}, {"persona": "Jay Weinberg", "band": "slipknot", "da": 2015, "a": 2023, "ruolo": "batteria", "fonte": "https://en.wikipedia.org/wiki/List_of_Slipknot_band_members"}, {"persona": "Alessandro Venturella", "band": "slipknot", "da": 2015, "a": 2026, "ruolo": "basso", "fonte": "https://en.wikipedia.org/wiki/List_of_Slipknot_band_members"}, {"persona": "Michael Pfaff", "band": "slipknot", "da": 2022, "a": 2026, "ruolo": "percussioni", "fonte": "https://en.wikipedia.org/wiki/List_of_Slipknot_band_members"}, {"persona": "Eloy Casagrande", "band": "slipknot", "da": 2024, "a": 2026, "ruolo": "batteria", "fonte": "https://en.wikipedia.org/wiki/List_of_Slipknot_band_members"}, {"persona": "Mike Shinoda", "band": "lp", "da": 1996, "a": 2026, "ruolo": "voce, chitarra, tastiere", "fonte": "https://en.wikipedia.org/wiki/List_of_Linkin_Park_band_members"}, {"persona": "Brad Delson", "band": "lp", "da": 1996, "a": 2026, "ruolo": "chitarra", "fonte": "https://en.wikipedia.org/wiki/List_of_Linkin_Park_band_members", "nota": "Dal 2024 non va più in tour."}, {"persona": "Rob Bourdon", "band": "lp", "da": 1996, "a": 2017, "ruolo": "batteria", "fonte": "https://en.wikipedia.org/wiki/List_of_Linkin_Park_band_members", "verifica": "Esce durante la pausa dopo il 2017, senza data."}, {"persona": "Joe Hahn", "band": "lp", "da": 1996, "a": 2026, "ruolo": "giradischi", "fonte": "https://en.wikipedia.org/wiki/List_of_Linkin_Park_band_members"}, {"persona": "Dave Farrell", "band": "lp", "da": 1996, "a": 1999, "ruolo": "basso", "fonte": "https://en.wikipedia.org/wiki/List_of_Linkin_Park_band_members", "nota": "In tour con i Tasty Snax."}, {"persona": "Dave Farrell", "band": "lp", "da": 2000, "a": 2026, "ruolo": "basso", "fonte": "https://en.wikipedia.org/wiki/List_of_Linkin_Park_band_members"}, {"persona": "Mark Wakefield", "band": "lp", "da": 1996, "a": 1999, "ruolo": "voce", "fonte": "https://en.wikipedia.org/wiki/List_of_Linkin_Park_band_members"}, {"persona": "Kyle Christner", "band": "lp", "da": 1999, "a": 1999, "ruolo": "basso", "fonte": "https://en.wikipedia.org/wiki/List_of_Linkin_Park_band_members"}, {"persona": "Chester Bennington", "band": "lp", "da": 1999, "a": 2017, "ruolo": "voce", "fonte": "https://en.wikipedia.org/wiki/List_of_Linkin_Park_band_members"}, {"persona": "Emily Armstrong", "band": "lp", "da": 2024, "a": 2026, "ruolo": "voce", "fonte": "https://en.wikipedia.org/wiki/List_of_Linkin_Park_band_members"}, {"persona": "Colin Brittain", "band": "lp", "da": 2024, "a": 2026, "ruolo": "batteria", "fonte": "https://en.wikipedia.org/wiki/List_of_Linkin_Park_band_members"}, {"persona": "Chester Bennington", "band": "greydaze", "da": 1993, "a": 1998, "ruolo": "voce", "fonte": "https://en.wikipedia.org/wiki/Grey_Daze"}, {"persona": "Sean Dowdell", "band": "greydaze", "da": 1993, "a": 2001, "ruolo": "batteria", "fonte": "https://en.wikipedia.org/wiki/Grey_Daze"}, {"persona": "Jonathan Krause", "band": "greydaze", "da": 1993, "a": 1995, "ruolo": "basso", "fonte": "https://en.wikipedia.org/wiki/Grey_Daze"}, {"persona": "Steve Mitchell", "band": "greydaze", "da": 1993, "a": 1994, "ruolo": "chitarra", "fonte": "https://en.wikipedia.org/wiki/Grey_Daze"}, {"persona": "Jason Barnes", "band": "greydaze", "da": 1994, "a": 1995, "ruolo": "chitarra", "fonte": "https://en.wikipedia.org/wiki/Grey_Daze"}, {"persona": "Bobby Benish", "band": "greydaze", "da": 1995, "a": 2001, "ruolo": "chitarra", "fonte": "https://en.wikipedia.org/wiki/Grey_Daze"}, {"persona": "Mace Beyers", "band": "greydaze", "da": 1995, "a": 1998, "ruolo": "basso", "fonte": "https://en.wikipedia.org/wiki/Grey_Daze"}], "album": [{"band": "korn", "titolo": "Korn", "uscita": "1994-10-11", "etichetta": "Immortal/Epic", "picco_us": 72, "picco_uk": null, "riaa": "2× Platino", "fonte": "https://en.wikipedia.org/wiki/Korn_(album)", "produttore": ["Ross Robinson"], "studio": ["Indigo Ranch"], "discordanza": "La discografia Wikipedia dà n. 181 nel Regno Unito; Official Charts non registra l'album (tiene solo le prime 100 posizioni)."}, {"band": "korn", "titolo": "Life Is Peachy", "uscita": "1996-10-15", "etichetta": "Immortal/Epic", "picco_us": 3, "picco_uk": 32, "riaa": "2× Platino", "fonte": "https://en.wikipedia.org/wiki/Life_Is_Peachy", "produttore": ["Ross Robinson"], "studio": ["Indigo Ranch"], "prima_settimana": 106000, "sett_uk": 3}, {"band": "korn", "titolo": "Follow the Leader", "uscita": "1998-08-18", "etichetta": "Immortal/Epic", "picco_us": 1, "picco_uk": 5, "riaa": "5× Platino", "fonte": "https://en.wikipedia.org/wiki/Follow_the_Leader_(Korn_album)", "produttore": ["Steve Thompson", "Toby Wright"], "studio": ["NRG"], "prima_settimana": 268000, "sett_uk": 5}, {"band": "korn", "titolo": "Issues", "uscita": "1999-11-16", "etichetta": "Immortal/Epic", "picco_us": 1, "picco_uk": 37, "riaa": "3× Platino (22/12/1999)", "fonte": "https://en.wikipedia.org/wiki/Issues_(Korn_album)", "produttore": ["Brendan O'Brien"], "studio": ["A&M", "Southern Tracks"], "prima_settimana": 575000, "sett_uk": 3, "verifica": "Wikipedia scrive «575.000 copie» senza dire che è la prima settimana."}, {"band": "korn", "titolo": "Untouchables", "uscita": "2002-06-11", "etichetta": "Immortal/Epic", "picco_us": 2, "picco_uk": 4, "riaa": "Platino", "fonte": "https://en.wikipedia.org/wiki/Untouchables_(album)", "produttore": ["Michael Beinhorn"], "studio": ["Conway", "The Village"], "prima_settimana": 495991, "sett_uk": 15, "nota": "Costo di registrazione stimato in 3 milioni di dollari; uscito in rete due mesi prima."}, {"band": "korn", "titolo": "Take a Look in the Mirror", "uscita": "2003-11-21", "etichetta": "Immortal/Epic", "picco_us": 9, "picco_uk": 53, "riaa": "Platino", "fonte": "https://en.wikipedia.org/wiki/Take_a_Look_in_the_Mirror", "produttore": ["Jonathan Davis", "Frank Filipetti"], "prima_settimana": 179000, "sett_uk": 1, "discordanza": "Il testo della pagina dice esordio al n. 19, la tabella dà picco n. 9."}, {"band": "korn", "titolo": "See You on the Other Side", "uscita": "2005-12-06", "etichetta": "Virgin", "picco_us": 3, "picco_uk": 71, "riaa": "Platino", "fonte": "https://en.wikipedia.org/wiki/Korn_discography", "sett_uk": 2}, {"band": "deftones", "titolo": "Adrenaline", "uscita": "1995-10-03", "etichetta": "Maverick", "picco_us": null, "picco_uk": null, "riaa": "Platino (23/9/2008)", "fonte": "https://en.wikipedia.org/wiki/Adrenaline_(album)", "produttore": ["Terry Date", "Ross Robinson (Fist)"], "studio": ["Bad Animals", "Sound City"], "nota": "Mai nella Billboard 200: n. 23 nella Heatseekers."}, {"band": "deftones", "titolo": "Around the Fur", "uscita": "1997-10-28", "etichetta": "Maverick", "picco_us": 29, "picco_uk": 56, "riaa": "Platino (7/6/2011)", "fonte": "https://en.wikipedia.org/wiki/Around_the_Fur", "produttore": ["Terry Date"], "studio": ["Studio Litho"], "prima_settimana": 43000, "sett_uk": 1}, {"band": "deftones", "titolo": "White Pony", "uscita": "2000-06-20", "etichetta": "Maverick", "picco_us": 3, "picco_uk": 13, "riaa": "2× Platino (3/7/2025)", "fonte": "https://en.wikipedia.org/wiki/White_Pony", "produttore": ["Terry Date"], "studio": ["The Plant", "Larrabee"], "prima_settimana": 178000, "sett_uk": 3, "nota": "Esordio n. 3 dietro Britney Spears ed Eminem; Grammy 2001 per Elite."}, {"band": "deftones", "titolo": "Deftones", "uscita": "2003-05-20", "etichetta": "Maverick", "picco_us": 2, "picco_uk": 7, "riaa": "Oro (7/7/2003)", "fonte": "https://en.wikipedia.org/wiki/Deftones_(album)", "produttore": ["Terry Date"], "studio": ["Larrabee", "Studio X", "The Spot"], "prima_settimana": 167000, "sett_uk": 4, "nota": "Esordio n. 2 dietro 14 Shades of Grey degli Staind."}, {"band": "deftones", "titolo": "Saturday Night Wrist", "uscita": "2006-10-31", "etichetta": "Maverick", "picco_us": 10, "picco_uk": 33, "riaa": "Oro (3/7/2025)", "fonte": "https://en.wikipedia.org/wiki/Deftones_discography"}, {"band": "limp", "titolo": "Three Dollar Bill, Y'all", "uscita": "1997-07-01", "etichetta": "Flip/Interscope", "picco_us": 22, "picco_uk": 50, "riaa": "2× Platino (3/7/2001)", "fonte": "https://en.wikipedia.org/wiki/Three_Dollar_Bill,_Y%27all", "produttore": ["Ross Robinson"], "studio": ["Indigo Ranch"], "sett_uk": 10, "nota": "Interscope paga 5.000 dollari a una radio di Portland per 50 passaggi di Counterfeit."}, {"band": "limp", "titolo": "Significant Other", "uscita": "1999-06-22", "etichetta": "Flip/Interscope", "picco_us": 1, "picco_uk": 10, "riaa": "7× Platino (13/9/2001)", "fonte": "https://en.wikipedia.org/wiki/Significant_Other_(album)", "produttore": ["Terry Date", "DJ Premier"], "studio": ["NRG", "Westlake", "D&D"], "prima_settimana": 643874, "sett_uk": 47}, {"band": "limp", "titolo": "Chocolate Starfish and the Hot Dog Flavored Water", "uscita": "2000-10-17", "etichetta": "Flip/Interscope", "picco_us": 1, "picco_uk": 1, "riaa": "6× Platino (23/4/2002)", "fonte": "https://en.wikipedia.org/wiki/Chocolate_Starfish_and_the_Hot_Dog_Flavored_Water", "produttore": ["Terry Date", "DJ Lethal", "Swizz Beatz"], "studio": ["NRG", "Westlake", "Larrabee", "Studio Litho"], "prima_settimana": 1054511, "sett_uk": 54, "nota": "Circa 400.000 copie il primo giorno; la miglior prima settimana di un album rock da quando esiste SoundScan (1991)."}, {"band": "limp", "titolo": "Results May Vary", "uscita": "2003-09-23", "etichetta": "Flip/Interscope", "picco_us": 3, "picco_uk": 7, "riaa": "Platino (3/6/2008)", "fonte": "https://en.wikipedia.org/wiki/Results_May_Vary", "produttore": ["Terry Date", "Fred Durst"], "studio": ["Record Plant", "NRG"], "prima_settimana": 325000, "sett_uk": 7}, {"band": "soad", "titolo": "System of a Down", "uscita": "1998-06-30", "etichetta": "American", "picco_us": 124, "picco_uk": null, "riaa": "2× Platino (19/7/2022)", "fonte": "https://en.wikipedia.org/wiki/System_of_a_Down_(album)", "produttore": ["Rick Rubin"], "studio": ["Sound City"], "discordanza": "N. 124 nella corsa del 1998, n. 113 nel rientro dal 2002: la discografia mostra solo 113. Official Charts lo registra solo nel 2025 (n. 58)."}, {"band": "soad", "titolo": "Toxicity", "uscita": "2001-09-04", "etichetta": "American", "picco_us": 1, "picco_uk": 13, "riaa": "7× Platino (28/8/2026)", "fonte": "https://en.wikipedia.org/wiki/Toxicity_(album)", "produttore": ["Rick Rubin", "Daron Malakian"], "studio": ["Cello"], "prima_settimana": 220000, "sett_uk": 48, "nota": "Billboard annuncia l'esordio al n. 1 il 13 settembre 2001, due giorni dopo l'11 settembre."}, {"band": "soad", "titolo": "Steal This Album!", "uscita": "2002-11-26", "etichetta": "American/Columbia", "picco_us": 15, "picco_uk": 56, "riaa": "Platino (29/7/2004)", "fonte": "https://en.wikipedia.org/wiki/Steal_This_Album!", "produttore": ["Rick Rubin", "Daron Malakian"], "studio": ["Cello"], "sett_uk": 4}, {"band": "soad", "titolo": "Mezmerize", "uscita": "2005-05-17", "etichetta": "American/Columbia", "picco_us": 1, "picco_uk": 2, "riaa": "2× Platino (19/7/2022)", "fonte": "https://en.wikipedia.org/wiki/Mezmerize", "produttore": ["Rick Rubin", "Daron Malakian"], "prima_settimana": 453000, "sett_uk": 15}, {"band": "soad", "titolo": "Hypnotize", "uscita": "2005-11-22", "etichetta": "American/Columbia", "picco_us": 1, "picco_uk": 11, "riaa": "Platino (13/12/2005)", "fonte": "https://en.wikipedia.org/wiki/System_of_a_Down_discography", "produttore": ["Rick Rubin", "Daron Malakian"], "prima_settimana": 320185, "sett_uk": 8, "nota": "Prima band a esordire due volte al n. 1 con album di inediti nello stesso anno (comunicato Sony, 30/11/2005).", "fonte2": "https://sony.mediaroom.com/2005-11-30-System-Of-A-Down-Makes-Chart-History-As-New-Album-Hypnotize-Debuts-on-Billboard-Top-200-at-1"}, {"band": "slipknot", "titolo": "Slipknot", "uscita": "1999-06-29", "etichetta": "Roadrunner", "picco_us": 51, "picco_uk": 37, "riaa": "3× Platino (5/9/2025)", "fonte": "https://en.wikipedia.org/wiki/Slipknot_(album)", "produttore": ["Ross Robinson"], "studio": ["Indigo Ranch"], "sett_uk": 25, "nota": "Platino il 2/5/2000: il primo per un album Roadrunner."}, {"band": "slipknot", "titolo": "Iowa", "uscita": "2001-08-28", "etichetta": "Roadrunner", "picco_us": 3, "picco_uk": 1, "riaa": "Platino (10/10/2001)", "fonte": "https://en.wikipedia.org/wiki/Iowa_(album)", "produttore": ["Ross Robinson"], "studio": ["Sound City", "Sound Image"], "sett_uk": 13}, {"band": "slipknot", "titolo": "Vol. 3: (The Subliminal Verses)", "uscita": "2004-05-25", "etichetta": "Roadrunner", "picco_us": 2, "picco_uk": 5, "riaa": "Platino (21/2/2005)", "fonte": "https://en.wikipedia.org/wiki/Slipknot_discography", "produttore": ["Rick Rubin"], "sett_uk": 11, "verifica": "Produttore da confermare sulla pagina dell'album."}, {"band": "lp", "titolo": "Hybrid Theory", "uscita": "2000-10-24", "etichetta": "Warner Bros.", "picco_us": 2, "picco_uk": 4, "riaa": "12× Platino (11/9/2020), Diamante dal 2005", "fonte": "https://en.wikipedia.org/wiki/Hybrid_Theory", "produttore": ["Don Gilmore"], "studio": ["NRG"], "prima_settimana": 50000, "sett_uk": 215, "esordio_us": 16, "nota": "Esordio al n. 16, picco al n. 2 solo nel 2002; 4,8 milioni di copie nel 2001, album più venduto dell'anno negli Stati Uniti."}, {"band": "lp", "titolo": "Reanimation", "uscita": "2002-07-30", "etichetta": "Warner Bros.", "picco_us": 2, "picco_uk": 3, "riaa": "Platino", "fonte": "https://en.wikipedia.org/wiki/Linkin_Park_albums_discography", "sett_uk": 100, "nota": "Album di remix."}, {"band": "lp", "titolo": "Meteora", "uscita": "2003-03-25", "etichetta": "Warner Bros.", "picco_us": 1, "picco_uk": 1, "riaa": "Diamante (5/10/2026)", "fonte": "https://en.wikipedia.org/wiki/Meteora_(album)", "produttore": ["Don Gilmore"], "studio": ["NRG"], "prima_settimana": 810400, "sett_uk": 81}, {"band": "lp", "titolo": "Minutes to Midnight", "uscita": "2007-05-15", "etichetta": "Warner Bros.", "picco_us": 1, "picco_uk": 1, "riaa": "5× Platino (12/5/2022)", "fonte": "https://en.wikipedia.org/wiki/Linkin_Park_albums_discography", "sett_uk": 53}, {"band": "orgy", "titolo": "Candyass", "uscita": "1998-08-18", "etichetta": "Elementree/Reprise", "picco_us": 32, "picco_uk": null, "riaa": "Platino", "fonte": "https://en.wikipedia.org/wiki/Orgy_(band)"}, {"band": "papa", "titolo": "Infest", "uscita": "2000-04-25", "etichetta": "DreamWorks", "picco_us": 5, "picco_uk": 9, "riaa": "4× Platino", "fonte": "https://en.wikipedia.org/wiki/Papa_Roach_discography", "verifica": "Etichetta da confermare."}, {"band": "papa", "titolo": "Lovehatetragedy", "uscita": "2002-06-18", "etichetta": "DreamWorks", "picco_us": 2, "picco_uk": 4, "riaa": "Oro", "fonte": "https://en.wikipedia.org/wiki/Papa_Roach_discography", "verifica": "Etichetta da confermare."}, {"band": "staind", "titolo": "Dysfunction", "uscita": "1999-04-13", "etichetta": "Flip/Elektra", "picco_us": 74, "picco_uk": null, "riaa": "2× Platino", "fonte": "https://en.wikipedia.org/wiki/Staind_discography", "verifica": "Etichetta da confermare."}, {"band": "staind", "titolo": "Break the Cycle", "uscita": "2001-05-08", "etichetta": "Flip/Elektra", "picco_us": 1, "picco_uk": null, "riaa": "7× Platino", "fonte": "https://en.wikipedia.org/wiki/Staind_discography", "verifica": "Picco UK della discografia (n. 1) da controllare su Official Charts."}, {"band": "staind", "titolo": "14 Shades of Grey", "uscita": "2003-05-20", "etichetta": "Flip/Elektra", "picco_us": 1, "picco_uk": 16, "riaa": "Platino", "fonte": "https://en.wikipedia.org/wiki/Staind_discography"}, {"band": "pod", "titolo": "The Fundamental Elements of Southtown", "uscita": "1999-08-17", "etichetta": "Atlantic", "picco_us": 51, "picco_uk": null, "riaa": "Platino", "fonte": "https://en.wikipedia.org/wiki/P.O.D._discography"}, {"band": "pod", "titolo": "Satellite", "uscita": "2001-09-11", "etichetta": "Atlantic", "picco_us": 6, "picco_uk": null, "riaa": "3× Platino", "fonte": "https://en.wikipedia.org/wiki/P.O.D._discography", "nota": "Uscito l'11 settembre 2001."}, {"band": "disturbed", "titolo": "The Sickness", "uscita": "2000-03-07", "etichetta": "Giant", "picco_us": 29, "picco_uk": null, "riaa": "5× Platino", "fonte": "https://en.wikipedia.org/wiki/Disturbed_discography"}, {"band": "disturbed", "titolo": "Believe", "uscita": "2002-09-17", "etichetta": "Reprise", "picco_us": 1, "picco_uk": null, "riaa": "2× Platino", "fonte": "https://en.wikipedia.org/wiki/Disturbed_discography"}, {"band": "coal", "titolo": "Chamber Music", "uscita": "1999-09-07", "etichetta": "Roadrunner", "picco_us": 22, "picco_uk": null, "riaa": null, "fonte": "https://en.wikipedia.org/wiki/Coal_Chamber", "verifica": "Data di uscita da confermare."}], "fonti_uk": {"korn": "https://www.officialcharts.com/artist/355/korn/", "deftones": "https://www.officialcharts.com/artist/202/deftones/", "limp": "https://www.officialcharts.com/artist/3395/limp-bizkit/", "soad": "https://www.officialcharts.com/artist/5272/system-of-a-down/", "slipknot": "https://www.officialcharts.com/artist/7945/slipknot/", "lp": "https://www.officialcharts.com/artist/9854/linkin-park/"}, "fonti_riaa": {"lp": "https://www.riaa.com/gold-platinum/?tab_active=default-award&se=linkin+park", "limp": "https://www.riaa.com/gold-platinum/?tab_active=default-award&se=limp+bizkit", "deftones": "https://www.riaa.com/gold-platinum/?tab_active=default-award&se=deftones", "soad": "https://www.riaa.com/gold-platinum/?tab_active=default-award&se=system+of+a+down", "slipknot": "https://www.riaa.com/gold-platinum/?tab_active=default-award&se=slipknot"}, "luoghi": [{"id": "bakersfield", "nome": "Bakersfield", "tipo": "città", "band": "korn", "lat": 35.373, "lon": -119.019}, {"id": "sacramento", "nome": "Sacramento", "tipo": "città", "band": "deftones", "lat": 38.582, "lon": -121.494}, {"id": "jacksonville", "nome": "Jacksonville", "tipo": "città", "band": "limp", "lat": 30.332, "lon": -81.656}, {"id": "glendale", "nome": "Glendale", "tipo": "città", "band": "soad", "lat": 34.143, "lon": -118.255}, {"id": "desmoines", "nome": "Des Moines", "tipo": "città", "band": "slipknot", "lat": 41.587, "lon": -93.625}, {"id": "agoura", "nome": "Agoura Hills", "tipo": "città", "band": "lp", "lat": 34.153, "lon": -118.762}, {"id": "Indigo Ranch", "nome": "Indigo Ranch", "tipo": "studio", "zona": "Malibu", "lat": 34.026, "lon": -118.78}, {"id": "NRG", "nome": "NRG Recording Studios", "tipo": "studio", "zona": "North Hollywood", "lat": 34.187, "lon": -118.381}, {"id": "Cello", "nome": "Cello Studios", "tipo": "studio", "zona": "Hollywood", "lat": 34.098, "lon": -118.329}, {"id": "Sound City", "nome": "Sound City", "tipo": "studio", "zona": "Van Nuys", "lat": 34.19, "lon": -118.451}, {"id": "Studio Litho", "nome": "Studio Litho", "tipo": "studio", "zona": "Seattle", "lat": 47.606, "lon": -122.332}, {"id": "The Plant", "nome": "The Plant", "tipo": "studio", "zona": "Sausalito", "lat": 37.859, "lon": -122.485}, {"id": "woodstock99", "nome": "Woodstock '99", "tipo": "festival", "zona": "Griffiss Air Force Base, Rome (New York)", "lat": 43.213, "lon": -75.456, "fonte": "https://en.wikipedia.org/wiki/Woodstock_%2799"}], "luoghi_nota": "Coordinate del centro della città o del quartiere, approssimate al millesimo: servono solo a disegnare la mappa.", "eventi": [{"data": "1988", "tipo": "formazione", "evento": "Chino Moreno, Stephen Carpenter e Abe Cunningham fondano i Deftones a Sacramento", "fonte": "https://en.wikipedia.org/wiki/Deftones", "band": "deftones"}, {"data": "1993", "tipo": "formazione", "evento": "Nascono i Korn a Bakersfield, dalle ceneri di L.A.P.D.", "fonte": "https://en.wikipedia.org/wiki/Korn", "band": "korn"}, {"data": "1994", "tipo": "formazione", "evento": "Fred Durst e Sam Rivers fondano i Limp Bizkit a Jacksonville", "fonte": "https://en.wikipedia.org/wiki/Limp_Bizkit", "band": "limp"}, {"data": "1994", "tipo": "formazione", "evento": "Nascono i System of a Down a Glendale", "fonte": "https://en.wikipedia.org/wiki/System_of_a_Down", "band": "soad"}, {"data": "1994-10-11", "tipo": "disco", "evento": "Korn", "fonte": "https://en.wikipedia.org/wiki/Korn_(album)", "band": "korn"}, {"data": "1995", "tipo": "formazione", "evento": "Nascono gli Slipknot a Des Moines", "fonte": "https://en.wikipedia.org/wiki/List_of_Slipknot_band_members", "band": "slipknot"}, {"data": "1995-10-03", "tipo": "disco", "evento": "Adrenaline", "fonte": "https://en.wikipedia.org/wiki/Adrenaline_(album)", "band": "deftones"}, {"data": "1996", "tipo": "formazione", "evento": "Shinoda, Delson e Bourdon fondano gli Xero ad Agoura Hills", "fonte": "https://en.wikipedia.org/wiki/Linkin_Park", "band": "lp"}, {"data": "1996", "tipo": "festival", "evento": "Primo Ozzfest, con i Coal Chamber in cartellone", "fonte": "https://en.wikipedia.org/wiki/Coal_Chamber"}, {"data": "1996-10-15", "tipo": "disco", "evento": "Life Is Peachy", "fonte": "https://en.wikipedia.org/wiki/Life_Is_Peachy", "band": "korn"}, {"data": "1997", "tipo": "contratto", "evento": "I Korn fondano la Elementree Records; primo contratto agli Orgy", "fonte": "https://en.wikipedia.org/wiki/Korn", "band": "korn"}, {"data": "1997-07-01", "tipo": "disco", "evento": "Three Dollar Bill, Y'all", "fonte": "https://en.wikipedia.org/wiki/Three_Dollar_Bill,_Y%27all", "band": "limp"}, {"data": "1997-09-12", "tipo": "contratto", "evento": "Concerto al Roxy per la firma dei System of a Down con la American di Rick Rubin", "fonte": "https://en.wikipedia.org/wiki/System_of_a_Down", "band": "soad"}, {"data": "1997-10-28", "tipo": "disco", "evento": "Around the Fur", "fonte": "https://en.wikipedia.org/wiki/Around_the_Fur", "band": "deftones"}, {"data": "1998", "tipo": "festival", "evento": "Primo Family Values Tour: Korn, Limp Bizkit, Orgy, Rammstein, Ice Cube (poi Incubus)", "fonte": "https://en.wikipedia.org/wiki/Family_Values_Tour", "band": "korn"}, {"data": "1998-06-30", "tipo": "disco", "evento": "System of a Down", "fonte": "https://en.wikipedia.org/wiki/System_of_a_Down_(album)", "band": "soad"}, {"data": "1998-08-18", "tipo": "disco", "evento": "Follow the Leader", "fonte": "https://en.wikipedia.org/wiki/Follow_the_Leader_(Korn_album)", "band": "korn"}, {"data": "1998-08-18", "tipo": "disco", "evento": "Candyass", "fonte": "https://en.wikipedia.org/wiki/Orgy_(band)", "band": "orgy"}, {"data": "1999-03", "tipo": "formazione", "evento": "Chester Bennington entra negli Hybrid Theory, futuri Linkin Park", "fonte": "https://en.wikipedia.org/wiki/List_of_Linkin_Park_band_members", "band": "lp"}, {"data": "1999-04-13", "tipo": "disco", "evento": "Dysfunction", "fonte": "https://en.wikipedia.org/wiki/Staind_discography", "band": "staind"}, {"data": "1999-06-22", "tipo": "disco", "evento": "Significant Other", "fonte": "https://en.wikipedia.org/wiki/Significant_Other_(album)", "band": "limp"}, {"data": "1999-06-29", "tipo": "disco", "evento": "Slipknot", "fonte": "https://en.wikipedia.org/wiki/Slipknot_(album)", "band": "slipknot"}, {"data": "1999-07-22", "tipo": "festival", "evento": "Woodstock '99 a Rome (New York), fino al 25 luglio: suonano Korn e Limp Bizkit", "fonte": "https://en.wikipedia.org/wiki/Woodstock_%2799", "fine": "1999-07-25"}, {"data": "1999-08-17", "tipo": "disco", "evento": "The Fundamental Elements of Southtown", "fonte": "https://en.wikipedia.org/wiki/P.O.D._discography", "band": "pod"}, {"data": "1999-09-07", "tipo": "disco", "evento": "Chamber Music", "fonte": "https://en.wikipedia.org/wiki/Coal_Chamber", "band": "coal"}, {"data": "1999-09-21", "tipo": "festival", "evento": "Family Values Tour 1999, fino al 1° novembre", "fonte": "https://en.wikipedia.org/wiki/Family_Values_Tour", "fine": "1999-11-01", "band": "limp"}, {"data": "1999-11-16", "tipo": "disco", "evento": "Issues", "fonte": "https://en.wikipedia.org/wiki/Issues_(Korn_album)", "band": "korn"}, {"data": "2000-03-07", "tipo": "disco", "evento": "The Sickness", "fonte": "https://en.wikipedia.org/wiki/Disturbed_discography", "band": "disturbed"}, {"data": "2000-04-25", "tipo": "disco", "evento": "Infest", "fonte": "https://en.wikipedia.org/wiki/Papa_Roach_discography", "band": "papa"}, {"data": "2000-06-20", "tipo": "disco", "evento": "White Pony", "fonte": "https://en.wikipedia.org/wiki/White_Pony", "band": "deftones"}, {"data": "2000-10-17", "tipo": "disco", "evento": "Chocolate Starfish and the Hot Dog Flavored Water", "fonte": "https://en.wikipedia.org/wiki/Chocolate_Starfish_and_the_Hot_Dog_Flavored_Water", "band": "limp"}, {"data": "2000-10-24", "tipo": "disco", "evento": "Hybrid Theory", "fonte": "https://en.wikipedia.org/wiki/Hybrid_Theory", "band": "lp"}, {"data": "2001-02-21", "tipo": "premio", "evento": "Grammy per la miglior interpretazione metal ai Deftones per Elite", "fonte": "https://en.wikipedia.org/wiki/Deftones", "band": "deftones", "verifica": "Giorno della cerimonia da confermare: la fonte dice solo «2001»."}, {"data": "2001-05-08", "tipo": "disco", "evento": "Break the Cycle", "fonte": "https://en.wikipedia.org/wiki/Staind_discography", "band": "staind"}, {"data": "2001-08-28", "tipo": "disco", "evento": "Iowa", "fonte": "https://en.wikipedia.org/wiki/Iowa_(album)", "band": "slipknot"}, {"data": "2001-09-04", "tipo": "disco", "evento": "Toxicity", "fonte": "https://en.wikipedia.org/wiki/Toxicity_(album)", "band": "soad"}, {"data": "2001-09-11", "tipo": "disco", "evento": "Satellite", "fonte": "https://en.wikipedia.org/wiki/P.O.D._discography", "band": "pod"}, {"data": "2001-09-13", "tipo": "classifica", "evento": "Billboard annuncia Toxicity al n. 1, due giorni dopo l'11 settembre", "fonte": "https://en.wikipedia.org/wiki/Toxicity_(album)", "band": "soad"}, {"data": "2001-10", "tipo": "formazione", "evento": "Wes Borland lascia i Limp Bizkit", "fonte": "https://en.wikipedia.org/wiki/Limp_Bizkit", "band": "limp"}, {"data": "2001-10-11", "tipo": "festival", "evento": "Family Values Tour 2001 con Linkin Park e Staind, fino al 17 novembre", "fonte": "https://en.wikipedia.org/wiki/Family_Values_Tour", "fine": "2001-11-17", "band": "lp"}, {"data": "2002-06-11", "tipo": "disco", "evento": "Untouchables", "fonte": "https://en.wikipedia.org/wiki/Untouchables_(album)", "band": "korn"}, {"data": "2002-06-18", "tipo": "disco", "evento": "Lovehatetragedy", "fonte": "https://en.wikipedia.org/wiki/Papa_Roach_discography", "band": "papa"}, {"data": "2002-07-30", "tipo": "disco", "evento": "Reanimation", "fonte": "https://en.wikipedia.org/wiki/Linkin_Park_albums_discography", "band": "lp"}, {"data": "2002-09-17", "tipo": "disco", "evento": "Believe", "fonte": "https://en.wikipedia.org/wiki/Disturbed_discography", "band": "disturbed"}, {"data": "2002-11-26", "tipo": "disco", "evento": "Steal This Album!", "fonte": "https://en.wikipedia.org/wiki/Steal_This_Album!", "band": "soad"}, {"data": "2003-03-25", "tipo": "disco", "evento": "Meteora", "fonte": "https://en.wikipedia.org/wiki/Meteora_(album)", "band": "lp"}, {"data": "2003-05-20", "tipo": "disco", "evento": "Deftones", "fonte": "https://en.wikipedia.org/wiki/Deftones_(album)", "band": "deftones"}, {"data": "2003-05-20", "tipo": "disco", "evento": "14 Shades of Grey", "fonte": "https://en.wikipedia.org/wiki/Staind_discography", "band": "staind"}, {"data": "2003-09-23", "tipo": "disco", "evento": "Results May Vary", "fonte": "https://en.wikipedia.org/wiki/Results_May_Vary", "band": "limp"}, {"data": "2003-11-21", "tipo": "disco", "evento": "Take a Look in the Mirror", "fonte": "https://en.wikipedia.org/wiki/Take_a_Look_in_the_Mirror", "band": "korn"}, {"data": "2004-05-25", "tipo": "disco", "evento": "Vol. 3: (The Subliminal Verses)", "fonte": "https://en.wikipedia.org/wiki/Slipknot_discography", "band": "slipknot"}, {"data": "2005-02", "tipo": "formazione", "evento": "Brian «Head» Welch lascia i Korn", "fonte": "https://en.wikipedia.org/wiki/List_of_Korn_band_members", "band": "korn", "verifica": "La fonte dice «inizio del 2005»."}, {"data": "2005-05-17", "tipo": "disco", "evento": "Mezmerize", "fonte": "https://en.wikipedia.org/wiki/Mezmerize", "band": "soad"}, {"data": "2005-11-22", "tipo": "disco", "evento": "Hypnotize", "fonte": "https://en.wikipedia.org/wiki/System_of_a_Down_discography", "band": "soad"}, {"data": "2005-11-30", "tipo": "classifica", "evento": "Hypnotize al n. 1: secondo n. 1 dei System of a Down nel 2005", "fonte": "https://sony.mediaroom.com/2005-11-30-System-Of-A-Down-Makes-Chart-History-As-New-Album-Hypnotize-Debuts-on-Billboard-Top-200-at-1", "band": "soad"}, {"data": "2005-12-06", "tipo": "disco", "evento": "See You on the Other Side", "fonte": "https://en.wikipedia.org/wiki/Korn_discography", "band": "korn"}, {"data": "2006-05", "tipo": "formazione", "evento": "I System of a Down annunciano la pausa", "fonte": "https://en.wikipedia.org/wiki/System_of_a_Down", "band": "soad"}, {"data": "2006-10-31", "tipo": "disco", "evento": "Saturday Night Wrist", "fonte": "https://en.wikipedia.org/wiki/Deftones_discography", "band": "deftones"}, {"data": "2007-05-15", "tipo": "disco", "evento": "Minutes to Midnight", "fonte": "https://en.wikipedia.org/wiki/Linkin_Park_albums_discography", "band": "lp"}], "morti": [{"persona": "Chi Cheng", "band": "deftones", "data": "2013-04-13", "causa": "arresto cardiaco", "categoria": "cuore", "nota": "In coma e poi in stato di minima coscienza dopo l'incidente stradale del 4/11/2008.", "fonte": "https://en.wikipedia.org/wiki/Chi_Cheng_(musician)"}, {"persona": "Paul Gray", "band": "slipknot", "data": "2010-05-24", "causa": "overdose accidentale di morfina e fentanyl, con una grave malattia cardiaca", "categoria": "overdose", "nota": "Autopsia resa pubblica il 21/6/2010.", "fonte": "https://en.wikipedia.org/wiki/Paul_Gray_(American_musician)"}, {"persona": "Chester Bennington", "band": "lp", "data": "2017-07-20", "causa": "suicidio (medico legale della contea di Los Angeles)", "categoria": "suicidio", "fonte": "https://en.wikipedia.org/wiki/Chester_Bennington"}, {"persona": "Joey Jordison", "band": "slipknot", "data": "2021-07-26", "causa": "malattia", "categoria": "malattia", "nota": "Muore nel sonno. Nel 2016 aveva reso nota la mielite trasversa; la famiglia non ha pubblicato una causa ufficiale.", "fonte": "https://en.wikipedia.org/wiki/Joey_Jordison"}, {"persona": "Sam Rivers", "band": "limp", "data": "2025-10-18", "causa": "malattia", "categoria": "malattia", "nota": "Aveva lasciato la band nel 2015 per una malattia al fegato. La band non ha pubblicato una causa ufficiale; le notizie su un arresto cardiaco vengono da una chiamata al 911 riportata da TMZ.", "fonte": "https://www.complex.com/music/a/jessica-mcbride/how-did-sam-rivers-die-911-call-was-for-a-heart-attack"}], "sanita": {"titolo": "Morti per overdose di oppioidi sintetici diversi dal metadone (fentanyl, analoghi e tramadolo), Stati Uniti", "fonte": "https://www.cdc.gov/nchs/data/databriefs/db491-tables.pdf", "fonte2": "https://www.cdc.gov/nchs/products/databriefs/db549.htm", "nota": "NCHS, certificati di morte. Prima del 2002 la serie di questi rapporti non c'è: nel grafico resta vuota.", "serie": {"2002": 1295, "2003": 1400, "2004": 1664, "2005": 1742, "2006": 2707, "2007": 2213, "2008": 2306, "2009": 2946, "2010": 3007, "2011": 2666, "2012": 2628, "2013": 3105, "2014": 5544, "2015": 9580, "2016": 19413, "2017": 28466, "2018": 31335, "2019": 36359, "2020": 56516, "2021": 70601, "2022": 73838, "2023": 72776, "2024": 47735}}, "tour": [{"nome": "Family Values Tour", "anno": 1998, "band": ["korn", "limp", "orgy"], "altri": ["Rammstein", "Ice Cube", "Incubus"], "fonte": "https://en.wikipedia.org/wiki/Family_Values_Tour", "nota": "Date esatte non indicate; Incubus sostituisce Ice Cube dal 25/10/1998."}, {"nome": "Family Values Tour", "anno": 1999, "da": "1999-09-21", "a": "1999-11-01", "band": ["limp", "korn"], "altri": ["Primus", "Method Man e Redman", "Sevendust", "Run-DMC", "The Crystal Method", "Mobb Deep"], "fonte": "https://en.wikipedia.org/wiki/Family_Values_Tour", "nota": "I Korn suonano solo dal 5 al 13 ottobre."}, {"nome": "Woodstock '99", "anno": 1999, "da": "1999-07-22", "a": "1999-07-25", "band": ["korn", "limp"], "altri": ["Kid Rock"], "fonte": "https://en.wikipedia.org/wiki/Woodstock_%2799", "nota": "Biglietti venduti: 186.983 secondo i primi resoconti; stime di presenza da 220.000 a 400.000. Deftones e System of a Down rinunciano per chiudere l'Ozzfest."}, {"nome": "Family Values Tour", "anno": 2001, "da": "2001-10-11", "a": "2001-11-17", "band": ["lp", "staind"], "altri": ["Stone Temple Pilots", "Static-X", "Deadsy"], "fonte": "https://en.wikipedia.org/wiki/Family_Values_Tour"}], "discordanze": ["System of a Down (1998): n. 124 nella prima corsa, n. 113 nel rientro dal 2002 (pagina dell'album); la discografia mostra solo 113.", "Take a Look in the Mirror: esordio al n. 19 nel testo, picco n. 9 nella tabella della stessa pagina.", "Korn (1994): n. 181 nel Regno Unito secondo Wikipedia, assente su Official Charts.", "Hybrid Theory: la pagina della band dice «Diamante», la tabella e la RIAA dicono 12× Platino (il Diamante è dal 10× in su: le due cose sono compatibili).", "Issues: 575.000 copie senza precisare se nella prima settimana."], "da_raccogliere": ["Picchi Billboard 200: billboard.com non si apre da qui.", "Certificazioni Korn sul database RIAA (la ricerca restituisce un altro artista).", "Anni di L.A.P.D., Sexart e Soil; anno d'ingresso di Wes Borland e DJ Lethal nei Limp Bizkit.", "Vendite della prima settimana di Slipknot e Iowa.", "Lineup degli Ozzfest 1996–2003 per band."]};
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const tx=(p,x,y,s,a={})=>{const t=el('text',Object.assign({x,y},a),p);t.textContent=s;return t};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const MAIN=['korn','deftones','limp','soad','slipknot','lp'];
+const BN=Object.fromEntries(D.band.map(b=>[b.id,b.nome]));
+const col=b=>MAIN.includes(b)?`var(--${b})`:'var(--other)';
+const yf=d=>{const [y,m,g]=String(d).split('-').map(Number);return y+((m||6.5)-1)/12+((g||15)-1)/365};
+const fmtD=d=>{const [y,m,g]=String(d).split('-');const M=['','gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];return (g?(+g)+' ':'')+(m?M[+m]+' ':'')+y};
+const nf=n=>n.toLocaleString('it-IT');
+const mult=c=>{if(!c)return 0;if(/Diamante/.test(c)&&!/×/.test(c))return 10;const m=c.match(/(\d+)×\s*Platino/);if(m)return +m[1];if(/Platino/.test(c))return 1;if(/Oro/.test(c))return .5;return 0};
+const tip=$('#tip');
+function hov(node,html){node.addEventListener('mousemove',e=>{tip.innerHTML=html;tip.style.opacity=1;const w=tip.offsetWidth;tip.style.left=Math.min(e.clientX+14,innerWidth-w-8)+'px';tip.style.top=(e.clientY+14)+'px'});node.addEventListener('mouseleave',()=>tip.style.opacity=0)}
+function chips(box,items,onPick){items.forEach(([n,v],i)=>{const b=document.createElement('button');b.className='chip';b.textContent=n;b.setAttribute('aria-pressed',i===0);b.onclick=()=>{[...box.children].forEach(c=>c.setAttribute('aria-pressed',c===b));onPick(v)};box.appendChild(b)})}
+
+/* scaletta */
+const nav=$('#nav'),secs=$$('main>section[data-t]');
+secs.forEach((s,i)=>{const a=document.createElement('a');a.className='t';a.href='#'+s.id;a.innerHTML=`<span>${s.id==='fonti'?'—':String(i+1).padStart(2,'0')}</span><span>${s.dataset.t}</span>`;nav.appendChild(a);a.onclick=()=>{nav.classList.remove('open');$('#mnu').setAttribute('aria-expanded','false')}});
+const snd=document.createElement('button');snd.className='snd';snd.textContent='♪ Audio: spento';nav.appendChild(snd);
+$('#mnu').onclick=()=>{const o=nav.classList.toggle('open');$('#mnu').setAttribute('aria-expanded',o)};
+const navIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('.nav a.t').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>navIO.observe(s));
+/* audio: corde stoppate sul Si basso (B1 = 61,74 Hz) */
+let ac=null,tm=null;snd.onclick=()=>{if(tm){clearInterval(tm);tm=null;snd.textContent='♪ Audio: spento';return}
+ ac=ac||new AudioContext();const ws=ac.createWaveShaper(),c=new Float32Array(256);for(let i=0;i<256;i++){const x=i/128-1;c[i]=Math.tanh(6*x)}ws.curve=c;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1400;const g=ac.createGain();g.gain.value=.05;ws.connect(lp).connect(g).connect(ac.destination);
+ const pat=[1,0,0,1,0,1,0,0,1,0,1,1,0,0,1,0];let i=0;const hit=()=>{if(pat[i++%16]){const t=ac.currentTime;[61.74,92.5,123.47].forEach(fr=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=fr;const e=ac.createGain();e.gain.setValueAtTime(1,t);e.gain.exponentialRampToValueAtTime(.01,t+.13);o.connect(e).connect(ws);o.start(t);o.stop(t+.15)})}};
+ tm=setInterval(hit,150);snd.textContent='♪ Audio: acceso (100 bpm)'};
+
+/* KPI */
+$('#k1').textContent=nf(D.album.find(a=>a.titolo.startsWith('Chocolate')).prima_settimana);
+$('#k2').textContent=D.album.filter(a=>MAIN.includes(a.band)&&a.picco_us===1&&a.uscita<'2006').length;
+$('#k3').textContent=new Set(D.membri.map(m=>m.persona)).size;
+
+/* 02 albero */
+(function(){
+ const svg=$('#tree'),order=['lapd','sexart','korn','orgy','deftones','housepain','limp','soil','soad','slipknot','greydaze','lp'];
+ const X0=190,X1=885,Y0=1988,Y1=2027,x=y=>X0+(y-Y0)/(Y1-Y0)*(X1-X0);
+ const byB={};D.membri.forEach(m=>(byB[m.band]=byB[m.band]||[]).push(m));
+ const people=[...new Set(D.membri.map(m=>m.persona))].sort();
+ const cnt={};D.membri.forEach(m=>(cnt[m.persona]=cnt[m.persona]||new Set()).add(m.band));
+ const crossers=new Set(people.filter(p=>cnt[p].size>1));
+ const ax=el('g',{class:'ax'},svg);for(let y=1988;y<=2026;y+=2){el('line',{x1:x(y),x2:x(y),y1:18,y2:850},ax);tx(ax,x(y)+2,14,"'"+String(y).slice(2))}
+ el('rect',{x:x(1993),y:18,width:x(2004)-x(1993),height:832,fill:'#9fb7d9',opacity:.12},svg);
+ let yy=28;const bars=[];
+ order.forEach(b=>{const ms=byB[b]||[];const bd=D.band.find(d=>d.id===b);const sub=!MAIN.includes(b);
+  tx(svg,X0-8,yy+8,bd.nome,{'text-anchor':'end',style:'font-weight:600'+(sub?';opacity:.7':'')});if(sub)tx(svg,X0-8,yy+21,bd.antenato?'antenato':'contorno',{'text-anchor':'end',fill:'#525a66'});
+  const rows={};let n=0;ms.forEach(m=>{if(!(m.persona in rows))rows[m.persona]=n++});
+  ms.forEach(m=>{const y=yy+rows[m.persona]*9,w=Math.max(x(m.a+1)-x(m.da),4);
+   const r=el('rect',{x:x(m.da),y,width:w,height:6,fill:col(b),stroke:m.verifica?'#0b0d10':'none','stroke-dasharray':m.verifica?'2 2':'','stroke-width':.8,class:'hit'},svg);
+   bars.push({r,m});hov(r,`<b>${m.persona}</b><br>${BN[b]} · ${m.ruolo} · ${m.da}–${m.a===2026?'oggi':m.a}${m.nota?'<br>'+m.nota:''}${m.verifica?'<br><i>Da confermare: '+m.verifica+'</i>':''}`);r.onclick=()=>sel(m.persona)});
+  yy+=Math.max(n,2)*9+16});
+ const links=el('g',{},svg);
+ const s=$('#selP');s.innerHTML='<option value="">— tutti i musicisti —</option>'+people.map(p=>`<option>${p}</option>`).join('');
+ let cur='',onlyX=false,yr=null;
+ function paint(){bars.forEach(({r,m})=>{let on=true;if(cur)on=m.persona===cur;else if(onlyX)on=crossers.has(m.persona);if(yr&&!(m.da<=yr&&m.a>=yr))on=false;r.classList.toggle('dim',!on)});
+  links.innerHTML='';if(cur){const ms=bars.filter(b=>b.m.persona===cur).sort((a,b)=>a.m.da-b.m.da);for(let i=1;i<ms.length;i++){const a=ms[i-1].r,b=ms[i].r;const x1=+a.getAttribute('x')+ +a.getAttribute('width'),y1=+a.getAttribute('y')+3,x2=+b.getAttribute('x'),y2=+b.getAttribute('y')+3;el('path',{d:`M${x1},${y1} C${x1+24},${y1} ${x2-24},${y2} ${x2},${y2}`,fill:'none',stroke:'#3f6b00','stroke-width':1.8},links)}
+   const list=D.membri.filter(m=>m.persona===cur).sort((a,b)=>a.da-b.da);$('#treeCard').innerHTML=`<b>${cur}</b> · `+list.map(m=>`${BN[m.band]} ${m.da}–${m.a===2026?'oggi':m.a} (${m.ruolo})`).join(' → ')}}
+ function sel(p){cur=cur===p?'':p;s.value=cur;paint()}
+ s.onchange=()=>{cur=s.value;paint()};
+ $('#onlyX').onclick=e=>{onlyX=!onlyX;e.target.setAttribute('aria-pressed',onlyX);paint()};
+ $('#yr').oninput=e=>{const v=+e.target.value;yr=v>2026?null:v;$('#yrv').textContent=yr||'tutti';paint()};
+})();
+
+/* 03 Korn */
+(function(){
+ const svg=$('#korn'),al=D.album.filter(a=>a.band==='korn'),lg=v=>30+Math.log10(v)/Math.log10(200)*280,OUT=330;
+ const ax=el('g',{class:'ax'},svg);[1,2,5,10,20,50,100,200].forEach(v=>{el('line',{x1:70,x2:890,y1:lg(v),y2:lg(v)},ax);tx(ax,62,lg(v)+4,'n. '+v,{'text-anchor':'end'})});
+ const w=820/al.length;al.forEach((a,i)=>{const cx=70+w*i+w/2;
+  const yU=a.picco_us?lg(a.picco_us):OUT,yK=a.picco_uk?lg(a.picco_uk):OUT;
+  el('line',{x1:cx,x2:cx,y1:yU,y2:yK,stroke:'#93a0ae','stroke-width':2,'stroke-dasharray':a.picco_uk?'':'4 3'},svg);
+  const c1=el('circle',{cx,cy:yU,r:9,fill:'var(--korn)',stroke:'#e6e9ed','stroke-width':1.5,class:'hit an pop',style:`--d:${i*.08}s`},svg);
+  const c2=el('circle',{cx,cy:yK,r:7,fill:'#161a20',stroke:'var(--korn)','stroke-width':2.5,class:'hit',...(a.picco_uk?{}:{'stroke-dasharray':'3 2'})},svg);
+  tx(svg,cx+13,yU+4,'n. '+a.picco_us,{class:'halo',style:'font-weight:600'});
+  tx(svg,cx,i%2?354:340,a.titolo.length>22?a.titolo.slice(0,21)+'…':a.titolo,{'text-anchor':'middle'});
+  const h=`<b>${a.titolo}</b> (${fmtD(a.uscita)})<br>Billboard 200: n. ${a.picco_us} · UK: ${a.picco_uk?'n. '+a.picco_uk:'non registrato'}<br>RIAA: ${a.riaa||'—'}${a.prima_settimana?'<br>Prima settimana: '+nf(a.prima_settimana):''}${a.discordanza?'<br><i>'+a.discordanza+'</i>':''}`;hov(c1,h);hov(c2,h)});
+})();
+
+/* 04 Deftones */
+(function(){
+ const svg=$('#def'),X0=170,X1=885,a=1988,b=2027,x=v=>X0+(v-a)/(b-a)*(X1-X0);
+ const ax=el('g',{class:'ax'},svg);for(let y=1988;y<=2026;y+=2){el('line',{x1:x(y),x2:x(y),y1:20,y2:320},ax);tx(ax,x(y)+2,334,"'"+String(y).slice(2))}
+ const ms=D.membri.filter(m=>m.band==='deftones');const rows={};let n=0;ms.forEach(m=>{if(!(m.persona in rows))rows[m.persona]=n++});
+ Object.keys(rows).forEach(p=>tx(svg,X0-8,40+rows[p]*22+8,p,{'text-anchor':'end'}));
+ ms.forEach(m=>{const y=40+rows[m.persona]*22;const r=el('rect',{x:x(m.da),y,width:x(m.a+1)-x(m.da),height:12,fill:'var(--deftones)',class:'hit'},svg);r.onclick=()=>$('#defCard').innerHTML=`<b>${m.persona}</b> · ${m.ruolo} · ${m.da}–${m.a===2026?'oggi':m.a}${m.nota?' · '+m.nota:''}`;hov(r,`<b>${m.persona}</b><br>${m.ruolo} · ${m.da}–${m.a===2026?'oggi':m.a}`)});
+ const ya=40+n*22+24;tx(svg,X0-8,ya+4,'Album',{'text-anchor':'end',style:'font-weight:600'});
+ D.album.filter(a=>a.band==='deftones').forEach((a,i)=>{const xx=x(yf(a.uscita));const d=el('path',{d:`M${xx},${ya-10} l10,10 l-10,10 l-10,-10z`,fill:a.picco_us?'var(--deftones)':'none',stroke:'var(--deftones)','stroke-width':2,class:'hit'},svg);
+  tx(svg,xx,ya+[-16,30,-30,44,-16][i%5],a.titolo+(a.picco_us?' · n. '+a.picco_us:''),{'text-anchor':'middle',class:'halo'});
+  const h=`<b>${a.titolo}</b> (${fmtD(a.uscita)})<br>Produttori: ${(a.produttore||[]).join(', ')||'—'}<br>Billboard 200: ${a.picco_us?'n. '+a.picco_us:'non in classifica'} · RIAA: ${a.riaa}${a.nota?'<br>'+a.nota:''}`;hov(d,h);d.onclick=()=>$('#defCard').innerHTML=h});
+ const cc=D.morti.find(m=>m.persona==='Chi Cheng');const xc=x(yf(cc.data)),yc=40+rows['Chi Cheng']*22+6;el('path',{d:`M${xc-5},${yc-5} l10,10 m0,-10 l-10,10`,stroke:'#0b0d10','stroke-width':2},svg);
+})();
+
+/* 05 prima settimana */
+(function(){
+ const svg=$('#fw'),X0=330,X1=860,mx=1100000,x=v=>X0+v/mx*(X1-X0);
+ const al=D.album.filter(a=>a.prima_settimana).sort((p,q)=>q.prima_settimana-p.prima_settimana);
+ const ax=el('g',{class:'ax'},svg);for(let v=0;v<=1000000;v+=250000){el('line',{x1:x(v),x2:x(v),y1:14,y2:500},ax);tx(ax,x(v),512,v?nf(v/1000)+' mila':'0',{'text-anchor':'middle'})}
+ const gs=[];al.forEach((a,i)=>{const y=22+i*26,g=el('g',{},svg);gs.push({g,a});
+  tx(g,X0-8,y+12,a.titolo.length>34?a.titolo.slice(0,33)+'…':a.titolo,{'text-anchor':'end'});
+  const r=el('rect',{x:X0,y,width:x(a.prima_settimana)-X0,height:16,fill:col(a.band),stroke:a.verifica?'#e6e9ed':'none','stroke-dasharray':a.verifica?'3 2':'',class:'hit an bar',style:`--d:${i*.04}s`},g);
+  tx(g,x(a.prima_settimana)+6,y+12,nf(a.prima_settimana),{class:'halo'});
+  hov(r,`<b>${a.titolo}</b><br>${BN[a.band]} · ${fmtD(a.uscita)}<br>${nf(a.prima_settimana)} copie · picco n. ${a.picco_us}${a.verifica?'<br><i>'+a.verifica+'</i>':''}`)});
+ chips($('#fwCtl'),[['Tutte',null]].concat(MAIN.map(b=>[BN[b],b])),v=>gs.forEach(({g,a})=>g.classList.toggle('dim',v&&a.band!==v)));
+})();
+
+/* 06 numeri uno */
+(function(){
+ const svg=$('#n1'),X0=160,X1=880,a=1998,b=2006,x=v=>X0+(v-a)/(b-a)*(X1-X0);
+ const al=D.album.filter(a=>a.picco_us===1&&a.uscita>='1998'&&a.uscita<'2006');
+ const bands=[...new Set(al.map(a=>a.band))].sort((p,q)=>(MAIN.indexOf(p)+1||99)-(MAIN.indexOf(q)+1||99));
+ const ax=el('g',{class:'ax'},svg);for(let y=a;y<=b;y++){el('line',{x1:x(y),x2:x(y),y1:20,y2:320},ax);if(y<b)tx(ax,x(y+.5),336,y,{'text-anchor':'middle'})}
+ $('#n1T').textContent=al.length+' album nu metal al n. 1 in otto anni';const x9=x(yf('2001-09-11'));el('line',{x1:x9,x2:x9,y1:20,y2:320,stroke:'#ff3b30','stroke-dasharray':'3 3'},svg);tx(svg,x9+4,30,'11 settembre 2001',{class:'halo'});
+ bands.forEach((bd,i)=>{const y=60+i*(250/bands.length);tx(svg,X0-10,y+4,BN[bd],{'text-anchor':'end',style:'font-weight:600'});el('line',{x1:X0,x2:X1,y1:y,y2:y,stroke:'#2c333d'},svg);
+  al.filter(q=>q.band===bd).forEach(q=>{const xx=x(yf(q.uscita));const c=el('circle',{cx:xx,cy:y,r:10,fill:col(bd),stroke:'#0b0d10','stroke-width':1.5,class:'hit an pop',style:`--d:${(yf(q.uscita)-1998)*.08}s`},svg);tx(svg,xx,y+(q.titolo==='Hypnotize'?26:-15),q.titolo.length>18?q.titolo.slice(0,17)+'…':q.titolo,{'text-anchor':'middle',class:'halo'});
+   const h=`<b>${q.titolo}</b> · ${BN[bd]}<br>Uscita ${fmtD(q.uscita)}${q.prima_settimana?' · '+nf(q.prima_settimana)+' copie la prima settimana':''}${q.nota?'<br>'+q.nota:''}`;hov(c,h);c.onclick=()=>$('#n1Card').innerHTML=h})});
+})();
+
+/* 07 Slipknot */
+(function(){
+ const svg=$('#sk'),X0=230,X1=885,a=1995,b=2027,x=v=>X0+(v-a)/(b-a)*(X1-X0);
+ const ax=el('g',{class:'ax'},svg);for(let y=1995;y<=2026;y+=2){el('line',{x1:x(y),x2:x(y),y1:14,y2:440},ax);tx(ax,x(y)+2,456,"'"+String(y).slice(2))}
+ const ms=D.membri.filter(m=>m.band==='slipknot');const lanes=['0','1','2','3','4','5','6','7','8','—'];
+ lanes.forEach((n,i)=>{const y=24+i*38;tx(svg,X0-150,y+16,n==='—'?'senza numero':'#'+n,{style:'font:800 16px Unbounded,sans-serif'});
+  const lm=ms.filter(m=>(m.num||'—')===n);lm.forEach((m,j)=>{const yy=y+(n==='—'?(j%4)*8:j%2*12);const h=n==='—'?6:12;
+   const r=el('rect',{x:x(m.da),y:yy,width:x(m.a+1)-x(m.da),height:h,fill:'var(--slipknot)',stroke:'#161a20',class:'hit an bar',style:`--d:${i*.05}s`},svg);
+   if(n!=='—')tx(svg,x(m.da)+4,yy+10,m.persona,{style:'font-size:10px',fill:'#111'});
+   hov(r,`<b>${m.persona}</b><br>${m.ruolo} · ${m.da}–${m.a===2026?'oggi':m.a}${m.nota?'<br>'+m.nota:''}`)})});
+ D.morti.filter(m=>m.band==='slipknot').forEach(m=>{const xx=x(yf(m.data));el('line',{x1:xx,x2:xx,y1:14,y2:440,stroke:'#e6e9ed','stroke-dasharray':'2 3'},svg);tx(svg,xx+3,440,'✕ '+m.persona,{class:'halo'})});
+})();
+
+/* 08 settimane UK */
+(function(){
+ const svg=$('#wk'),X0=330,X1=860,mx=220,x=v=>X0+v/mx*(X1-X0);
+ const al=D.album.filter(a=>a.sett_uk&&a.uscita<'2008').sort((p,q)=>q.sett_uk-p.sett_uk);
+ const ax=el('g',{class:'ax'},svg);for(let v=0;v<=200;v+=50){el('line',{x1:x(v),x2:x(v),y1:14,y2:500},ax);tx(ax,x(v),512,v+' sett.',{'text-anchor':'middle'})}
+ al.forEach((a,i)=>{const y=20+i*(470/al.length),h=Math.min(16,470/al.length-4);tx(svg,X0-8,y+h-3,a.titolo.length>34?a.titolo.slice(0,33)+'…':a.titolo,{'text-anchor':'end'});
+  const r=el('rect',{x:X0,y,width:x(a.sett_uk)-X0,height:h,fill:col(a.band),class:'hit an bar',style:`--d:${i*.03}s`},svg);tx(svg,x(a.sett_uk)+5,y+h-3,a.sett_uk,{class:'halo'});
+  hov(r,`<b>${a.titolo}</b> · ${BN[a.band]}<br>${a.sett_uk} settimane · picco UK n. ${a.picco_uk}`)});
+})();
+
+/* 09 bolle */
+(function(){
+ const svg=$('#bub'),X0=60,X1=880,a=1994,b=2008,x=v=>X0+(v-a)/(b-a)*(X1-X0),lg=v=>52+Math.log10(v)/Math.log10(150)*370;
+ const ax=el('g',{class:'ax'},svg);[1,2,5,10,20,50,100].forEach(v=>{el('line',{x1:X0,x2:X1,y1:lg(v),y2:lg(v)},ax);tx(ax,X0-6,lg(v)+4,'n. '+v,{'text-anchor':'end'})});for(let y=a;y<=b;y+=2)tx(ax,x(y),448,y,{'text-anchor':'middle'});
+ const al=D.album.filter(q=>q.picco_us&&q.uscita<'2008').sort((p,q)=>mult(q.riaa)-mult(p.riaa));const nodes=[];
+ al.forEach(q=>{const r=4+Math.sqrt(mult(q.riaa))*7;const cx=x(yf(q.uscita)),cy=lg(q.picco_us);const c=el('circle',{cx,cy,r,fill:col(q.band),'fill-opacity':MAIN.includes(q.band)?.75:.45,stroke:'#e6e9ed','stroke-width':1,class:'hit an pop',style:`--d:${(yf(q.uscita)-1994)*.05}s`},svg);nodes.push({c,q,cx,cy,r});
+  hov(c,`<b>${q.titolo}</b> · ${BN[q.band]}<br>${fmtD(q.uscita)} · Billboard 200 n. ${q.picco_us}<br>RIAA: ${q.riaa||'nessuna'}`)});
+ /* etichette a candidati */
+ const placed=[];const lab=nodes.filter(n=>mult(n.q.riaa)>=5||n.q.titolo==='Korn');
+ lab.forEach(n=>{const t=n.q.titolo.length>22?n.q.titolo.slice(0,21)+'…':n.q.titolo,w=t.length*6.6;const cands=[[n.cx+n.r+4,n.cy+4,'start'],[n.cx-n.r-4,n.cy+4,'end'],[n.cx,n.cy-n.r-5,'middle'],[n.cx,n.cy+n.r+13,'middle']];
+  let best=null,bs=1e9;cands.forEach(([px,py,an])=>{const x0=an==='start'?px:an==='end'?px-w:px-w/2;const box=[x0,py-10,x0+w,py+2];let s=0;placed.forEach(p=>{if(!(box[2]<p[0]||box[0]>p[2]||box[3]<p[1]||box[1]>p[3]))s+=10});nodes.forEach(o=>{if(o!==n&&o.cx>box[0]-o.r&&o.cx<box[2]+o.r&&o.cy>box[1]-o.r&&o.cy<box[3]+o.r)s+=1});if(box[0]<X0||box[2]>895)s+=20;if(s<bs){bs=s;best=[px,py,an,box]}});
+  placed.push(best[3]);tx(svg,best[0],best[1],t,{'text-anchor':best[2],class:'halo'})});
+ chips($('#bubCtl'),[['Tutte',null]].concat(MAIN.map(b=>[BN[b],b])).concat([['Contorno','other']]),v=>nodes.forEach(n=>n.c.classList.toggle('dim',v&&(v==='other'?MAIN.includes(n.q.band):n.q.band!==v))));
+})();
+
+/* 10 scena: mappa a passi */
+(function(){
+ const svg=$('#scMap'),X=lo=>24+(lo+125)/58*552,Y=la=>372-(la-24)/26*300;
+ const US=[[-124.7,48.4],[-122.8,49],[-95.2,49],[-89.6,48],[-84.6,46.5],[-82.5,45.3],[-82.4,43],[-79.2,43.4],[-76.3,44.2],[-74.9,45],[-71.5,45],[-69.2,47.4],[-67.8,47.1],[-67,44.8],[-70,43.7],[-70.6,42.6],[-70,41.7],[-71.9,41.3],[-74,40.6],[-74,39.5],[-75.5,38.8],[-76,37],[-75.5,35.5],[-77,34.5],[-79,33.5],[-80.9,32],[-81.4,30.7],[-80.1,26.9],[-80.4,25.2],[-81.1,25.1],[-82.7,27.5],[-82.7,29],[-84.3,30],[-86,30.4],[-88,30.4],[-89.6,30.2],[-89.4,29.2],[-91,29.2],[-93.8,29.7],[-95,29.2],[-97.2,27.7],[-97.4,25.9],[-99.2,26.8],[-100.3,28.3],[-101.4,29.8],[-103.1,29],[-104.5,29.6],[-106.5,31.8],[-108.2,31.8],[-111.1,31.3],[-114.8,32.5],[-117.1,32.5],[-118.5,34],[-120.6,34.6],[-121.9,36.6],[-122.5,37.8],[-123.7,39],[-124.2,40.4],[-124.1,42],[-124.5,43],[-123.9,46.2]];
+ const nat=el('g',{},svg),la=el('g',{opacity:0,style:'transition:opacity .5s'},svg);nat.style.transition='opacity .5s';
+ el('path',{d:'M'+US.map(p=>X(p[0])+','+Y(p[1])).join('L')+'Z',fill:'#1d232b',stroke:'#9fb7d9','stroke-width':1.2},nat);
+ const lb=[-118.95,-117.95,33.92,34.32],LX=lo=>40+(lo-lb[0])/(lb[1]-lb[0])*520,LY=la=>380-(la-lb[2])/(lb[3]-lb[2])*300;
+ el('rect',{x:X(lb[0])-3,y:Y(lb[3])-3,width:X(lb[1])-X(lb[0])+6,height:Y(lb[2])-Y(lb[3])+6,fill:'none',stroke:'#a8ff3e'},nat);
+ el('rect',{x:20,y:30,width:560,height:370,fill:'#1d232b',stroke:'#a8ff3e','stroke-dasharray':'4 4'},la);tx(la,30,50,'Area di Los Angeles · circa 70 km da ovest a est',{fill:'#aeb7c2'});
+ el('path',{d:`M${LX(-118.95)},${LY(34.045)} L${LX(-118.8)},${LY(34.03)} L${LX(-118.68)},${LY(34.035)} L${LX(-118.52)},${LY(34.035)} L${LX(-118.49)},${LY(34.0)} L${LX(-118.45)},${LY(33.96)} L${LX(-118.42)},${LY(33.92)}`,fill:'none',stroke:'#9fb7d9','stroke-width':2},la);tx(la,LX(-118.9),LY(33.99),'Oceano Pacifico',{fill:'#7e8a99'});
+ const P={};D.luoghi.forEach(p=>{const inLA=p.lon>lb[0]&&p.lon<lb[1]&&p.lat>lb[2]&&p.lat<lb[3];
+  const mk=(g,cx,cy,big)=>{const c=el('circle',{cx,cy,r:p.tipo==='città'?(big?10:7):(big?8:4),fill:p.tipo==='città'?'var(--chrome)':p.tipo==='studio'?'#a8ff3e':'#fff',stroke:'#0b0d10','stroke-width':1.5,'stroke-dasharray':p.tipo==='festival'?'2 2':'',class:'hit',style:'transition:opacity .3s'},g);hov(c,`<b>${p.nome}</b><br>${p.zona||p.tipo}${p.band?' · '+BN[p.band]:''}`);return c};
+  P[p.id]=[mk(nat,X(p.lon),Y(p.lat),false)];
+  if(inLA){P[p.id].push(mk(la,LX(p.lon),LY(p.lat),true));const left=['Sound City','glendale'].includes(p.id),up=p.id==='NRG';tx(la,LX(p.lon)+(left?-12:12),LY(p.lat)+(up?-10:4),p.nome+(p.band?' ('+BN[p.band]+')':''),{class:'halo',style:'font-size:13px','text-anchor':left?'end':'start'})}
+  else if(p.tipo!=='studio'||!inLA)tx(nat,X(p.lon)+9,Y(p.lat)+4,p.nome,{class:'halo',style:'font-size:12px'})});
+ const steps=[
+  {t:'Sei città, tre stati',l:['bakersfield','sacramento','glendale','agoura','jacksonville','desmoines'],d:'1988–1996',p:'Le sei band nascono in sei città diverse: quattro in California, una in Florida, una in Iowa.'},
+  {t:'Los Angeles: due band e quattro studi',z:'la',l:['glendale','agoura','Indigo Ranch','NRG','Cello','Sound City'],d:'1994–2003',p:'Glendale e Agoura Hills, dove nascono System of a Down e Linkin Park, stanno a meno di 50 km dagli studi dove si registra gran parte del genere.'},
+  {t:'Malibu: Indigo Ranch',z:'la',l:['Indigo Ranch'],d:'1994–1999',p:'Ross Robinson registra qui Korn, Life Is Peachy, Three Dollar Bill, Y\'all e Slipknot.'},
+  {t:'North Hollywood: NRG',z:'la',l:['NRG'],d:'1998–2003',p:'Follow the Leader, Significant Other, Chocolate Starfish, Results May Vary, Hybrid Theory e Meteora.'},
+  {t:'Hollywood: Cello',z:'la',l:['Cello'],d:'2001–2002',p:'Rick Rubin e Daron Malakian registrano Toxicity e Steal This Album!.'},
+  {t:'Rome, New York: Woodstock \'99',l:['woodstock99'],d:'22–25 luglio 1999',p:'Korn e Limp Bizkit suonano davanti a una folla stimata fra 220.000 e 400.000 persone. Durante e dopo il concerto dei Limp Bizkit scoppiano violenze; nei giorni seguenti vengono denunciate diverse aggressioni sessuali.'}];
+ const box=$('#scSteps');steps.forEach(s=>{const d=document.createElement('div');d.className='step';d.dataset.l=s.l.join(',');d.dataset.t=s.t;d.dataset.z=s.z||'';d.innerHTML=`<div><small>${s.d}</small><p>${s.p}</p></div>`;box.appendChild(d)});
+ const o=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;$$('#scSteps .step').forEach(s=>s.classList.toggle('on',s===e.target));$('#scT').textContent=e.target.dataset.t;const on=e.target.dataset.l.split(',');
+  const zoom=e.target.dataset.z==='la';nat.setAttribute('opacity',zoom?0:1);la.setAttribute('opacity',zoom?1:0);for(const k in P){P[k].forEach(c=>c.setAttribute('opacity',on.includes(k)?1:.22))}}),{rootMargin:'-45% 0px -45% 0px'});$$('#scSteps .step').forEach(s=>o.observe(s));
+})();
+
+/* 10 matrice produttori */
+(function(){
+ const svg=$('#mx'),al=D.album.filter(a=>a.produttore&&MAIN.includes(a.band)&&a.uscita<'2005').sort((p,q)=>p.uscita<q.uscita?-1:1);
+ const cnt={};al.forEach(a=>a.produttore.forEach(p=>{p=p.replace(/ \(.*\)/,'');cnt[p]=(cnt[p]||0)+1}));const pr=Object.keys(cnt).filter(p=>cnt[p]>1||['Don Gilmore','Brendan O\'Brien','Michael Beinhorn'].includes(p)).sort((p,q)=>cnt[q]-cnt[p]);
+ const X0=170,cw=(850-X0)/al.length,Y0=150,rh=(390-Y0)/pr.length;
+ pr.forEach((p,i)=>{tx(svg,X0-8,Y0+i*rh+rh/2+4,p,{'text-anchor':'end'});el('line',{x1:X0,x2:890,y1:Y0+i*rh,y2:Y0+i*rh,stroke:'#c3c9d1'},svg)});
+ al.forEach((a,j)=>{const cx=X0+j*cw+cw/2;const t=tx(svg,0,0,a.titolo.length>17?a.titolo.slice(0,16)+'…':a.titolo,{transform:`translate(${cx+3},${Y0-8}) rotate(-55)`});
+  pr.forEach((p,i)=>{if(a.produttore.some(q=>q.startsWith(p))){const r=el('rect',{x:cx-cw*.35,y:Y0+i*rh+rh*.15,width:cw*.7,height:rh*.7,fill:col(a.band),class:'hit'},svg);hov(r,`<b>${a.titolo}</b> · ${BN[a.band]}<br>${a.produttore.join(', ')}<br>Studio: ${(a.studio||[]).join(', ')||'—'}`)}})});
+})();
+
+/* 10 tour */
+(function(){
+ const svg=$('#tour'),X0=170,X1=880,a=1998,b=2002,x=v=>X0+(v-a)/(b-a)*(X1-X0);
+ const ax=el('g',{class:'ax'},svg);for(let y=a;y<=b;y++){el('line',{x1:x(y),x2:x(y),y1:10,y2:190},ax);tx(ax,x(y)+3,206,y)}
+ D.tour.forEach((t,i)=>{const y=24+i*40;tx(svg,X0-8,y+12,t.nome+' '+t.anno,{'text-anchor':'end'});
+  const s=t.da?yf(t.da):t.anno+.67,e=t.a?yf(t.a):t.anno+.84;const r=el('rect',{x:x(s),y,width:Math.max(x(e)-x(s),6),height:16,fill:'var(--chrome)',stroke:'#0b0d10','stroke-dasharray':t.da?'':'3 2',class:'hit'},svg);
+  tx(svg,x(e)+8,y+12,t.band.map(b=>BN[b]).join(', ')+' + '+t.altri.slice(0,2).join(', '),{class:'halo'});
+  hov(r,`<b>${t.nome} ${t.anno}</b><br>${t.da?fmtD(t.da)+' – '+fmtD(t.a):'date non indicate'}<br>${t.band.map(b=>BN[b]).concat(t.altri).join(', ')}${t.nota?'<br>'+t.nota:''}`)});
+})();
+
+/* 11 perdite */
+(function(){
+ const svg=$('#loss'),X0=70,X1=860,a=1993,b=2027,x=v=>X0+(v-a)/(b-a)*(X1-X0),S=D.sanita.serie,mx=80000,y=v=>330-v/mx*290;
+ const ax=el('g',{class:'ax'},svg);[0,20000,40000,60000,80000].forEach(v=>{el('line',{x1:X0,x2:X1,y1:y(v),y2:y(v)},ax);tx(ax,X0-6,y(v)+4,nf(v/1000)+'k',{'text-anchor':'end'})});for(let yy=1995;yy<=2025;yy+=5)tx(ax,x(yy),348,yy,{'text-anchor':'middle'});
+ el('rect',{x:x(1993),y:y(mx),width:x(2002)-x(1993),height:y(0)-y(mx),fill:'none',stroke:'#525a66','stroke-dasharray':'4 4'},svg);tx(svg,x(1997.5),y(40000),'dati non in questa serie',{'text-anchor':'middle',fill:'#93a0ae'});
+ const ks=Object.keys(S).map(Number);el('path',{d:'M'+ks.map(k=>x(k+.5)+','+y(S[k])).join('L'),fill:'none',stroke:'#e6e9ed','stroke-width':2.2,class:'an draw'},svg);
+ ks.forEach(k=>{const c=el('circle',{cx:x(k+.5),cy:y(S[k]),r:4,fill:'#e6e9ed',class:'hit'},svg);hov(c,`<b>${k}</b><br>${nf(S[k])} morti`)});
+ const C={cuore:'#9fb7d9',overdose:'#ff6a00',suicidio:'#b48cff',malattia:'#93a0ae'},CN={cuore:'arresto cardiaco',overdose:'overdose',suicidio:'suicidio',malattia:'malattia'};
+ const cr=[];D.morti.forEach((m,i)=>{const xx=x(yf(m.data)),yy=y(S[+m.data.slice(0,4)]||0)-26-(i%2)*18;const g=el('g',{class:'hit'},svg);el('path',{d:`M${xx-6},${yy-6} l12,12 m0,-12 l-12,12`,stroke:C[m.categoria],'stroke-width':3},g);el('rect',{x:xx-9,y:yy-9,width:18,height:18,fill:'transparent'},g);tx(g,xx,yy-12,m.persona,{'text-anchor':'middle',class:'halo'});cr.push({g,m});
+  const h=`<b>${m.persona}</b> · ${BN[m.band]}<br>${fmtD(m.data)} · ${m.causa}${m.nota?'<br>'+m.nota:''}`;hov(g,h);g.onclick=()=>$('#lossCard').innerHTML=h+` · <a href="${m.fonte}">fonte</a>`});
+ chips($('#lossCtl'),[['Tutte le cause',null]].concat(Object.keys(C).map(k=>[CN[k],k])),v=>cr.forEach(({g,m})=>g.classList.toggle('dim',v&&m.categoria!==v)));
+})();
+
+/* 12 small multiples */
+(function(){
+ const box=$('#sm');MAIN.forEach(bd=>{const al=D.album.filter(a=>a.band===bd);const f=document.createElement('figure');f.className='cf';f.style.margin='0';
+  f.innerHTML=`<h3 style="font-size:17px">${BN[bd]}</h3><p class="sub2">picco Billboard 200 per album · scala log</p>`;
+  const s=el('svg',{viewBox:'0 0 260 120'}),a=1994,b=2008,x=v=>30+(v-a)/(b-a)*222,lg=v=>12+Math.log10(v)/Math.log10(150)*96;
+  el('rect',{x:x(1993),y:6,width:x(2004)-x(1993),height:106,fill:'#9fb7d9',opacity:.2},s);
+  [1,10,100].forEach(v=>{el('line',{x1:30,x2:255,y1:lg(v),y2:lg(v),stroke:'#c3c9d1'},s);tx(s,26,lg(v)+4,v,{'text-anchor':'end',fill:'#525a66'})});
+  const pts=al.filter(q=>q.picco_us).map(q=>[x(yf(q.uscita)),lg(Math.min(q.picco_us,150)),q]);el('path',{d:'M'+pts.map(p=>p[0]+','+p[1]).join('L'),fill:'none',stroke:col(bd),'stroke-width':1.5},s);
+  [1994,2003,2007].forEach(y=>tx(s,x(y),119,"'"+String(y).slice(2),{'text-anchor':'middle',fill:'#525a66',style:'font-size:9px'}));pts.forEach(([cx,cy,q])=>{const c=el('circle',{cx,cy,r:4,fill:col(bd),stroke:'#0b0d10',class:'hit'},s);hov(c,`<b>${q.titolo}</b> (${q.uscita.slice(0,4)})<br>n. ${q.picco_us}`)});
+  f.appendChild(s);box.appendChild(f)});
+})();
+
+/* fonti per sito */
+(function(){const u=new Set(['https://www.kerrang.com/amp/korns-jonathan-davis-on-nu-metal-the-last-big-movement-was-us','https://www.telefonoamico.it/z_site2021/wp-content/uploads/CS_2024_PrevenzioneSuicidio.pdf']);const walk=o=>{if(Array.isArray(o))o.forEach(walk);else if(o&&typeof o==='object'){for(const k in o)/^fonte/.test(k)&&typeof o[k]==='string'?u.add(o[k]):walk(o[k])}};walk(D);
+ $('#disc').innerHTML=D.discordanze.map(d=>`<li>${d}</li>`).join('');
+ $('#miss').innerHTML=D.da_raccogliere.map(d=>`<li>${d}</li>`).join('');
+ const G={};[...u].forEach(l=>{const h=new URL(l).hostname.replace(/^www\.|^en\./,'');(G[h]=G[h]||[]).push(l)});
+ const nm=l=>{let p=decodeURIComponent(new URL(l).pathname).replace(/^\/wiki\//,'').replace(/_/g,' ').replace(/\/$/,'');if(l.includes('riaa.com'))return 'RIAA Gold & Platinum: '+new URL(l).searchParams.get('se');return p.split('/').filter(Boolean).pop()||l};
+ const order=Object.keys(G).sort((a,b)=>G[b].length-G[a].length);
+ $('#src').innerHTML=order.map(h=>`<section><h3>${h} · ${G[h].length}</h3><ul>${G[h].sort().map(l=>`<li><a href="${l}">${nm(l)}</a></li>`).join('')}</ul></section>`).join('')})();
+
+/* glitch dei titoli e ingresso dei grafici */
+(function(){$$('.chh h2,.intro h1').forEach(h=>h.dataset.g=h.textContent);
+ const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const n=e.target;io.unobserve(n);if(n.matches('.cf'))n.classList.add('in');else if(!red)n.classList.add('gl')}),{rootMargin:'0px 0px -15% 0px'});
+ $$('.cf,.chh h2,.intro h1').forEach(n=>io.observe(n));})();
+
+/* illustrazioni */
+(function(){
+ const chromeDefs=(svg,id)=>{const d=el('defs',{},svg);const g=el('linearGradient',{id,x1:0,y1:0,x2:1,y2:1},d);[['0','#f4f6f8'],['.35','#9fb7d9'],['.5','#3a4350'],['.62','#c9d3df'],['1','#5b6573']].forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},g));return d};
+ /* intro: paletta a sette corde */
+ const s=$('#illIntro');const d=chromeDefs(s,'chr');
+ const art=el('g',{id:'gtr'},d);
+ el('path',{d:'M190,40 L330,20 Q360,18 362,46 L350,300 Q348,330 320,334 L214,340 Q186,342 184,312 Z',fill:'url(#chr)',stroke:'#e6edf5','stroke-width':2},art);
+ el('rect',{x:214,y:336,width:104,height:360,fill:'#1d232b',stroke:'#3a4350','stroke-width':2},art);
+ for(let i=0;i<8;i++)el('line',{x1:214,x2:318,y1:370+i*44,y2:370+i*44,stroke:'#9fb7d9','stroke-width':3},art);
+ [430,518,606].forEach(y=>el('circle',{cx:266,cy:y+22,r:5,fill:'#e6edf5'},art));
+ for(let i=0;i<7;i++){const left=i<4,y=left?80+i*62:111+(i-4)*62,x=left?184:356;
+  el('rect',{x:left?x-46:x+4,y:y-8,width:42,height:16,rx:8,fill:'url(#chr)',stroke:'#e6edf5'},art);
+  el('circle',{cx:left?x+26:x-26,cy:y,r:9,fill:'#0b0d10',stroke:'#9fb7d9','stroke-width':3},art);
+  const sx=226+i*13;el('path',{d:`M${left?x+26:x-26},${y} L${sx},330 L${sx},700`,fill:'none',stroke:'#e6edf5','stroke-width':1+i*.35,opacity:.9},art)}
+ el('text',{x:266,y:200,'text-anchor':'middle',style:"font:800 40px 'Unbounded',sans-serif",fill:'#0b0d10',opacity:.55},art).textContent='7';
+ const cp=el('g',{},d);[[0,120],[120,90],[210,150],[360,60],[420,140],[560,140]].forEach(([y,h],i)=>{const c=el('clipPath',{id:'sl'+i},cp);el('rect',{x:0,y,width:520,height:h},c)});
+ const off=[0,-14,9,-26,6,0];off.forEach((o,i)=>{const g=el('g',{'clip-path':`url(#sl${i})`,transform:`translate(${o},0)`},s);
+  if(o){el('use',{href:'#gtr',transform:'translate(-4,0)',opacity:.55,style:'mix-blend-mode:screen;filter:url(#rf)'},g);}
+  el('use',{href:'#gtr'},g)});
+ const f=el('filter',{id:'rf'},d);el('feColorMatrix',{type:'matrix',values:'1 0 0 0 0  0 0 0 0 0  0 0 0 0 .2  0 0 0 1 0'},f);
+ for(let y=0;y<700;y+=4)el('rect',{x:0,y,width:520,height:1,fill:'#000',opacity:.18},s);
+ el('rect',{x:110,y:368,width:300,height:3,fill:'#a8ff3e'},s);el('rect',{x:60,y:212,width:120,height:2,fill:'#00e5ff',opacity:.8},s);
+ /* giradischi */
+ const tt=$('#illTT');chromeDefs(tt,'chr2');
+ el('rect',{x:10,y:20,width:500,height:170,rx:10,fill:'url(#chr2)',stroke:'#e6edf5'},tt);
+ el('rect',{x:22,y:32,width:476,height:146,rx:6,fill:'#161a20'},tt);
+ el('circle',{cx:150,cy:105,r:68,fill:'#0b0d10',stroke:'#3a4350','stroke-width':2},tt);
+ for(let r=20;r<66;r+=7)el('circle',{cx:150,cy:105,r,fill:'none',stroke:'#2a313b'},tt);
+ el('circle',{cx:150,cy:105,r:16,fill:'#ff3b30'},tt);el('circle',{cx:150,cy:105,r:3,fill:'#e6edf5'},tt);
+ el('path',{d:'M300,50 L300,70 L212,128',fill:'none',stroke:'url(#chr2)','stroke-width':6,'stroke-linecap':'round'},tt);el('circle',{cx:300,cy:50,r:12,fill:'url(#chr2)'},tt);
+ el('rect',{x:380,y:60,width:14,height:100,rx:3,fill:'#2a313b'},tt);el('rect',{x:374,y:98,width:26,height:12,rx:2,fill:'#e6edf5'},tt);
+ [430,465].forEach(x=>{el('circle',{cx:x,cy:80,r:12,fill:'url(#chr2)'},tt)});el('rect',{x:420,y:120,width:56,height:18,rx:3,fill:'#a8ff3e'},tt);
+ /* accordatura */
+ const tu=$('#illTune');const notes=['Si','Mi','La','Re','Sol','Si','Mi'];notes.forEach((n,i)=>{const y=14+i*22;el('line',{x1:60,x2:550,y1:y,y2:y,stroke:i===0?'#a8ff3e':'#9fb7d9','stroke-width':3.2-i*.35},tu);tx(tu,8,y+4,n,{style:'font-size:13px;font-weight:600'})});
+ tx(tu,60,166,'Si basso: la corda in più delle chitarre di Munky e Head',{fill:'#525a66'});
+})();
+
+</script>
+</body>
+</html>
