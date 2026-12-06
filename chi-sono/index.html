@@ -21,6 +21,9 @@ h1{margin:0 0 6px;font:800 clamp(48px,7vw,96px)/.9 'Big Shoulders Display',sans-
 .kick{font:13px 'IBM Plex Mono',monospace;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin:0 0 30px}
 p{margin:0 0 1em;max-width:60ch}
 .amp{color:var(--amber)}
+.hero{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.me{width:150px;height:150px;image-rendering:pixelated;border:1px solid var(--line);outline:4px solid var(--bg);box-shadow:0 0 0 5px #ffb34733;flex:none}
+@media (max-width:600px){.me{width:96px;height:96px}.back{white-space:nowrap}.top .logo{display:none}}
 .venn{margin:10px 0 34px;max-width:420px}
 .venn text{font:600 12px 'IBM Plex Mono',monospace;fill:var(--cream);letter-spacing:.06em}
 aside{border-top:1px solid var(--line);padding-top:18px}
@@ -39,8 +42,8 @@ aside h2{font:800 22px/1 'Big Shoulders Display',sans-serif;text-transform:upper
 <div class="top"><a class="back" href="../">← Atlante</a><span style="display:flex;gap:16px;align-items:center"><a href="../fonti/" style="font:600 12px IBM Plex Mono,monospace;letter-spacing:.12em;text-transform:uppercase">Fonti</a><a href="../risorse/" style="font:600 12px IBM Plex Mono,monospace;letter-spacing:.12em;text-transform:uppercase">Risorse</a><a class="logo" href="../">Frequenze</a></span></div>
 <main>
  <article>
-  <h1>Chi sono</h1>
-  <p class="kick">Marco Viti</p>
+  <div class="hero"><div><h1>Chi sono</h1>
+  <p class="kick">Marco Viti</p></div><img class="me" src="marco.png" width="64" height="64" alt="Ritratto di Marco Viti, pixelato nei colori di Frequenze"></div>
   <svg class="venn" viewBox="0 0 420 230" role="img" aria-label="Tre cerchi che si sovrappongono: data visualization, musica, condivisione; al centro Frequenze">
    <circle cx="150" cy="92" r="78" fill="#ffb347" fill-opacity=".16" stroke="#ffb347" stroke-width="1.5"/>
    <circle cx="270" cy="92" r="78" fill="#d9603f" fill-opacity=".16" stroke="#d9603f" stroke-width="1.5"/>
