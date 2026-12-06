@@ -1,0 +1,2945 @@
+<!DOCTYPE html>
+<html lang="it" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fuori registro · Il punk tra New York e Londra raccontato con i dati</title>
+<meta name="description" content="Il punk tra New York e Londra, 1974–1979, raccontato con i dati: Ramones, Television, Patti Smith, Sex Pistols, The Clash, il CBGB, il 100 Club, classifiche e formazioni.">
+<meta property="og:title" content="Fuori registro · Il punk tra New York e Londra raccontato con i dati">
+<meta property="og:description" content="Formazioni, durate dei brani, classifiche e luoghi del punk 1974–1979 in una storia interattiva.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#151313">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Fuori registro: il punk tra New York e Londra raccontato con i dati","inLanguage":"it","about":["Punk rock","New York","Londra","Ramones","Television","Patti Smith","Sex Pistols","The Clash","CBGB"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: wireframe di lavoro: struttura, ritmo e interazioni vere su dati veri; illustrazioni e texture ancora segnaposto.
+   IDEA: un volantino serigrafato a due colori, stampato fuori registro; ogni capitolo è una traccia.
+   COLOUR: carta da giornale #efe9dc, nero #151313, grigi; i colori delle band solo come anteprima.
+   TYPE: titoli Anton, testo Newsreader, dati IBM Plex Mono (filo comune di Frequenze). */
+:root{color-scheme:light;--ink:#151313;--paper:#efe9dc;--surface:#fbf8f1;--grey:#5f5a52;--hair:#cfc8b8;--pink:#e5007e;--yellow:#ffe800;--note:#fff27a;--nav:178px;
+--ramones:#c9b400;--television:#0078bf;--psg:#ff6c2f;--pistols:#e5007e;--clash:#d7263d;--buzzcocks:#00a95c;--other:#8a8478}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 'Newsreader',Georgia,serif;overflow-x:clip}
+.mono,.nav,.tk,.cap,.note,.chip,.step small,.hint,.sub2,button,select,.lg,.tip,.kv{font-family:'IBM Plex Mono',ui-monospace,monospace}
+button,select{font-size:14px;cursor:pointer}
+a{color:inherit}
+main{margin-left:var(--nav)}
+h1,h2,h3{font-family:'Anton',Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:1.02}
+/* scaletta */
+.nav{position:fixed;inset:0 auto 0 0;width:var(--nav);background:var(--ink);color:var(--paper);padding:18px 12px;z-index:20;display:flex;flex-direction:column;gap:2px;font-size:13px;overflow:auto}
+.nav .back{color:var(--paper);text-decoration:none;border:1px solid #6d675d;padding:8px 10px;margin-bottom:14px;display:block;min-height:40px}
+.nav .back:hover{background:#2a2623}
+.nav b{font:400 26px/1 'Anton',sans-serif;margin-bottom:12px;color:var(--paper);letter-spacing:.02em}
+.nav a.t{color:#c8c1b2;text-decoration:none;padding:6px 4px;display:grid;grid-template-columns:2.2em 1fr;line-height:1.25}
+.nav a.t.on{color:#fff;box-shadow:inset 3px 0 0 var(--pink);background:#221f1c}
+.nav a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.nav .snd{margin-top:auto;background:none;border:1px dashed #6d675d;color:var(--paper);padding:10px;min-height:44px;text-align:left}
+.mbar{display:none}
+/* segnaposto */
+.ph{position:relative;border:2px dashed currentColor;min-height:280px;display:grid;place-items:center;text-align:center;padding:16px;color:var(--grey);background:linear-gradient(to top right,transparent calc(50% - 1px),currentColor 50%,transparent calc(50% + 1px)),linear-gradient(to top left,transparent calc(50% - 1px),currentColor 50%,transparent calc(50% + 1px))}
+.ph span{background:var(--bg,var(--paper));color:var(--ink);padding:6px 10px;font:13px/1.4 'IBM Plex Mono',monospace;max-width:32ch}
+.note{background:var(--note);color:var(--ink);font-size:13px;line-height:1.45;padding:12px 14px;max-width:380px;transform:rotate(-1deg);box-shadow:0 6px 14px -8px rgba(0,0,0,.5);margin:14px 0}
+.note::before{content:'NOTA WIREFRAME · ';font-weight:600}
+/* intro */
+.intro{min-height:100vh;background:var(--ink);color:var(--paper);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4vw;align-items:center;padding:8vh 5vw}
+.intro h1{font-size:clamp(56px,9vw,140px);margin:0 0 12px;position:relative;text-transform:uppercase}
+.intro h1 .mis{position:absolute;inset:0;color:var(--pink);transform:translate(5px,3px);mix-blend-mode:screen;opacity:.85;pointer-events:none}
+.intro .sub{font-size:clamp(20px,2.2vw,28px);line-height:1.3;margin:0 0 18px;color:#e3dccb;max-width:30ch}
+.intro .ph{--bg:var(--ink);min-height:60vh}.intro .ph span{color:var(--paper)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.kpi{border-top:2px solid var(--paper);padding-top:8px}
+.kpi b{font:400 clamp(30px,3.4vw,46px)/1 'Anton',sans-serif;display:block}
+.kpi span{display:block;font:12px/1.4 'IBM Plex Mono',monospace;color:#cfc8b8}
+.hint{font-size:13px;color:#cfc8b8}
+/* capitoli */
+.ch{padding:clamp(48px,8vw,110px) 5vw;border-top:3px solid var(--ink);position:relative}
+.ch.dk{background:var(--ink);color:var(--paper)}
+.ch.dk .ph span{--bg:var(--ink);color:var(--paper)}
+.ch.dk .ph{color:#9c9586}
+.tk{font-size:13px;letter-spacing:.08em;color:var(--grey);margin:0 0 6px;text-transform:uppercase}
+.dk .tk{color:#bdb5a5}
+.chh{max-width:800px;margin-bottom:28px}
+.chh h2{font-size:clamp(40px,5.4vw,72px);margin:0 0 10px;text-transform:uppercase}
+.kick{font-size:clamp(20px,2vw,25px);line-height:1.3;margin:0 0 14px;max-width:44ch;font-weight:600}
+.lede{max-width:64ch;margin:0 0 .8em}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;align-items:start}
+/* cornice dei grafici */
+.cf{background:var(--surface);color:var(--ink);border:2px solid var(--ink);padding:18px 18px 12px;margin:22px 0;box-shadow:6px 6px 0 var(--ink)}
+.dk .cf{box-shadow:6px 6px 0 #4a453e}
+.cf h3{font-size:clamp(22px,2.4vw,30px);margin:0 0 4px}
+.sub2{font-size:12.5px;color:var(--grey);margin:0 0 10px}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--grey);margin:0 0 8px}
+.lg i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px;border:1px solid var(--ink)}
+.lg i.dash{border:0;border-top:2px dashed var(--grey);height:0;width:18px;vertical-align:3px}
+.ctrl{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;align-items:center}
+.chip{border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:7px 10px;min-height:38px;font-size:13px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+select{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);padding:7px 8px;min-height:38px}
+.scr{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.scr svg{display:block;width:100%;height:auto}
+.cap{font-size:12px;color:var(--grey);margin:8px 0 0;line-height:1.5}
+.cap a{color:var(--grey)}
+svg text{font-family:'IBM Plex Mono',monospace;font-size:11px;fill:var(--ink)}
+svg .halo{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+svg .ax text{fill:var(--grey)}
+svg .ax line,svg .grid line{stroke:var(--hair)}
+svg .hit{cursor:pointer}
+svg .dim{opacity:.18}
+.tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--paper);font-size:12px;line-height:1.45;padding:8px 10px;max-width:280px;opacity:0;transition:opacity .12s}
+.tip b{color:#fff}
+.card{border:2px solid var(--ink);background:var(--paper);padding:10px 12px;font:13px/1.5 'IBM Plex Mono',monospace;margin-top:10px;min-height:48px}
+/* scrollytelling */
+.scrolly{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4vw}
+.steps{padding-bottom:30vh}
+.step{min-height:70vh;display:flex;flex-direction:column;justify-content:center}
+.step>div{background:var(--surface);color:var(--ink);border:2px solid var(--ink);padding:16px 18px;opacity:.35;transition:opacity .3s,transform .3s;box-shadow:5px 5px 0 var(--ink)}
+.step.on>div{opacity:1;transform:rotate(-.6deg)}
+.step small{display:block;font-size:12px;color:var(--grey);margin-bottom:4px}
+.step p{margin:0}
+.fig{position:sticky;top:6vh;height:84vh;display:flex;flex-direction:column}
+.fig .cf{flex:1;display:flex;flex-direction:column;margin:0}
+.fig .scr{flex:1;display:flex;align-items:center}
+/* fonti */
+.src{columns:2;column-gap:4vw;font-size:14px}
+.src li{break-inside:avoid;margin-bottom:6px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){
+ :root{--nav:0px}
+ .nav{transform:translateX(-100%);transition:transform .25s;width:260px}
+ .nav.open{transform:none}
+ .mbar{display:flex;position:sticky;top:0;z-index:21;background:var(--ink);color:var(--paper);align-items:center;gap:10px;padding:8px 12px;font:13px 'IBM Plex Mono',monospace}
+ .mbar button{background:none;border:1px solid #6d675d;color:var(--paper);min-height:40px;padding:6px 10px}
+ .intro,.cols,.scrolly{grid-template-columns:1fr}
+ .intro .ph{min-height:36vh}
+ .scr svg{min-width:820px}
+ .fig{top:52px;height:auto;z-index:2;order:-1}
+ .fig .cf .scr,.fig .cf .lg,.fig .cf .cap{display:none}
+ .fig .cf{padding:10px 12px;box-shadow:none}
+ .scrolly .figbody{display:block}
+ .src{columns:1}
+ .cf .scr::before{content:'scorri il grafico →';position:sticky;left:0;display:block;font:12px 'IBM Plex Mono',monospace;color:var(--grey);margin-bottom:6px}
+ .scr{display:block}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ===== UI: serigrafia fuori registro ===== */
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.16;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .07 0 0 0 0 .07 0 0 0 1.4 -.45'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.mr{position:relative;isolation:isolate}
+.mr::before{content:attr(data-mr);position:absolute;left:0;top:0;width:100%;color:var(--pink);transform:translate(.06em,.04em);z-index:-1;mix-blend-mode:multiply;pointer-events:none;white-space:inherit}
+.dk .mr::before{color:var(--yellow);mix-blend-mode:normal;opacity:.9}
+.intro h1 .mis{display:none}
+.intro h1.mr::before{color:var(--pink);mix-blend-mode:normal;transform:translate(.045em,.035em)}
+.ch.dk::after{content:'';position:absolute;right:0;top:0;width:min(42vw,520px);height:360px;pointer-events:none;background-image:radial-gradient(circle,var(--pink) 32%,transparent 34%);background-size:14px 14px;-webkit-mask-image:linear-gradient(225deg,#000 0%,transparent 62%);mask-image:linear-gradient(225deg,#000 0%,transparent 62%);opacity:.55}
+.ch:not(.dk)::after{content:'';position:absolute;left:0;bottom:0;width:min(36vw,440px);height:300px;pointer-events:none;background-image:radial-gradient(circle,var(--yellow) 34%,transparent 36%);background-size:12px 12px;-webkit-mask-image:linear-gradient(45deg,#000 0%,transparent 60%);mask-image:linear-gradient(45deg,#000 0%,transparent 60%);opacity:.7;z-index:0}
+.ch>*{position:relative;z-index:1}
+.cf{position:relative}
+.cf::before{content:'';position:absolute;top:-12px;left:28px;width:92px;height:24px;background:rgba(255,232,0,.62);transform:rotate(-4deg);clip-path:polygon(0 8%,6% 0,12% 10%,20% 0,28% 8%,36% 0,44% 9%,52% 0,60% 8%,68% 0,76% 10%,84% 0,92% 9%,100% 0,100% 92%,94% 100%,86% 90%,78% 100%,70% 92%,62% 100%,54% 90%,46% 100%,38% 92%,30% 100%,22% 90%,14% 100%,6% 92%,0 100%)}
+.dk .cf::before{background:rgba(229,0,126,.55)}
+.fig .cf::before{display:none}
+.ill{display:block;overflow:visible}
+.intro .ill{width:100%;max-height:78vh}
+.step>div{clip-path:var(--torn);box-shadow:none;border:0;padding:20px 20px 26px}
+.dk .step>div{background:var(--paper)}
+.quote{margin:40px 0 0;max-width:760px}
+.quote p{font:400 clamp(32px,4.4vw,58px)/1.06 'Anton',sans-serif;margin:16px 0 14px;text-transform:uppercase}
+.quote footer{font-size:12.5px;color:#bdb5a5;line-height:1.55}
+.quote .ill{width:100%;max-width:520px}
+#src section{border-top:2px solid currentColor;padding:12px 0}
+#src h3{font-size:22px;margin:0 0 6px}
+#src ul{margin:0;padding-left:1.1em;columns:2;column-gap:4vw;font-size:14px}
+#src li{break-inside:avoid;margin-bottom:4px}
+.card{background:var(--paper)}
+.card:empty{display:none}
+/* timbro */
+.js .chh h2{opacity:0}
+.chh h2.stamp{animation:stamp .55s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes stamp{0%{opacity:0;transform:scale(1.35) rotate(-4deg)}55%{opacity:1;transform:scale(.97) rotate(-.5deg)}75%{transform:scale(1.02) rotate(-1.2deg)}100%{opacity:1;transform:scale(1) rotate(-1deg)}}
+/* ingresso dei grafici */
+.js .cf svg .an{opacity:0}
+.js .cf svg .an.pop{transform:scale(.2);transform-box:fill-box;transform-origin:center}
+.js .cf svg .an.bar{transform:scaleX(0);transform-box:fill-box;transform-origin:left center}
+.js .cf svg .an.barv{transform:scaleY(0);transform-box:fill-box;transform-origin:center top}
+.js .cf.in svg .an{opacity:1;transform:none;transition:opacity .35s ease var(--d,0s),transform .55s cubic-bezier(.3,1.4,.5,1) var(--d,0s)}
+.js .cf.in svg .an.dim,.cf svg .dim{opacity:.16}
+@media (max-width:900px){.src ul,#src ul{columns:1}.ch.dk::after,.ch:not(.dk)::after{width:60vw;height:220px}}
+@media (prefers-reduced-motion:reduce){.js .chh h2{opacity:1}.js .cf svg .an{opacity:1;transform:none}.chh h2.stamp{animation:none}}
+</style>
+</head>
+<body>
+<div class="mbar"><button id="mnu" aria-expanded="false" aria-controls="nav">☰ Scaletta</button><span>Fuori registro</span></div>
+<nav class="nav" id="nav" aria-label="Scaletta">
+ <a class="back" href="../">← Atlante</a>
+ <b>FUORI REGISTRO</b>
+</nav>
+<div class="tip" id="tip" role="tooltip"></div>
+<main>
+
+<section class="intro" id="c01" data-t="Intro">
+ <div>
+  <p class="tk" style="color:#cfc8b8">Traccia 01 · New York e Londra, 1974–1979</p>
+  <h1>Fuori<br>registro<span class="mis" aria-hidden="true">Fuori<br>registro</span></h1>
+  <p class="sub">Il punk tra New York e Londra raccontato con i dati: cinque anni, due città, canzoni da due minuti.</p>
+  <div class="kpis">
+   <div class="kpi"><b id="k1">–</b><span>durata media di un brano nel primo album dei Ramones (1976)</span></div>
+   <div class="kpi"><b>1</b><span>album in studio dei Sex Pistols, n. 1 nel Regno Unito nel 1977</span></div>
+   <div class="kpi"><b>50 → 15.000</b><span>copie di Sniffin' Glue, dal primo numero alla tiratura massima</span></div>
+  </div>
+  <p class="hint">Scorri per iniziare · l'audio è spento, lo accendi dalla scaletta</p>
+ </div>
+ <svg id="illIntro" class="ill" viewBox="0 0 520 700" role="img" aria-label="Illustrazione: amplificatori impilati, un cavo e una spilla da balia, stampati in due colori fuori registro"></svg>
+</section>
+
+<section class="ch" id="c02" data-t="La radice comune">
+ <div class="chh">
+  <p class="tk">Traccia 02 · Neon Boys, Television, Heartbreakers, Voidoids, Sex Pistols, Clash, Damned, Banshees, Slits, Buzzcocks</p>
+  <h2>La radice comune</h2>
+  <p class="kick">Tredici band e quattro antenati: Richard Hell suona in quattro gruppi di New York tra il 1972 e il 1976.</p>
+  <p class="lede">Richard Hell suona nei Neon Boys, nei Television, nei Heartbreakers e poi fonda i Voidoids; il batterista dei Voidoids diventa Marky Ramone. A Londra Sid Vicious suona la batteria al primo concerto dei Banshees prima di entrare nei Sex Pistols, e Budgie passa dalle Slits ai Banshees.</p>
+ </div>
+ <figure class="cf" id="f-tree">
+  <h3>Chi suona con chi: le formazioni dal 1972 al 1980</h3>
+  <p class="sub2">Una riga per band, una barra per musicista · anni di permanenza · antenati (·) in alto</p>
+  <div class="ctrl">
+   <label class="vh" for="selP">Musicista</label><select id="selP"></select>
+   <button class="chip" data-x="cross" aria-pressed="false">Solo chi cambia band</button>
+   <label class="mono" style="font-size:13px">Anno <input type="range" id="yr" min="1972" max="1980" value="1980" style="vertical-align:middle"> <b id="yrv">tutti</b></label>
+  </div>
+  <div class="lg"><span><i style="background:#cfc8b8"></i>New York</span><span><i style="background:#8a8478"></i>Londra e Manchester</span><span><i style="background:#151313"></i>musicista selezionato</span><span><i class="dash"></i>anni da confermare</span></div>
+  <div class="scr"><svg id="tree" viewBox="0 0 900 640" role="img" aria-label="Formazioni delle band punk dal 1972 al 1980"></svg></div>
+  <div class="card" id="treeCard">Tocca una barra o scegli un musicista dal menu.</div>
+  <p class="cap">Fonte: pagine Wikipedia delle band (membri e anni). Le barre tratteggiate hanno anni dedotti o da confermare. Fred Smith lascia Blondie il 7 marzo 1975 per prendere il posto di Hell nei Television. Antenati (New York Dolls, Stooges, MC5) ancora da aggiungere.</p>
+ </figure>
+</section>
+
+<section class="ch dk" id="c03" data-t="Manhattan, il palco">
+ <div class="chh">
+  <p class="tk">Traccia 03 · CBGB, Max's Kansas City, Bowery, 1973–1976</p>
+  <h2>Manhattan, il palco</h2>
+  <p class="kick">Un bar country da 350 posti al 315 di Bowery: tra aprile 1974 e giugno 1975 ci suonano per la prima volta Television, Ramones, Patti Smith Group e Talking Heads.</p>
+  <p class="lede">Hilly Kristal apre il CBGB il 10 dicembre 1973. Ad aprile 1974 ci suonano i Television, ad agosto i Ramones, a febbraio 1975 il Patti Smith Group e a giugno i Talking Heads, di spalla ai Ramones.</p>
+ </div>
+ <div class="scrolly">
+  <div class="steps" id="nySteps"></div>
+  <div class="fig"><figure class="cf">
+   <h3 id="nyT">Due locali a venti isolati di distanza</h3>
+   <p class="sub2">Mappa schematica di Manhattan sud · 1973–1976</p>
+   <div class="lg"><span><i style="background:var(--yellow)"></i>locale</span><span><i style="background:var(--ink)"></i>evento del passo</span></div>
+   <div class="scr"><svg id="nyMap" viewBox="0 0 600 460" role="img" aria-label="Mappa schematica con CBGB e Max's Kansas City"></svg></div>
+   <p class="cap">Fonti: Wikipedia, CBGB e Max's Kansas City. Coordinate approssimate dall'indirizzo, da geocodificare. Il fondo della mappa sarà disegnato a mano (strade di Lower Manhattan).</p>
+  </figure></div>
+ </div>
+</section>
+
+<section class="ch" id="c04" data-t="Ramones">
+ <div class="chh">
+  <p class="tk">Traccia 04 · Ramones, Leave Home, Rocket to Russia, Road to Ruin, 1976–1978</p>
+  <h2>Ramones</h2>
+  <p class="kick">Quattordici brani in 29 minuti: nel primo album dei Ramones nessuna canzone arriva a tre minuti.</p>
+  <svg id="illCount" class="ill" viewBox="0 0 520 120" role="img" aria-label="Uno, due, tre, quattro: quattro timbri gialli" style="max-width:520px;width:100%"></svg>
+  <p class="lede">Il primo album, registrato per 6.400 dollari e uscito il 23 aprile 1976, dura 29:04. Il brano più corto, Judy Is a Punk, dura 1:30. Solo con Road to Ruin (1978) compaiono i primi brani sopra i tre minuti. Marquee Moon dei Television, uscito nel febbraio 1977, ha otto brani e uno solo dura quasi dieci minuti.</p>
+ </div>
+ <figure class="cf" id="f-dur">
+  <h3>Nei primi tre album dei Ramones nessuna canzone supera i 2:49</h3>
+  <p class="sub2">Durata di ogni brano sull'LP originale · minuti:secondi · 1976–1978, con Marquee Moon per confronto</p>
+  <div class="ctrl" id="durCtl"></div>
+  <div class="lg"><span><i style="background:var(--ramones)"></i>Ramones</span><span><i style="background:var(--television)"></i>Television</span><span>│ durata media dell'album</span></div>
+  <div class="scr"><svg id="dur" viewBox="0 0 900 330" role="img" aria-label="Durate dei brani dei Ramones e dei Television"></svg></div>
+  <div class="card">Tocca un elemento del grafico per i dettagli.</div>
+  <p class="cap">Fonti: pagine Wikipedia di <a href="https://en.wikipedia.org/wiki/Ramones_(album)">Ramones</a>, <a href="https://en.wikipedia.org/wiki/Leave_Home">Leave Home</a>, <a href="https://en.wikipedia.org/wiki/Rocket_to_Russia">Rocket to Russia</a>, <a href="https://en.wikipedia.org/wiki/Road_to_Ruin_(Ramones_album)">Road to Ruin</a>, <a href="https://en.wikipedia.org/wiki/Marquee_Moon">Marquee Moon</a>. Per Road to Ruin la pagina dà 31:02 di totale, la somma dei brani dà 31:09.</p>
+ </figure>
+</section>
+
+<section class="ch dk" id="c05" data-t="Patti Smith e Television">
+ <div class="chh">
+  <p class="tk">Traccia 05 · Patti Smith Group, Television, Horses, Marquee Moon, 1974–1979</p>
+  <h2>Patti Smith e Television</h2>
+  <p class="kick">Horses esce nel novembre 1975 e arriva al n. 47 negli Stati Uniti; Marquee Moon non entra nella Billboard 200 ma è n. 28 nel Regno Unito.</p>
+  <svg id="illVinyl" class="ill" viewBox="0 0 520 220" role="img" aria-label="Due dischi in vinile: Horses, 1975, e Marquee Moon, 1977" style="max-width:520px;width:100%;margin:4px 0 14px"></svg>
+  <p class="lede">Il Patti Smith Group trova il successo con Easter (1978, n. 20 negli USA) e Because the Night (n. 13 negli USA, n. 5 nel Regno Unito). I Television pubblicano due album e si sciolgono a luglio 1978: Adventure è n. 7 nel Regno Unito.</p>
+ </div>
+ <figure class="cf" id="f-tl">
+  <h3>Patti Smith cresce negli USA, i Television sono più ascoltati a Londra</h3>
+  <p class="sub2">Formazioni (barre) e album (rombi con il picco in classifica) · 1972–1980</p>
+  <div class="lg"><span><i style="background:var(--psg)"></i>Patti Smith Group</span><span><i style="background:var(--television)"></i>Neon Boys e Television</span><span>◆ album · US n. / UK n.</span></div>
+  <div class="scr"><svg id="tl" viewBox="0 0 900 380" role="img" aria-label="Linea del tempo di Patti Smith Group e Television"></svg></div>
+  <div class="card">Tocca un elemento del grafico per i dettagli.</div>
+  <p class="cap">Fonti: Wikipedia, Patti Smith Group, Patti Smith discography, Television (band), Marquee Moon. Picchi UK confermati su Official Charts (per Adventure n. 7; Wikipedia dice 8).</p>
+ </figure>
+</section>
+
+<section class="ch" id="c06" data-t="L'Atlantico">
+ <div class="chh">
+  <p class="tk">Traccia 06 · Ramones alla Roundhouse, Heartbreakers a Londra, Sex Pistols al Winterland, 1976–1979</p>
+  <h2>L'Atlantico</h2>
+  <p class="kick">Il 4 luglio 1976 i Ramones suonano alla Roundhouse di Londra e quella stessa sera i Clash fanno il primo concerto a Sheffield.</p>
+  <p class="lede">Ramones, Television e Blondie vanno meglio nelle classifiche britanniche che in quelle di casa: Leave Home è n. 45 nel Regno Unito e n. 148 negli USA. Le band di Londra, al contrario, faticano in America: Never Mind the Bollocks si ferma al n. 106, Give 'Em Enough Rope al n. 128.</p>
+ </div>
+ <figure class="cf" id="f-slope">
+  <h3>Ramones, Television e Blondie salgono più in alto a Londra; il punk di Londra non sfonda in America</h3>
+  <p class="sub2">Picco di ogni album nella classifica UK (sinistra) e Billboard 200 (destra) · scala logaritmica · 1975–1979</p>
+  <div class="ctrl" id="slopeCtl"></div>
+  <div class="lg"><span><i style="background:#cfc8b8"></i>band di New York</span><span><i style="background:#8a8478"></i>band di Londra e Manchester</span><span><i class="dash"></i>non in classifica</span></div>
+  <div class="scr"><svg id="slope" viewBox="0 0 900 460" role="img" aria-label="Picchi in classifica UK e USA per album"></svg></div>
+  <div class="card">Tocca un elemento del grafico per i dettagli.</div>
+  <p class="cap">Fonti: pagine Wikipedia delle discografie (Ramones, Patti Smith, Talking Heads, Sex Pistols, The Clash, Damned, Siouxsie and the Banshees, Buzzcocks) e delle band. Picchi UK confermati su officialcharts.com; picchi USA dalle discografie Wikipedia (Billboard). Mancano gli album senza picco USA noto: Damned, Slits, Adventure e il primo album di Blondie.</p>
+ </figure>
+ <figure class="cf" id="f-rotte">
+  <h3>Cinque traversate in tre anni: prima New York va a Londra, poi Londra va in America</h3>
+  <p class="sub2">Viaggi documentati tra New York e Londra · 1976–1979</p>
+  <div class="scr"><svg id="rotte" viewBox="0 0 900 260" role="img" aria-label="Rotte tra New York e Londra"></svg></div>
+  <div class="card">Tocca una rotta per i dettagli.</div>
+  <p class="cap">Fonti: Wikipedia (Ramones, The Heartbreakers, Sex Pistols, The Clash); Louder per i Damned al CBGB.</p>
+ </figure>
+</section>
+
+<section class="ch dk" id="c07" data-t="Sex Pistols">
+ <div class="chh">
+  <p class="tk">Traccia 07 · Sex Pistols, EMI, A&amp;M, Virgin, Bill Grundy, 1975–1978</p>
+  <h2>Sex Pistols</h2>
+  <p class="kick">Tre case discografiche in sette mesi, un solo album: la storia dei Sex Pistols dura 26 mesi dal primo concerto all'ultimo.</p>
+  <p class="lede">Il primo concerto è il 6 novembre 1975, l'ultimo il 14 gennaio 1978 a San Francisco. In mezzo: il contratto con EMI l'8 ottobre 1976, la puntata del Today di Bill Grundy il 1° dicembre, A&amp;M che rompe il contratto il 16 marzo 1977, Virgin a maggio e God Save the Queen al n. 2. Dell'Anarchy Tour di dicembre 1976 si suonano solo 7 concerti, 25 vengono cancellati.</p>
+ </div>
+ <svg id="illContr" class="ill" viewBox="0 0 900 230" role="img" aria-label="Tre contratti: EMI rescisso, A&amp;M rescisso, Virgin firmato" style="width:100%;max-width:900px"></svg>
+ <figure class="cf" id="f-cal">
+  <h3>Da EMI a Virgin in sette mesi, poi l'album al n. 1</h3>
+  <p class="sub2">Concerti, contratti, dischi e TV · novembre 1975 – gennaio 1978</p>
+  <div class="lg"><span>● concerto</span><span>■ contratto</span><span>◆ disco</span><span>▲ TV e formazione</span></div>
+  <div class="scr"><svg id="cal" viewBox="0 0 900 300" role="img" aria-label="Calendario dei Sex Pistols"></svg></div>
+  <div class="card" id="calCard">Tocca un evento per i dettagli.</div>
+  <p class="cap">Fonti: Wikipedia, Sex Pistols e Sex Pistols discography; Official Charts; Black Market Clash per l'Anarchy Tour. Eventi con solo il mese (A&amp;M, Virgin, fine del contratto EMI) sono a metà mese e hanno il contorno tratteggiato.</p>
+ </figure>
+</section>
+
+<section class="ch" id="c08" data-t="The Clash">
+ <div class="chh">
+  <p class="tk">Traccia 08 · The Clash, CBS, London Calling, 1976–1979</p>
+  <h2>The Clash</h2>
+  <p class="kick">I Clash firmano con CBS per circa 100.000 sterline e arrivano al n. 2 nel Regno Unito con il secondo album.</p>
+  <p class="lede">The Clash esce l'8 aprile 1977 ed è n. 12 nel Regno Unito; negli USA esce solo nel luglio 1979, in un'altra versione, e si ferma al n. 126. London Calling, del 14 dicembre 1979, è il primo a entrare nei primi 30 della Billboard 200.</p>
+ </div>
+ <figure class="cf" id="f-clash">
+  <h3>London Calling è il primo album dei Clash nei primi 30 in America</h3>
+  <p class="sub2">Picco in classifica per album · UK e Billboard 200 · 1977–1979 · più in alto è meglio</p>
+  <div class="lg"><span><i style="background:var(--clash)"></i>Regno Unito</span><span><i style="background:#f2a5ae"></i>Stati Uniti</span></div>
+  <div class="scr"><svg id="clash" viewBox="0 0 900 320" role="img" aria-label="Picchi in classifica dei Clash"></svg></div>
+  <div class="card">Tocca un elemento del grafico per i dettagli.</div>
+  <p class="cap">Fonte: <a href="https://en.wikipedia.org/wiki/The_Clash_discography">The Clash discography</a>, Wikipedia. Singoli 1977–1979 (picco UK) nella scheda al tocco.</p>
+ </figure>
+</section>
+
+<section class="ch dk" id="c09" data-t="La scena di Londra">
+ <div class="chh">
+  <p class="tk">Traccia 09 · King's Road, 100 Club, The Roxy, Sniffin' Glue, Stiff, 1974–1977</p>
+  <h2>La scena di Londra</h2>
+  <p class="kick">Un negozio di vestiti al 430 di King's Road, un locale da 600 posti in Oxford Street e una fanzine partita da 50 copie.</p>
+  <p class="lede">Il negozio SEX di Vivienne Westwood e Malcolm McLaren apre nella primavera del 1974. Il 100 Club Punk Special del 20 e 21 settembre 1976 riunisce Sex Pistols, Clash, Damned e il debutto dei Banshees. Il Roxy apre il 14 dicembre 1976 a Covent Garden. Sniffin' Glue passa da 50 a 15.000 copie in un anno.</p>
+ </div>
+ <div class="scrolly">
+  <div class="steps" id="ldSteps"></div>
+  <div class="fig"><figure class="cf">
+   <h3 id="ldT">Quattro indirizzi in sei chilometri</h3>
+   <p class="sub2">Mappa schematica di Londra centro · 1974–1977</p>
+   <div class="lg"><span><i style="background:var(--pink)"></i>luogo</span><span><i style="background:var(--ink)"></i>luogo del passo</span></div>
+   <div class="scr"><svg id="ldMap" viewBox="0 0 600 460" role="img" aria-label="Mappa schematica della scena punk di Londra"></svg></div>
+   <p class="cap">Fonti: Wikipedia, SEX (boutique), 100 Club Punk Special, The Roxy (London), Roundhouse, Sniffin' Glue. Coordinate approssimate, da geocodificare.</p>
+  </figure></div>
+ </div>
+ <figure class="cf" id="f-glue">
+  <h3>Da 50 a 15.000 copie: Sniffin' Glue moltiplica per 300 in un anno</h3>
+  <p class="sub2">Copie per numero · primo numero (luglio 1976) e tiratura massima · area dei quadrati proporzionale alle copie</p>
+  <div class="scr"><svg id="glue" viewBox="0 0 900 330" role="img" aria-label="Copie di Sniffin' Glue"></svg></div>
+  <p class="cap">Fonte: <a href="https://en.wikipedia.org/wiki/Sniffin%27_Glue">Sniffin' Glue</a>, Wikipedia. Tiratura dei numeri intermedi non disponibile: i dodici numeri sono segnati senza valore.</p>
+ </figure>
+</section>
+
+<section class="ch" id="c10" data-t="Quanto dura un'esplosione">
+ <div class="chh">
+  <p class="tk">Traccia 10 · scioglimenti di Sex Pistols, Television, Damned, Heartbreakers, 1978</p>
+  <h2>Quanto dura un'esplosione</h2>
+  <p class="kick">Nel 1978 si sciolgono Sex Pistols, Television, Damned e Heartbreakers; i Ramones andranno avanti fino al 1996.</p>
+  <p class="lede">Rotten annuncia la fine dei Sex Pistols il 18 gennaio 1978, i Damned si sciolgono a febbraio e i Television a luglio. Chi cambia pelle resiste: Blondie arriva al n. 1 con Heart of Glass nel 1979, i Talking Heads e i Banshees attraversano gli anni Ottanta.</p>
+ </div>
+ <figure class="cf" id="f-life">
+  <h3>Quattro band su tredici si sciolgono nel 1978, i Ramones durano 22 anni</h3>
+  <p class="sub2">Dalla nascita allo scioglimento (prima fase) · 1972–1996 · fascia chiara = periodo del racconto</p>
+  <div class="ctrl"><button class="chip" id="lossBtn" aria-pressed="false">Mostra le perdite</button><button class="chip" data-s="city" aria-pressed="true">Ordina per città</button><button class="chip" data-s="len" aria-pressed="false">Ordina per durata</button></div>
+  <div class="lg"><span><i style="background:#cfc8b8"></i>New York</span><span><i style="background:#8a8478"></i>Londra e Manchester</span><span>✕ morte di un musicista (con data e causa)</span></div>
+  <div class="scr"><svg id="life" viewBox="0 0 900 400" role="img" aria-label="Durata delle band"></svg></div>
+  <div class="card">Tocca un elemento del grafico per i dettagli.</div>
+  <p class="cap">Fonti: pagine Wikipedia delle band. Le morti hanno data e causa come riportate dalla fonte; dove la causa non c'è è scritto «causa non resa pubblica nella fonte».</p>
+ </figure>
+</section>
+
+<section class="ch dk" id="c11" data-t="Quello che resta">
+ <div class="chh">
+  <p class="tk">Traccia 11 · confronto finale tra le band, fonti</p>
+  <h2>Quello che resta</h2>
+  <p class="kick">Tre album del racconto arrivano al n. 1 nel Regno Unito, Never Mind the Bollocks e due di Blondie; nessuno ci arriva negli Stati Uniti.</p>
+  <p class="lede">Una scheda per band con tutti gli album del periodo: il pallino pieno è il picco nel Regno Unito, quello vuoto negli Stati Uniti, il puntino sulla riga tratteggiata indica un album non entrato in classifica. Dove non c'è nessun segno il dato non è disponibile. Tocca un album per le certificazioni.</p>
+ </div>
+ <div id="sm" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div>
+ <p class="cap" style="color:#bdb5a5">Fonti: discografie su Wikipedia; certificazioni BPI e RIAA da ricontrollare sui siti ufficiali.</p>
+ <blockquote class="quote">
+  <svg id="illChords" class="ill" viewBox="0 0 520 200" role="img" aria-label="Tre schemi di accordi per chitarra disegnati a mano"></svg>
+  <p lang="en">«This is a chord, this is another, this is a third. Now form a band.»</p>
+  <footer class="mono">Didascalia di un disegno di tre accordi, fanzine <i>Sideburns</i>, n. 1, gennaio 1977. Spesso attribuita a Sniffin' Glue. Fonti: <a href="https://en.wikipedia.org/wiki/Sniffin%27_Glue">Wikipedia</a>, <a href="https://www.eyestorm.com/Pages/Magazine.aspx/TONY_MOON_and_PETER_LLOYD___|___%e2%80%98Three_Chords%e2%80%99/1071">Eyestorm (Tony Moon)</a>. Gli accordi qui sopra sono ridisegnati.</footer>
+ </blockquote>
+</section>
+
+<section class="ch" id="fonti" data-t="Fonti">
+ <div class="chh"><p class="tk">Fonti</p><h2>Fonti</h2><p class="lede">Tutte le pagine da cui vengono i dati, consultate il 6 dicembre 2026 e raggruppate per sito. I picchi nel Regno Unito sono confermati su Official Charts; quelli negli Stati Uniti vengono dalle discografie che citano Billboard.</p></div>
+ <div id="src"></div>
+ <p class="cap" style="margin-top:30px">Fuori registro è una storia di <a href="../">Frequenze</a>, l'atlante dei generi musicali. Testi originali; nessun testo di canzone, foto o copertina: le illustrazioni sono disegnate nel codice.</p>
+</section>
+</main>
+<script>
+const D={
+ "meta": {
+  "titolo_di_lavoro": "Fuori registro",
+  "perimetro": "New York e Londra (con Manchester come ponte), 1974–1979",
+  "raccolti_il": "2026-12-06",
+  "nota": "Picchi UK confermati su officialcharts.com (campo verifica_uk, con le settimane in classifica). Altri dati da Wikipedia in inglese e da fonti giornalistiche citate. Ogni valore ha la sua fonte. I campi 'verifica' segnalano dati da ricontrollare su una seconda fonte (Official Charts, Billboard, BPI, RIAA) prima della UI."
+ },
+ "band": [
+  {
+   "id": "ramones",
+   "nome": "Ramones",
+   "citta": "New York",
+   "serie": 1,
+   "nascita": "1974",
+   "primo_concerto": "1974-03-30",
+   "fine": "1996-08-06",
+   "fonte": "https://en.wikipedia.org/wiki/Ramones"
+  },
+  {
+   "id": "television",
+   "nome": "Television",
+   "citta": "New York",
+   "serie": 2,
+   "nascita": "1973-03-12",
+   "primo_concerto": "1974-03-02",
+   "fine": "1978-07",
+   "fonte": "https://en.wikipedia.org/wiki/Television_(band)"
+  },
+  {
+   "id": "psg",
+   "nome": "Patti Smith Group",
+   "citta": "New York",
+   "serie": 3,
+   "nascita": "1974",
+   "fine": "1979",
+   "nota": "Wikipedia non dà una data di scioglimento: Wave (1979) è l'ultimo album del gruppo.",
+   "fonte": "https://en.wikipedia.org/wiki/Patti_Smith_Group"
+  },
+  {
+   "id": "blondie",
+   "nome": "Blondie",
+   "citta": "New York",
+   "nascita": "1974",
+   "fine": "1982-11",
+   "fonte": "https://en.wikipedia.org/wiki/Blondie_(band)"
+  },
+  {
+   "id": "talkingheads",
+   "nome": "Talking Heads",
+   "citta": "New York",
+   "nascita": "1975",
+   "primo_concerto": "1975-06-05",
+   "fine": "1991-12",
+   "fonte": "https://en.wikipedia.org/wiki/Talking_Heads"
+  },
+  {
+   "id": "heartbreakers",
+   "nome": "The Heartbreakers",
+   "citta": "New York",
+   "nascita": "1975",
+   "primo_concerto": "1975-05-30",
+   "fine": "1978",
+   "nota": "Sciolti all'inizio del 1978, riuniti dal marzo 1979; ultimo concerto 30/11/1990.",
+   "fonte": "https://en.wikipedia.org/wiki/The_Heartbreakers"
+  },
+  {
+   "id": "voidoids",
+   "nome": "Richard Hell and the Voidoids",
+   "citta": "New York",
+   "nascita": "1976",
+   "fine": "1979",
+   "nota": "Attivi 1976–1979 e 1981–1983.",
+   "fonte": "https://en.wikipedia.org/wiki/Richard_Hell_and_the_Voidoids"
+  },
+  {
+   "id": "pistols",
+   "nome": "Sex Pistols",
+   "citta": "Londra",
+   "serie": 4,
+   "nascita": "1975",
+   "primo_concerto": "1975-11-06",
+   "fine": "1978-01-18",
+   "fonte": "https://en.wikipedia.org/wiki/Sex_Pistols"
+  },
+  {
+   "id": "clash",
+   "nome": "The Clash",
+   "citta": "Londra",
+   "serie": 5,
+   "nascita": "1976",
+   "primo_concerto": "1976-07-04",
+   "fine": "1986-01",
+   "fonte": "https://en.wikipedia.org/wiki/The_Clash"
+  },
+  {
+   "id": "damned",
+   "nome": "The Damned",
+   "citta": "Londra",
+   "nascita": "1976",
+   "primo_concerto": "1976-07-06",
+   "fine": "1978-02",
+   "nota": "Sciolti a febbraio 1978, di nuovo con il nome Damned da aprile 1979.",
+   "fonte": "https://en.wikipedia.org/wiki/The_Damned_(band)"
+  },
+  {
+   "id": "banshees",
+   "nome": "Siouxsie and the Banshees",
+   "citta": "Londra",
+   "nascita": "1976",
+   "primo_concerto": "1976-09-20",
+   "fine": "1996",
+   "fonte": "https://en.wikipedia.org/wiki/Siouxsie_and_the_Banshees"
+  },
+  {
+   "id": "slits",
+   "nome": "The Slits",
+   "citta": "Londra",
+   "nascita": "1976-10",
+   "fine": "1982",
+   "fonte": "https://en.wikipedia.org/wiki/The_Slits"
+  },
+  {
+   "id": "buzzcocks",
+   "nome": "Buzzcocks",
+   "citta": "Manchester",
+   "serie": 6,
+   "nascita": "1976-02",
+   "primo_concerto": "1976-04-01",
+   "fine": "1981",
+   "fonte": "https://en.wikipedia.org/wiki/Buzzcocks"
+  },
+  {
+   "id": "neonboys",
+   "nome": "Neon Boys",
+   "citta": "New York",
+   "antenato": true,
+   "nascita": "1972",
+   "fine": "1973-03-11",
+   "fonte": "https://en.wikipedia.org/wiki/Television_(band)"
+  },
+  {
+   "id": "londonss",
+   "nome": "London SS",
+   "citta": "Londra",
+   "antenato": true,
+   "nascita": "1975-03",
+   "fine": "1976",
+   "nota": "Fonti in disaccordo: per la pagina dei Clash non ha mai suonato dal vivo, per la pagina dei London SS sì. Rat Scabies è citato solo come compagno di Brian James nei Subterraneans.",
+   "fonte": "https://en.wikipedia.org/wiki/London_SS"
+  },
+  {
+   "id": "101ers",
+   "nome": "The 101ers",
+   "citta": "Londra",
+   "antenato": true,
+   "nascita": "1974",
+   "fine": "1976",
+   "fonte": "https://en.wikipedia.org/wiki/The_Clash"
+  },
+  {
+   "id": "strand",
+   "nome": "The Strand / Swankers",
+   "citta": "Londra",
+   "antenato": true,
+   "nascita": "1972",
+   "fine": "1975",
+   "fonte": "https://en.wikipedia.org/wiki/Sex_Pistols"
+  }
+ ],
+ "membri": [
+  {
+   "persona": "Joey Ramone",
+   "band": "ramones",
+   "da": 1974,
+   "a": 1996,
+   "ruolo": "voce",
+   "fonte": "https://en.wikipedia.org/wiki/Ramones"
+  },
+  {
+   "persona": "Johnny Ramone",
+   "band": "ramones",
+   "da": 1974,
+   "a": 1996,
+   "ruolo": "chitarra",
+   "fonte": "https://en.wikipedia.org/wiki/Ramones"
+  },
+  {
+   "persona": "Dee Dee Ramone",
+   "band": "ramones",
+   "da": 1974,
+   "a": 1989,
+   "ruolo": "basso",
+   "fonte": "https://en.wikipedia.org/wiki/Ramones"
+  },
+  {
+   "persona": "Tommy Ramone",
+   "band": "ramones",
+   "da": 1974,
+   "a": 1978,
+   "ruolo": "batteria",
+   "fonte": "https://en.wikipedia.org/wiki/Ramones"
+  },
+  {
+   "persona": "Marky Ramone (Marc Bell)",
+   "band": "ramones",
+   "da": 1978,
+   "a": 1983,
+   "ruolo": "batteria",
+   "fonte": "https://en.wikipedia.org/wiki/Ramones"
+  },
+  {
+   "persona": "Tom Verlaine",
+   "band": "neonboys",
+   "da": 1972,
+   "a": 1973,
+   "ruolo": "chitarra, voce",
+   "fonte": "https://en.wikipedia.org/wiki/Television_(band)"
+  },
+  {
+   "persona": "Richard Hell",
+   "band": "neonboys",
+   "da": 1972,
+   "a": 1973,
+   "ruolo": "basso, voce",
+   "fonte": "https://en.wikipedia.org/wiki/Television_(band)"
+  },
+  {
+   "persona": "Billy Ficca",
+   "band": "neonboys",
+   "da": 1972,
+   "a": 1973,
+   "ruolo": "batteria",
+   "fonte": "https://en.wikipedia.org/wiki/Television_(band)"
+  },
+  {
+   "persona": "Tom Verlaine",
+   "band": "television",
+   "da": 1973,
+   "a": 1978,
+   "ruolo": "chitarra, voce",
+   "fonte": "https://en.wikipedia.org/wiki/Television_(band)"
+  },
+  {
+   "persona": "Richard Lloyd",
+   "band": "television",
+   "da": 1973,
+   "a": 1978,
+   "ruolo": "chitarra",
+   "fonte": "https://en.wikipedia.org/wiki/Television_(band)"
+  },
+  {
+   "persona": "Richard Hell",
+   "band": "television",
+   "da": 1973,
+   "a": 1975,
+   "ruolo": "basso",
+   "fonte": "https://en.wikipedia.org/wiki/Television_(band)"
+  },
+  {
+   "persona": "Billy Ficca",
+   "band": "television",
+   "da": 1973,
+   "a": 1978,
+   "ruolo": "batteria",
+   "fonte": "https://en.wikipedia.org/wiki/Television_(band)"
+  },
+  {
+   "persona": "Fred Smith",
+   "band": "television",
+   "da": 1975,
+   "a": 1978,
+   "ruolo": "basso",
+   "fonte": "https://en.wikipedia.org/wiki/Fred_Smith_(bassist)"
+  },
+  {
+   "persona": "Fred Smith",
+   "band": "blondie",
+   "da": 1974,
+   "a": 1975,
+   "ruolo": "basso",
+   "fonte": "https://en.wikipedia.org/wiki/Fred_Smith_(bassist)"
+  },
+  {
+   "persona": "Johnny Thunders",
+   "band": "heartbreakers",
+   "da": 1975,
+   "a": 1978,
+   "ruolo": "chitarra, voce",
+   "fonte": "https://en.wikipedia.org/wiki/The_Heartbreakers"
+  },
+  {
+   "persona": "Jerry Nolan",
+   "band": "heartbreakers",
+   "da": 1975,
+   "a": 1977,
+   "ruolo": "batteria",
+   "fonte": "https://en.wikipedia.org/wiki/The_Heartbreakers"
+  },
+  {
+   "persona": "Richard Hell",
+   "band": "heartbreakers",
+   "da": 1975,
+   "a": 1976,
+   "ruolo": "basso, voce",
+   "fonte": "https://en.wikipedia.org/wiki/The_Heartbreakers"
+  },
+  {
+   "persona": "Walter Lure",
+   "band": "heartbreakers",
+   "da": 1975,
+   "a": 1978,
+   "ruolo": "chitarra",
+   "fonte": "https://en.wikipedia.org/wiki/The_Heartbreakers"
+  },
+  {
+   "persona": "Billy Rath",
+   "band": "heartbreakers",
+   "da": 1976,
+   "a": 1978,
+   "ruolo": "basso",
+   "fonte": "https://en.wikipedia.org/wiki/The_Heartbreakers"
+  },
+  {
+   "persona": "Richard Hell",
+   "band": "voidoids",
+   "da": 1976,
+   "a": 1979,
+   "ruolo": "voce, basso",
+   "fonte": "https://en.wikipedia.org/wiki/Richard_Hell_and_the_Voidoids"
+  },
+  {
+   "persona": "Robert Quine",
+   "band": "voidoids",
+   "da": 1976,
+   "a": 1979,
+   "ruolo": "chitarra",
+   "fonte": "https://en.wikipedia.org/wiki/Richard_Hell_and_the_Voidoids"
+  },
+  {
+   "persona": "Ivan Julian",
+   "band": "voidoids",
+   "da": 1976,
+   "a": 1979,
+   "ruolo": "chitarra",
+   "fonte": "https://en.wikipedia.org/wiki/Richard_Hell_and_the_Voidoids"
+  },
+  {
+   "persona": "Marky Ramone (Marc Bell)",
+   "band": "voidoids",
+   "da": 1976,
+   "a": 1978,
+   "ruolo": "batteria",
+   "fonte": "https://en.wikipedia.org/wiki/Richard_Hell_and_the_Voidoids",
+   "verifica": "Anni non dati dalla pagina: 1978 è l'anno di ingresso nei Ramones."
+  },
+  {
+   "persona": "Patti Smith",
+   "band": "psg",
+   "da": 1974,
+   "a": 1979,
+   "ruolo": "voce",
+   "fonte": "https://en.wikipedia.org/wiki/Patti_Smith_Group"
+  },
+  {
+   "persona": "Lenny Kaye",
+   "band": "psg",
+   "da": 1974,
+   "a": 1979,
+   "ruolo": "chitarra",
+   "fonte": "https://en.wikipedia.org/wiki/Patti_Smith_Group"
+  },
+  {
+   "persona": "Richard Sohl",
+   "band": "psg",
+   "da": 1974,
+   "a": 1977,
+   "ruolo": "tastiere",
+   "fonte": "https://en.wikipedia.org/wiki/Patti_Smith_Group"
+  },
+  {
+   "persona": "Ivan Král",
+   "band": "psg",
+   "da": 1975,
+   "a": 1979,
+   "ruolo": "basso, chitarra",
+   "fonte": "https://en.wikipedia.org/wiki/Patti_Smith_Group"
+  },
+  {
+   "persona": "Jay Dee Daugherty",
+   "band": "psg",
+   "da": 1975,
+   "a": 1979,
+   "ruolo": "batteria",
+   "fonte": "https://en.wikipedia.org/wiki/Patti_Smith_Group"
+  },
+  {
+   "persona": "Bruce Brody",
+   "band": "psg",
+   "da": 1977,
+   "a": 1978,
+   "ruolo": "tastiere",
+   "fonte": "https://en.wikipedia.org/wiki/Patti_Smith_Group"
+  },
+  {
+   "persona": "Debbie Harry",
+   "band": "blondie",
+   "da": 1974,
+   "a": 1982,
+   "ruolo": "voce",
+   "fonte": "https://en.wikipedia.org/wiki/Blondie_(band)"
+  },
+  {
+   "persona": "Chris Stein",
+   "band": "blondie",
+   "da": 1974,
+   "a": 1982,
+   "ruolo": "chitarra",
+   "fonte": "https://en.wikipedia.org/wiki/Blondie_(band)"
+  },
+  {
+   "persona": "Clem Burke",
+   "band": "blondie",
+   "da": 1975,
+   "a": 1982,
+   "ruolo": "batteria",
+   "fonte": "https://en.wikipedia.org/wiki/Blondie_(band)"
+  },
+  {
+   "persona": "Jimmy Destri",
+   "band": "blondie",
+   "da": 1975,
+   "a": 1982,
+   "ruolo": "tastiere",
+   "fonte": "https://en.wikipedia.org/wiki/Blondie_(band)"
+  },
+  {
+   "persona": "Gary Valentine",
+   "band": "blondie",
+   "da": 1975,
+   "a": 1977,
+   "ruolo": "basso",
+   "fonte": "https://en.wikipedia.org/wiki/Blondie_(band)"
+  },
+  {
+   "persona": "Frank Infante",
+   "band": "blondie",
+   "da": 1977,
+   "a": 1982,
+   "ruolo": "basso, chitarra",
+   "fonte": "https://en.wikipedia.org/wiki/Blondie_(band)"
+  },
+  {
+   "persona": "Nigel Harrison",
+   "band": "blondie",
+   "da": 1978,
+   "a": 1982,
+   "ruolo": "basso",
+   "fonte": "https://en.wikipedia.org/wiki/Blondie_(band)",
+   "verifica": "La pagina dice 'dopo Plastic Letters', senza anno esatto."
+  },
+  {
+   "persona": "David Byrne",
+   "band": "talkingheads",
+   "da": 1975,
+   "a": 1991,
+   "ruolo": "voce, chitarra",
+   "fonte": "https://en.wikipedia.org/wiki/Talking_Heads"
+  },
+  {
+   "persona": "Tina Weymouth",
+   "band": "talkingheads",
+   "da": 1975,
+   "a": 1991,
+   "ruolo": "basso",
+   "fonte": "https://en.wikipedia.org/wiki/Talking_Heads"
+  },
+  {
+   "persona": "Chris Frantz",
+   "band": "talkingheads",
+   "da": 1975,
+   "a": 1991,
+   "ruolo": "batteria",
+   "fonte": "https://en.wikipedia.org/wiki/Talking_Heads"
+  },
+  {
+   "persona": "Jerry Harrison",
+   "band": "talkingheads",
+   "da": 1977,
+   "a": 1991,
+   "ruolo": "tastiere, chitarra",
+   "fonte": "https://en.wikipedia.org/wiki/Talking_Heads"
+  },
+  {
+   "persona": "Steve Jones",
+   "band": "strand",
+   "da": 1972,
+   "a": 1975,
+   "ruolo": "chitarra",
+   "fonte": "https://en.wikipedia.org/wiki/Sex_Pistols"
+  },
+  {
+   "persona": "Paul Cook",
+   "band": "strand",
+   "da": 1972,
+   "a": 1975,
+   "ruolo": "batteria",
+   "fonte": "https://en.wikipedia.org/wiki/Sex_Pistols"
+  },
+  {
+   "persona": "Wally Nightingale",
+   "band": "strand",
+   "da": 1972,
+   "a": 1975,
+   "ruolo": "chitarra",
+   "fonte": "https://en.wikipedia.org/wiki/Sex_Pistols"
+  },
+  {
+   "persona": "Steve Jones",
+   "band": "pistols",
+   "da": 1975,
+   "a": 1978,
+   "ruolo": "chitarra",
+   "fonte": "https://en.wikipedia.org/wiki/Sex_Pistols"
+  },
+  {
+   "persona": "Paul Cook",
+   "band": "pistols",
+   "da": 1975,
+   "a": 1978,
+   "ruolo": "batteria",
+   "fonte": "https://en.wikipedia.org/wiki/Sex_Pistols"
+  },
+  {
+   "persona": "Glen Matlock",
+   "band": "pistols",
+   "da": 1975,
+   "a": 1977,
+   "ruolo": "basso",
+   "fonte": "https://en.wikipedia.org/wiki/Sex_Pistols"
+  },
+  {
+   "persona": "Johnny Rotten",
+   "band": "pistols",
+   "da": 1975,
+   "a": 1978,
+   "ruolo": "voce",
+   "fonte": "https://en.wikipedia.org/wiki/Sex_Pistols"
+  },
+  {
+   "persona": "Sid Vicious",
+   "band": "pistols",
+   "da": 1977,
+   "a": 1978,
+   "ruolo": "basso",
+   "fonte": "https://en.wikipedia.org/wiki/Sex_Pistols"
+  },
+  {
+   "persona": "Joe Strummer",
+   "band": "101ers",
+   "da": 1974,
+   "a": 1976,
+   "ruolo": "voce, chitarra",
+   "fonte": "https://en.wikipedia.org/wiki/The_Clash"
+  },
+  {
+   "persona": "Mick Jones",
+   "band": "londonss",
+   "da": 1975,
+   "a": 1975,
+   "ruolo": "chitarra",
+   "fonte": "https://en.wikipedia.org/wiki/The_Clash"
+  },
+  {
+   "persona": "Topper Headon",
+   "band": "londonss",
+   "da": 1975,
+   "a": 1975,
+   "ruolo": "batteria",
+   "fonte": "https://en.wikipedia.org/wiki/The_Clash",
+   "verifica": "Citato dalla pagina dei Clash, non dalla pagina dei London SS."
+  },
+  {
+   "persona": "Brian James",
+   "band": "londonss",
+   "da": 1975,
+   "a": 1976,
+   "ruolo": "chitarra",
+   "fonte": "https://en.wikipedia.org/wiki/London_SS"
+  },
+  {
+   "persona": "Tony James",
+   "band": "londonss",
+   "da": 1975,
+   "a": 1976,
+   "ruolo": "basso",
+   "fonte": "https://en.wikipedia.org/wiki/London_SS"
+  },
+  {
+   "persona": "Joe Strummer",
+   "band": "clash",
+   "da": 1976,
+   "a": 1986,
+   "ruolo": "voce, chitarra",
+   "fonte": "https://en.wikipedia.org/wiki/The_Clash"
+  },
+  {
+   "persona": "Mick Jones",
+   "band": "clash",
+   "da": 1976,
+   "a": 1983,
+   "ruolo": "chitarra, voce",
+   "fonte": "https://en.wikipedia.org/wiki/The_Clash"
+  },
+  {
+   "persona": "Paul Simonon",
+   "band": "clash",
+   "da": 1976,
+   "a": 1986,
+   "ruolo": "basso",
+   "fonte": "https://en.wikipedia.org/wiki/The_Clash"
+  },
+  {
+   "persona": "Terry Chimes",
+   "band": "clash",
+   "da": 1976,
+   "a": 1977,
+   "ruolo": "batteria",
+   "fonte": "https://en.wikipedia.org/wiki/The_Clash"
+  },
+  {
+   "persona": "Topper Headon",
+   "band": "clash",
+   "da": 1977,
+   "a": 1982,
+   "ruolo": "batteria",
+   "fonte": "https://en.wikipedia.org/wiki/The_Clash"
+  },
+  {
+   "persona": "Keith Levene",
+   "band": "clash",
+   "da": 1976,
+   "a": 1976,
+   "ruolo": "chitarra",
+   "fonte": "https://en.wikipedia.org/wiki/The_Clash"
+  },
+  {
+   "persona": "Dave Vanian",
+   "band": "damned",
+   "da": 1976,
+   "a": 1978,
+   "ruolo": "voce",
+   "fonte": "https://en.wikipedia.org/wiki/The_Damned_(band)"
+  },
+  {
+   "persona": "Brian James",
+   "band": "damned",
+   "da": 1976,
+   "a": 1978,
+   "ruolo": "chitarra",
+   "fonte": "https://en.wikipedia.org/wiki/The_Damned_(band)"
+  },
+  {
+   "persona": "Captain Sensible",
+   "band": "damned",
+   "da": 1976,
+   "a": 1978,
+   "ruolo": "basso",
+   "fonte": "https://en.wikipedia.org/wiki/The_Damned_(band)"
+  },
+  {
+   "persona": "Rat Scabies",
+   "band": "damned",
+   "da": 1976,
+   "a": 1977,
+   "ruolo": "batteria",
+   "fonte": "https://en.wikipedia.org/wiki/The_Damned_(band)"
+  },
+  {
+   "persona": "Lu Edmonds",
+   "band": "damned",
+   "da": 1977,
+   "a": 1978,
+   "ruolo": "chitarra",
+   "fonte": "https://en.wikipedia.org/wiki/The_Damned_(band)"
+  },
+  {
+   "persona": "Jon Moss",
+   "band": "damned",
+   "da": 1977,
+   "a": 1978,
+   "ruolo": "batteria",
+   "fonte": "https://en.wikipedia.org/wiki/The_Damned_(band)"
+  },
+  {
+   "persona": "Siouxsie Sioux",
+   "band": "banshees",
+   "da": 1976,
+   "a": 1996,
+   "ruolo": "voce",
+   "fonte": "https://en.wikipedia.org/wiki/Siouxsie_and_the_Banshees"
+  },
+  {
+   "persona": "Steven Severin",
+   "band": "banshees",
+   "da": 1976,
+   "a": 1996,
+   "ruolo": "basso",
+   "fonte": "https://en.wikipedia.org/wiki/Siouxsie_and_the_Banshees"
+  },
+  {
+   "persona": "Sid Vicious",
+   "band": "banshees",
+   "da": 1976,
+   "a": 1976,
+   "ruolo": "batteria (dal vivo)",
+   "fonte": "https://en.wikipedia.org/wiki/Siouxsie_and_the_Banshees"
+  },
+  {
+   "persona": "Marco Pirroni",
+   "band": "banshees",
+   "da": 1976,
+   "a": 1976,
+   "ruolo": "chitarra (dal vivo)",
+   "fonte": "https://en.wikipedia.org/wiki/Siouxsie_and_the_Banshees"
+  },
+  {
+   "persona": "Kenny Morris",
+   "band": "banshees",
+   "da": 1977,
+   "a": 1979,
+   "ruolo": "batteria",
+   "fonte": "https://en.wikipedia.org/wiki/Siouxsie_and_the_Banshees"
+  },
+  {
+   "persona": "John McKay",
+   "band": "banshees",
+   "da": 1977,
+   "a": 1979,
+   "ruolo": "chitarra",
+   "fonte": "https://en.wikipedia.org/wiki/Siouxsie_and_the_Banshees"
+  },
+  {
+   "persona": "Budgie",
+   "band": "banshees",
+   "da": 1979,
+   "a": 1996,
+   "ruolo": "batteria",
+   "fonte": "https://en.wikipedia.org/wiki/Siouxsie_and_the_Banshees"
+  },
+  {
+   "persona": "Ari Up",
+   "band": "slits",
+   "da": 1976,
+   "a": 1982,
+   "ruolo": "voce",
+   "fonte": "https://en.wikipedia.org/wiki/The_Slits"
+  },
+  {
+   "persona": "Palmolive",
+   "band": "slits",
+   "da": 1976,
+   "a": 1978,
+   "ruolo": "batteria",
+   "fonte": "https://en.wikipedia.org/wiki/The_Slits"
+  },
+  {
+   "persona": "Kate Korus",
+   "band": "slits",
+   "da": 1976,
+   "a": 1976,
+   "ruolo": "chitarra",
+   "fonte": "https://en.wikipedia.org/wiki/The_Slits",
+   "verifica": "Anni non nella tabella della pagina."
+  },
+  {
+   "persona": "Suzy Gutsy",
+   "band": "slits",
+   "da": 1976,
+   "a": 1976,
+   "ruolo": "basso",
+   "fonte": "https://en.wikipedia.org/wiki/The_Slits",
+   "verifica": "Anni non nella tabella della pagina."
+  },
+  {
+   "persona": "Viv Albertine",
+   "band": "slits",
+   "da": 1977,
+   "a": 1982,
+   "ruolo": "chitarra",
+   "fonte": "https://en.wikipedia.org/wiki/The_Slits",
+   "verifica": "Anno di ingresso da confermare."
+  },
+  {
+   "persona": "Tessa Pollitt",
+   "band": "slits",
+   "da": 1977,
+   "a": 1982,
+   "ruolo": "basso",
+   "fonte": "https://en.wikipedia.org/wiki/The_Slits",
+   "verifica": "Anno di ingresso da confermare."
+  },
+  {
+   "persona": "Budgie",
+   "band": "slits",
+   "da": 1978,
+   "a": 1979,
+   "ruolo": "batteria",
+   "fonte": "https://en.wikipedia.org/wiki/The_Slits",
+   "verifica": "Anni da confermare."
+  },
+  {
+   "persona": "Pete Shelley",
+   "band": "buzzcocks",
+   "da": 1976,
+   "a": 1981,
+   "ruolo": "chitarra, voce",
+   "fonte": "https://en.wikipedia.org/wiki/Buzzcocks"
+  },
+  {
+   "persona": "Howard Devoto",
+   "band": "buzzcocks",
+   "da": 1976,
+   "a": 1977,
+   "ruolo": "voce",
+   "fonte": "https://en.wikipedia.org/wiki/Buzzcocks"
+  },
+  {
+   "persona": "Steve Diggle",
+   "band": "buzzcocks",
+   "da": 1976,
+   "a": 1981,
+   "ruolo": "basso, poi chitarra",
+   "fonte": "https://en.wikipedia.org/wiki/Buzzcocks"
+  },
+  {
+   "persona": "John Maher",
+   "band": "buzzcocks",
+   "da": 1976,
+   "a": 1981,
+   "ruolo": "batteria",
+   "fonte": "https://en.wikipedia.org/wiki/Buzzcocks"
+  },
+  {
+   "persona": "Garth Smith",
+   "band": "buzzcocks",
+   "da": 1976,
+   "a": 1977,
+   "ruolo": "basso",
+   "fonte": "https://en.wikipedia.org/wiki/Buzzcocks"
+  },
+  {
+   "persona": "Steve Garvey",
+   "band": "buzzcocks",
+   "da": 1977,
+   "a": 1981,
+   "ruolo": "basso",
+   "fonte": "https://en.wikipedia.org/wiki/Buzzcocks"
+  }
+ ],
+ "album": [
+  {
+   "band": "ramones",
+   "titolo": "Ramones",
+   "uscita": "1976-04-23",
+   "picco_uk": null,
+   "picco_us": 111,
+   "certificazioni": "RIAA Oro (30/4/2014); BPI Argento",
+   "fonte": "https://en.wikipedia.org/wiki/Ramones_(album)",
+   "nota": "Oro RIAA il 30/4/2014, 38 anni dopo l'uscita: i Ramones non hanno mai avuto un album di platino (Digital Music News, 2014). La discografia su Wikipedia indica per errore Platino.",
+   "non_in_classifica": [
+    "uk"
+   ],
+   "verifica_uk": "https://www.officialcharts.com/artist/16227/ramones/"
+  },
+  {
+   "band": "ramones",
+   "titolo": "Leave Home",
+   "uscita": "1977-01-10",
+   "picco_uk": 45,
+   "picco_us": 148,
+   "certificazioni": null,
+   "fonte": "https://en.wikipedia.org/wiki/Leave_Home",
+   "verifica_uk": "https://www.officialcharts.com/artist/16227/ramones/",
+   "settimane_uk": 1
+  },
+  {
+   "band": "ramones",
+   "titolo": "Rocket to Russia",
+   "uscita": "1977-11-04",
+   "picco_uk": 60,
+   "picco_us": 49,
+   "certificazioni": "BPI Argento",
+   "fonte": "https://en.wikipedia.org/wiki/Ramones_discography",
+   "verifica_uk": "https://www.officialcharts.com/artist/16227/ramones/",
+   "settimane_uk": 2
+  },
+  {
+   "band": "ramones",
+   "titolo": "Road to Ruin",
+   "uscita": "1978-09-22",
+   "picco_uk": 32,
+   "picco_us": 103,
+   "certificazioni": null,
+   "fonte": "https://en.wikipedia.org/wiki/Ramones_discography",
+   "verifica_uk": "https://www.officialcharts.com/artist/16227/ramones/",
+   "settimane_uk": 3
+  },
+  {
+   "band": "ramones",
+   "titolo": "End of the Century",
+   "uscita": "1980-02-04",
+   "picco_uk": 14,
+   "picco_us": 44,
+   "certificazioni": null,
+   "fonte": "https://en.wikipedia.org/wiki/Ramones_discography",
+   "verifica_uk": "https://www.officialcharts.com/artist/16227/ramones/",
+   "settimane_uk": 8
+  },
+  {
+   "band": "psg",
+   "titolo": "Horses",
+   "uscita": "1975-11-10",
+   "picco_uk": null,
+   "picco_us": 47,
+   "certificazioni": "BPI Oro, ARIA Oro",
+   "fonte": "https://en.wikipedia.org/wiki/Patti_Smith_discography",
+   "non_in_classifica": [
+    "uk"
+   ],
+   "verifica_uk": "https://www.officialcharts.com/artist/20470/patti-smith/"
+  },
+  {
+   "band": "psg",
+   "titolo": "Radio Ethiopia",
+   "uscita": "1976-10",
+   "picco_uk": null,
+   "picco_us": 122,
+   "certificazioni": null,
+   "fonte": "https://en.wikipedia.org/wiki/Patti_Smith_discography",
+   "non_in_classifica": [
+    "uk"
+   ],
+   "verifica_uk": "https://www.officialcharts.com/artist/20470/patti-smith/"
+  },
+  {
+   "band": "psg",
+   "titolo": "Easter",
+   "uscita": "1978-03-03",
+   "picco_uk": 16,
+   "picco_us": 20,
+   "certificazioni": "BPI Argento",
+   "fonte": "https://en.wikipedia.org/wiki/Patti_Smith_discography",
+   "verifica_uk": "https://www.officialcharts.com/artist/20470/patti-smith/",
+   "settimane_uk": 14
+  },
+  {
+   "band": "psg",
+   "titolo": "Wave",
+   "uscita": "1979-05-17",
+   "picco_uk": 41,
+   "picco_us": 18,
+   "certificazioni": null,
+   "fonte": "https://en.wikipedia.org/wiki/Patti_Smith_discography",
+   "verifica_uk": "https://www.officialcharts.com/artist/20470/patti-smith/",
+   "settimane_uk": 6
+  },
+  {
+   "band": "television",
+   "titolo": "Marquee Moon",
+   "uscita": "1977-02-08",
+   "picco_uk": 28,
+   "picco_us": null,
+   "certificazioni": null,
+   "fonte": "https://en.wikipedia.org/wiki/Marquee_Moon",
+   "nota": "Uscito l'8/2/1977 negli USA e il 4/3/1977 nel Regno Unito; non è entrato nella Billboard 200.",
+   "non_in_classifica": [
+    "us"
+   ],
+   "verifica_uk": "https://www.officialcharts.com/artist/16186/television/",
+   "settimane_uk": 13
+  },
+  {
+   "band": "television",
+   "titolo": "Adventure",
+   "uscita": "1978-04",
+   "picco_uk": 7,
+   "picco_us": null,
+   "certificazioni": null,
+   "fonte": "https://www.officialcharts.com/artist/16186/television/",
+   "nota": "N. 7 per Official Charts (Wikipedia dice 8). Entra in classifica il 29/4/1978. Picco USA non indicato.",
+   "verifica_uk": "https://www.officialcharts.com/artist/16186/television/",
+   "settimane_uk": 4
+  },
+  {
+   "band": "blondie",
+   "titolo": "Blondie",
+   "uscita": "1976-12",
+   "picco_uk": 75,
+   "picco_us": null,
+   "certificazioni": null,
+   "fonte": "https://www.officialcharts.com/artist/16742/blondie/",
+   "nota": "Nel Regno Unito entra in classifica solo il 10/3/1979 (n. 75, 1 settimana), dopo la ristampa Chrysalis. Picco USA non indicato.",
+   "verifica_uk": "https://www.officialcharts.com/artist/16742/blondie/",
+   "settimane_uk": 1
+  },
+  {
+   "band": "blondie",
+   "titolo": "Plastic Letters",
+   "uscita": "1978-02",
+   "picco_uk": 10,
+   "picco_us": 78,
+   "certificazioni": null,
+   "fonte": "https://en.wikipedia.org/wiki/Blondie_(band)",
+   "verifica_uk": "https://www.officialcharts.com/artist/16742/blondie/",
+   "settimane_uk": 54
+  },
+  {
+   "band": "blondie",
+   "titolo": "Parallel Lines",
+   "uscita": "1978-09",
+   "picco_uk": 1,
+   "picco_us": 6,
+   "certificazioni": null,
+   "fonte": "https://en.wikipedia.org/wiki/Blondie_(band)",
+   "verifica_uk": "https://www.officialcharts.com/artist/16742/blondie/",
+   "settimane_uk": 115
+  },
+  {
+   "band": "blondie",
+   "titolo": "Eat to the Beat",
+   "uscita": "1979-09",
+   "picco_uk": 1,
+   "picco_us": 17,
+   "certificazioni": null,
+   "fonte": "https://en.wikipedia.org/wiki/Blondie_(band)",
+   "verifica_uk": "https://www.officialcharts.com/artist/16742/blondie/",
+   "settimane_uk": 38
+  },
+  {
+   "band": "talkingheads",
+   "titolo": "Talking Heads: 77",
+   "uscita": "1977-09-16",
+   "picco_uk": 60,
+   "picco_us": 97,
+   "certificazioni": "BPI Argento",
+   "fonte": "https://en.wikipedia.org/wiki/Talking_Heads_discography",
+   "verifica_uk": "https://www.officialcharts.com/artist/18789/talking-heads/",
+   "settimane_uk": 1
+  },
+  {
+   "band": "talkingheads",
+   "titolo": "More Songs About Buildings and Food",
+   "uscita": "1978-07-14",
+   "picco_uk": 21,
+   "picco_us": 29,
+   "certificazioni": "RIAA Oro",
+   "fonte": "https://en.wikipedia.org/wiki/Talking_Heads_discography",
+   "verifica_uk": "https://www.officialcharts.com/artist/18789/talking-heads/",
+   "settimane_uk": 3
+  },
+  {
+   "band": "talkingheads",
+   "titolo": "Fear of Music",
+   "uscita": "1979-08-03",
+   "picco_uk": 33,
+   "picco_us": 21,
+   "certificazioni": "RIAA Oro",
+   "fonte": "https://en.wikipedia.org/wiki/Talking_Heads_discography",
+   "verifica_uk": "https://www.officialcharts.com/artist/18789/talking-heads/",
+   "settimane_uk": 5
+  },
+  {
+   "band": "voidoids",
+   "titolo": "Blank Generation",
+   "uscita": "1977",
+   "picco_uk": null,
+   "picco_us": null,
+   "certificazioni": null,
+   "fonte": "https://en.wikipedia.org/wiki/Richard_Hell_and_the_Voidoids",
+   "nota": "Data e picchi da raccogliere."
+  },
+  {
+   "band": "heartbreakers",
+   "titolo": "L.A.M.F.",
+   "uscita": "1977",
+   "picco_uk": null,
+   "picco_us": null,
+   "certificazioni": null,
+   "fonte": "https://en.wikipedia.org/wiki/The_Heartbreakers",
+   "nota": "Data e picchi da raccogliere."
+  },
+  {
+   "band": "pistols",
+   "titolo": "Never Mind the Bollocks, Here's the Sex Pistols",
+   "uscita": "1977-10-28",
+   "picco_uk": 1,
+   "picco_us": 106,
+   "certificazioni": "BPI 2× Platino, RIAA Platino",
+   "fonte": "https://en.wikipedia.org/wiki/Sex_Pistols_discography",
+   "verifica_uk": "https://officialcharts.com/artist/15960/sex-pistols",
+   "settimane_uk": 48
+  },
+  {
+   "band": "clash",
+   "titolo": "The Clash",
+   "uscita": "1977-04-08",
+   "picco_uk": 12,
+   "picco_us": 126,
+   "certificazioni": "BPI Oro, RIAA Oro",
+   "fonte": "https://en.wikipedia.org/wiki/The_Clash_discography",
+   "nota": "Negli USA esce il 26/7/1979 in una versione diversa.",
+   "verifica_uk": "https://officialcharts.com/artist/_/CLASH",
+   "settimane_uk": 16
+  },
+  {
+   "band": "clash",
+   "titolo": "Give 'Em Enough Rope",
+   "uscita": "1978-11-10",
+   "picco_uk": 2,
+   "picco_us": 128,
+   "certificazioni": "BPI Oro",
+   "fonte": "https://en.wikipedia.org/wiki/The_Clash_discography",
+   "verifica_uk": "https://officialcharts.com/artist/_/CLASH",
+   "settimane_uk": 14
+  },
+  {
+   "band": "clash",
+   "titolo": "London Calling",
+   "uscita": "1979-12-14",
+   "picco_uk": 9,
+   "picco_us": 27,
+   "certificazioni": "BPI 2× Platino, RIAA Platino",
+   "fonte": "https://en.wikipedia.org/wiki/The_Clash_discography",
+   "verifica_uk": "https://officialcharts.com/artist/_/CLASH",
+   "settimane_uk": 20
+  },
+  {
+   "band": "damned",
+   "titolo": "Damned Damned Damned",
+   "uscita": "1977-02-18",
+   "picco_uk": 34,
+   "picco_us": null,
+   "certificazioni": null,
+   "fonte": "https://en.wikipedia.org/wiki/The_Damned_discography",
+   "verifica_uk": "https://www.officialcharts.com/artist/17625/damned/",
+   "settimane_uk": 11
+  },
+  {
+   "band": "damned",
+   "titolo": "Music for Pleasure",
+   "uscita": "1977-11-18",
+   "picco_uk": null,
+   "picco_us": null,
+   "certificazioni": null,
+   "fonte": "https://en.wikipedia.org/wiki/The_Damned_discography",
+   "nota": "Non entrato nella classifica UK.",
+   "non_in_classifica": [
+    "uk"
+   ],
+   "verifica_uk": "https://www.officialcharts.com/artist/17625/damned/"
+  },
+  {
+   "band": "damned",
+   "titolo": "Machine Gun Etiquette",
+   "uscita": "1979-11-09",
+   "picco_uk": 31,
+   "picco_us": null,
+   "certificazioni": null,
+   "fonte": "https://en.wikipedia.org/wiki/The_Damned_discography",
+   "verifica_uk": "https://www.officialcharts.com/artist/17625/damned/",
+   "settimane_uk": 5
+  },
+  {
+   "band": "banshees",
+   "titolo": "The Scream",
+   "uscita": "1978-11-13",
+   "picco_uk": 12,
+   "picco_us": null,
+   "certificazioni": null,
+   "fonte": "https://en.wikipedia.org/wiki/Siouxsie_and_the_Banshees_discography",
+   "non_in_classifica": [
+    "us"
+   ],
+   "verifica_uk": "https://www.officialcharts.com/artist/17098/siouxsie-and-the-banshees/",
+   "settimane_uk": 11
+  },
+  {
+   "band": "banshees",
+   "titolo": "Join Hands",
+   "uscita": "1979-09-07",
+   "picco_uk": 13,
+   "picco_us": null,
+   "certificazioni": null,
+   "fonte": "https://en.wikipedia.org/wiki/Siouxsie_and_the_Banshees_discography",
+   "non_in_classifica": [
+    "us"
+   ],
+   "verifica_uk": "https://www.officialcharts.com/artist/17098/siouxsie-and-the-banshees/",
+   "settimane_uk": 5
+  },
+  {
+   "band": "slits",
+   "titolo": "Cut",
+   "uscita": "1979-09",
+   "picco_uk": 30,
+   "picco_us": null,
+   "certificazioni": null,
+   "fonte": "https://en.wikipedia.org/wiki/The_Slits",
+   "verifica_uk": "https://www.officialcharts.com/artist/18038/slits/",
+   "settimane_uk": 5
+  },
+  {
+   "band": "buzzcocks",
+   "titolo": "Another Music in a Different Kitchen",
+   "uscita": "1978-03",
+   "picco_uk": 15,
+   "picco_us": null,
+   "certificazioni": null,
+   "fonte": "https://en.wikipedia.org/wiki/Buzzcocks_discography",
+   "non_in_classifica": [
+    "us"
+   ],
+   "verifica_uk": "https://www.officialcharts.com/artist/16720/buzzcocks/",
+   "settimane_uk": 11
+  },
+  {
+   "band": "buzzcocks",
+   "titolo": "Love Bites",
+   "uscita": "1978-09",
+   "picco_uk": 13,
+   "picco_us": null,
+   "certificazioni": null,
+   "fonte": "https://en.wikipedia.org/wiki/Buzzcocks_discography",
+   "non_in_classifica": [
+    "us"
+   ],
+   "verifica_uk": "https://www.officialcharts.com/artist/16720/buzzcocks/",
+   "settimane_uk": 9
+  },
+  {
+   "band": "buzzcocks",
+   "titolo": "A Different Kind of Tension",
+   "uscita": "1979-09",
+   "picco_uk": 26,
+   "picco_us": 163,
+   "certificazioni": null,
+   "fonte": "https://en.wikipedia.org/wiki/Buzzcocks_discography",
+   "verifica_uk": "https://www.officialcharts.com/artist/16720/buzzcocks/",
+   "settimane_uk": 3
+  }
+ ],
+ "singoli": [
+  {
+   "band": "pistols",
+   "titolo": "Anarchy in the U.K.",
+   "uscita": "1976-11-26",
+   "picco_uk": 38,
+   "fonte": "https://en.wikipedia.org/wiki/Sex_Pistols_discography"
+  },
+  {
+   "band": "pistols",
+   "titolo": "God Save the Queen",
+   "uscita": "1977-05-27",
+   "picco_uk": 2,
+   "fonte": "https://en.wikipedia.org/wiki/Sex_Pistols_discography"
+  },
+  {
+   "band": "pistols",
+   "titolo": "Pretty Vacant",
+   "uscita": "1977",
+   "picco_uk": 6,
+   "fonte": "https://en.wikipedia.org/wiki/Sex_Pistols_discography"
+  },
+  {
+   "band": "pistols",
+   "titolo": "Holidays in the Sun",
+   "uscita": "1977",
+   "picco_uk": 8,
+   "fonte": "https://en.wikipedia.org/wiki/Sex_Pistols_discography"
+  },
+  {
+   "band": "damned",
+   "titolo": "New Rose",
+   "uscita": "1976-10-22",
+   "picco_uk": null,
+   "nota": "Primo singolo di una band punk britannica (Stiff Records).",
+   "fonte": "https://en.wikipedia.org/wiki/The_Damned_(band)"
+  },
+  {
+   "band": "clash",
+   "titolo": "White Riot",
+   "uscita": "1977",
+   "picco_uk": 38,
+   "fonte": "https://en.wikipedia.org/wiki/The_Clash_discography"
+  },
+  {
+   "band": "clash",
+   "titolo": "Complete Control",
+   "uscita": "1977",
+   "picco_uk": 28,
+   "fonte": "https://en.wikipedia.org/wiki/The_Clash_discography"
+  },
+  {
+   "band": "clash",
+   "titolo": "Tommy Gun",
+   "uscita": "1978",
+   "picco_uk": 19,
+   "fonte": "https://en.wikipedia.org/wiki/The_Clash_discography"
+  },
+  {
+   "band": "clash",
+   "titolo": "London Calling",
+   "uscita": "1979",
+   "picco_uk": 11,
+   "fonte": "https://en.wikipedia.org/wiki/The_Clash_discography"
+  },
+  {
+   "band": "television",
+   "titolo": "Marquee Moon (singolo)",
+   "uscita": "1977-04",
+   "picco_uk": 30,
+   "fonte": "https://www.officialcharts.com/artist/16186/television/"
+  },
+  {
+   "band": "ramones",
+   "titolo": "Sheena Is a Punk Rocker",
+   "uscita": "1977-05",
+   "picco_uk": 22,
+   "fonte": "https://www.officialcharts.com/artist/16227/ramones/"
+  },
+  {
+   "band": "psg",
+   "titolo": "Because the Night",
+   "uscita": "1978",
+   "picco_uk": 5,
+   "picco_us": 13,
+   "fonte": "https://en.wikipedia.org/wiki/Patti_Smith_discography"
+  },
+  {
+   "band": "blondie",
+   "titolo": "Heart of Glass",
+   "uscita": "1979",
+   "picco_uk": 1,
+   "picco_us": 1,
+   "fonte": "https://en.wikipedia.org/wiki/Blondie_(band)"
+  },
+  {
+   "band": "banshees",
+   "titolo": "Hong Kong Garden",
+   "uscita": "1978",
+   "picco_uk": 7,
+   "fonte": "https://en.wikipedia.org/wiki/Siouxsie_and_the_Banshees_discography"
+  },
+  {
+   "band": "buzzcocks",
+   "titolo": "Ever Fallen in Love (With Someone You Shouldn't've)",
+   "uscita": "1978",
+   "picco_uk": 12,
+   "fonte": "https://en.wikipedia.org/wiki/Buzzcocks"
+  },
+  {
+   "band": "buzzcocks",
+   "titolo": "Spiral Scratch (EP)",
+   "uscita": "1976",
+   "picco_uk": null,
+   "nota": "Autoprodotto (New Hormones); ristampato nel 1979, n. 31.",
+   "fonte": "https://en.wikipedia.org/wiki/Buzzcocks"
+  }
+ ],
+ "durate": [
+  {
+   "band": "ramones",
+   "album": "Ramones",
+   "anno": 1976,
+   "fonte": "https://en.wikipedia.org/wiki/Ramones_(album)",
+   "brani": [
+    {
+     "titolo": "Blitzkrieg Bop",
+     "secondi": 132
+    },
+    {
+     "titolo": "Beat on the Brat",
+     "secondi": 150
+    },
+    {
+     "titolo": "Judy Is a Punk",
+     "secondi": 90
+    },
+    {
+     "titolo": "I Wanna Be Your Boyfriend",
+     "secondi": 144
+    },
+    {
+     "titolo": "Chain Saw",
+     "secondi": 115
+    },
+    {
+     "titolo": "Now I Wanna Sniff Some Glue",
+     "secondi": 94
+    },
+    {
+     "titolo": "I Don't Wanna Go Down to the Basement",
+     "secondi": 155
+    },
+    {
+     "titolo": "Loudmouth",
+     "secondi": 134
+    },
+    {
+     "titolo": "Havana Affair",
+     "secondi": 120
+    },
+    {
+     "titolo": "Listen to My Heart",
+     "secondi": 116
+    },
+    {
+     "titolo": "53rd & 3rd",
+     "secondi": 139
+    },
+    {
+     "titolo": "Let's Dance",
+     "secondi": 111
+    },
+    {
+     "titolo": "I Don't Wanna Walk Around with You",
+     "secondi": 103
+    },
+    {
+     "titolo": "Today Your Love, Tomorrow the World",
+     "secondi": 129
+    }
+   ]
+  },
+  {
+   "band": "ramones",
+   "album": "Leave Home",
+   "anno": 1977,
+   "fonte": "https://en.wikipedia.org/wiki/Leave_Home",
+   "brani": [
+    {
+     "titolo": "Glad to See You Go",
+     "secondi": 130
+    },
+    {
+     "titolo": "Gimme Gimme Shock Treatment",
+     "secondi": 98
+    },
+    {
+     "titolo": "I Remember You",
+     "secondi": 135
+    },
+    {
+     "titolo": "Oh Oh I Love Her So",
+     "secondi": 123
+    },
+    {
+     "titolo": "Carbona Not Glue",
+     "secondi": 116
+    },
+    {
+     "titolo": "Suzy Is a Headbanger",
+     "secondi": 128
+    },
+    {
+     "titolo": "Pinhead",
+     "secondi": 162
+    },
+    {
+     "titolo": "Now I Wanna Be a Good Boy",
+     "secondi": 130
+    },
+    {
+     "titolo": "Swallow My Pride",
+     "secondi": 123
+    },
+    {
+     "titolo": "What's Your Game",
+     "secondi": 153
+    },
+    {
+     "titolo": "California Sun",
+     "secondi": 118
+    },
+    {
+     "titolo": "Commando",
+     "secondi": 111
+    },
+    {
+     "titolo": "You're Gonna Kill That Girl",
+     "secondi": 156
+    },
+    {
+     "titolo": "You Should Never Have Opened That Door",
+     "secondi": 114
+    }
+   ]
+  },
+  {
+   "band": "ramones",
+   "album": "Rocket to Russia",
+   "anno": 1977,
+   "fonte": "https://en.wikipedia.org/wiki/Rocket_to_Russia",
+   "brani": [
+    {
+     "titolo": "Cretin Hop",
+     "secondi": 115
+    },
+    {
+     "titolo": "Rockaway Beach",
+     "secondi": 126
+    },
+    {
+     "titolo": "Here Today, Gone Tomorrow",
+     "secondi": 167
+    },
+    {
+     "titolo": "Locket Love",
+     "secondi": 129
+    },
+    {
+     "titolo": "I Don't Care",
+     "secondi": 98
+    },
+    {
+     "titolo": "Sheena Is a Punk Rocker",
+     "secondi": 169
+    },
+    {
+     "titolo": "We're a Happy Family",
+     "secondi": 167
+    },
+    {
+     "titolo": "Teenage Lobotomy",
+     "secondi": 120
+    },
+    {
+     "titolo": "Do You Wanna Dance?",
+     "secondi": 112
+    },
+    {
+     "titolo": "I Wanna Be Well",
+     "secondi": 148
+    },
+    {
+     "titolo": "I Can't Give You Anything",
+     "secondi": 117
+    },
+    {
+     "titolo": "Ramona",
+     "secondi": 155
+    },
+    {
+     "titolo": "Surfin' Bird",
+     "secondi": 157
+    },
+    {
+     "titolo": "Why Is It Always This Way?",
+     "secondi": 152
+    }
+   ]
+  },
+  {
+   "band": "ramones",
+   "album": "Road to Ruin",
+   "anno": 1978,
+   "fonte": "https://en.wikipedia.org/wiki/Road_to_Ruin_(Ramones_album)",
+   "nota": "La pagina indica 31:02 di durata totale, la somma dei brani dà 31:09.",
+   "brani": [
+    {
+     "titolo": "I Just Want to Have Something to Do",
+     "secondi": 162
+    },
+    {
+     "titolo": "I Wanted Everything",
+     "secondi": 198
+    },
+    {
+     "titolo": "Don't Come Close",
+     "secondi": 164
+    },
+    {
+     "titolo": "I Don't Want You",
+     "secondi": 146
+    },
+    {
+     "titolo": "Needles and Pins",
+     "secondi": 141
+    },
+    {
+     "titolo": "I'm Against It",
+     "secondi": 127
+    },
+    {
+     "titolo": "I Wanna Be Sedated",
+     "secondi": 149
+    },
+    {
+     "titolo": "Go Mental",
+     "secondi": 162
+    },
+    {
+     "titolo": "Questioningly",
+     "secondi": 202
+    },
+    {
+     "titolo": "She's the One",
+     "secondi": 133
+    },
+    {
+     "titolo": "Bad Brain",
+     "secondi": 145
+    },
+    {
+     "titolo": "It's a Long Way Back",
+     "secondi": 140
+    }
+   ]
+  },
+  {
+   "band": "television",
+   "album": "Marquee Moon",
+   "anno": 1977,
+   "fonte": "https://en.wikipedia.org/wiki/Marquee_Moon",
+   "nota": "Durate dell'LP originale; Marquee Moon era accorciata (10:40 nella ristampa 2003).",
+   "brani": [
+    {
+     "titolo": "See No Evil",
+     "secondi": 236
+    },
+    {
+     "titolo": "Venus",
+     "secondi": 228
+    },
+    {
+     "titolo": "Friction",
+     "secondi": 283
+    },
+    {
+     "titolo": "Marquee Moon",
+     "secondi": 598
+    },
+    {
+     "titolo": "Elevation",
+     "secondi": 308
+    },
+    {
+     "titolo": "Guiding Light",
+     "secondi": 336
+    },
+    {
+     "titolo": "Prove It",
+     "secondi": 304
+    },
+    {
+     "titolo": "Torn Curtain",
+     "secondi": 420
+    }
+   ]
+  }
+ ],
+ "eventi": [
+  {
+   "data": "1973-12-10",
+   "citta": "New York",
+   "tipo": "locale",
+   "evento": "Hilly Kristal apre il CBGB al 315 di Bowery",
+   "fonte": "https://en.wikipedia.org/wiki/CBGB",
+   "luogo": "cbgb"
+  },
+  {
+   "data": "1974-03-30",
+   "citta": "New York",
+   "tipo": "concerto",
+   "evento": "Primo concerto dei Ramones (Performance Studios)",
+   "fonte": "https://en.wikipedia.org/wiki/Ramones",
+   "band": "ramones"
+  },
+  {
+   "data": "1974-04-14",
+   "citta": "New York",
+   "tipo": "concerto",
+   "evento": "Terzo concerto dei Television, al CBGB: in sala Patti Smith e Lenny Kaye",
+   "fonte": "https://en.wikipedia.org/wiki/CBGB",
+   "band": "television",
+   "luogo": "cbgb"
+  },
+  {
+   "data": "1974-08-16",
+   "citta": "New York",
+   "tipo": "concerto",
+   "evento": "Primo concerto dei Ramones al CBGB",
+   "fonte": "https://en.wikipedia.org/wiki/Ramones",
+   "band": "ramones",
+   "luogo": "cbgb"
+  },
+  {
+   "data": "1975-02-14",
+   "citta": "New York",
+   "tipo": "concerto",
+   "evento": "Debutto del Patti Smith Group al CBGB",
+   "fonte": "https://en.wikipedia.org/wiki/CBGB",
+   "band": "psg",
+   "luogo": "cbgb"
+  },
+  {
+   "data": "1975-05-30",
+   "citta": "New York",
+   "tipo": "concerto",
+   "evento": "Primo concerto dei Heartbreakers (The Coventry, Queens)",
+   "fonte": "https://en.wikipedia.org/wiki/The_Heartbreakers",
+   "band": "heartbreakers"
+  },
+  {
+   "data": "1975-06-05",
+   "citta": "New York",
+   "tipo": "concerto",
+   "evento": "Primo concerto dei Talking Heads, di spalla ai Ramones al CBGB",
+   "fonte": "https://en.wikipedia.org/wiki/Talking_Heads",
+   "band": "talkingheads",
+   "luogo": "cbgb"
+  },
+  {
+   "data": "1975-11-06",
+   "citta": "Londra",
+   "tipo": "concerto",
+   "evento": "Primo concerto dei Sex Pistols, alla Saint Martin's School of Art",
+   "fonte": "https://en.wikipedia.org/wiki/Sex_Pistols",
+   "band": "pistols"
+  },
+  {
+   "data": "1975-11-10",
+   "citta": "New York",
+   "tipo": "disco",
+   "evento": "Esce Horses di Patti Smith",
+   "fonte": "https://en.wikipedia.org/wiki/Patti_Smith_discography",
+   "band": "psg"
+  },
+  {
+   "data": "1976-03-30",
+   "citta": "Londra",
+   "tipo": "concerto",
+   "evento": "Primo concerto dei Sex Pistols al 100 Club",
+   "fonte": "https://en.wikipedia.org/wiki/Sex_Pistols",
+   "band": "pistols",
+   "luogo": "100club"
+  },
+  {
+   "data": "1976-04-23",
+   "citta": "New York",
+   "tipo": "disco",
+   "evento": "Esce il primo album dei Ramones",
+   "fonte": "https://en.wikipedia.org/wiki/Ramones_discography",
+   "band": "ramones"
+  },
+  {
+   "data": "1976-06-04",
+   "citta": "Manchester",
+   "tipo": "concerto",
+   "evento": "Sex Pistols alla Lesser Free Trade Hall, organizzati da Shelley e Devoto",
+   "fonte": "https://en.wikipedia.org/wiki/Sex_Pistols",
+   "band": "pistols",
+   "luogo": "lfth"
+  },
+  {
+   "data": "1976-07-04",
+   "citta": "Londra",
+   "tipo": "concerto",
+   "evento": "Ramones alla Roundhouse, primo concerto nel Regno Unito",
+   "fonte": "https://en.wikipedia.org/wiki/Ramones",
+   "band": "ramones",
+   "luogo": "roundhouse"
+  },
+  {
+   "data": "1976-07-04",
+   "citta": "Sheffield",
+   "tipo": "concerto",
+   "evento": "Primo concerto dei Clash, di spalla ai Sex Pistols al Black Swan",
+   "fonte": "https://en.wikipedia.org/wiki/The_Clash",
+   "band": "clash"
+  },
+  {
+   "data": "1976-07-06",
+   "citta": "Londra",
+   "tipo": "concerto",
+   "evento": "Primo concerto dei Damned, di spalla ai Sex Pistols al 100 Club",
+   "fonte": "https://en.wikipedia.org/wiki/The_Damned_(band)",
+   "band": "damned",
+   "luogo": "100club"
+  },
+  {
+   "data": "1976-07-13",
+   "citta": "Londra",
+   "tipo": "stampa",
+   "evento": "Esce il primo numero di Sniffin' Glue di Mark Perry",
+   "fonte": "https://en.wikipedia.org/wiki/Sniffin%27_Glue"
+  },
+  {
+   "data": "1976-07-20",
+   "citta": "Manchester",
+   "tipo": "concerto",
+   "evento": "Secondo concerto dei Sex Pistols alla Lesser Free Trade Hall; debutto dei Buzzcocks",
+   "fonte": "https://en.wikipedia.org/wiki/Buzzcocks",
+   "band": "buzzcocks",
+   "luogo": "lfth"
+  },
+  {
+   "data": "1976-09-20",
+   "citta": "Londra",
+   "tipo": "concerto",
+   "evento": "100 Club Punk Special (20–21 settembre); debutto di Siouxsie and the Banshees",
+   "fonte": "https://en.wikipedia.org/wiki/100_Club_Punk_Special",
+   "band": "banshees",
+   "luogo": "100club"
+  },
+  {
+   "data": "1976-10-08",
+   "citta": "Londra",
+   "tipo": "contratto",
+   "evento": "I Sex Pistols firmano con EMI",
+   "fonte": "https://en.wikipedia.org/wiki/Sex_Pistols",
+   "band": "pistols"
+  },
+  {
+   "data": "1976-10-22",
+   "citta": "Londra",
+   "tipo": "disco",
+   "evento": "Esce New Rose dei Damned (Stiff), primo singolo punk britannico",
+   "fonte": "https://en.wikipedia.org/wiki/The_Damned_(band)",
+   "band": "damned"
+  },
+  {
+   "data": "1976-11-26",
+   "citta": "Londra",
+   "tipo": "disco",
+   "evento": "Esce Anarchy in the U.K.",
+   "fonte": "https://en.wikipedia.org/wiki/Sex_Pistols",
+   "band": "pistols"
+  },
+  {
+   "data": "1976-12-01",
+   "citta": "Londra",
+   "tipo": "tv",
+   "evento": "Sex Pistols al Today di Bill Grundy",
+   "fonte": "https://en.wikipedia.org/wiki/Sex_Pistols",
+   "band": "pistols"
+  },
+  {
+   "data": "1976-12-06",
+   "citta": "Leeds",
+   "tipo": "concerto",
+   "evento": "Parte l'Anarchy Tour con Sex Pistols, Clash, Damned e Heartbreakers: si suonano 7 concerti, 25 vengono cancellati",
+   "fonte": "https://blackmarketclash.co.uk/Pages/Gigs/The%20Clash/1976-The-Clash-Live/1976-gigs.html",
+   "band": "pistols"
+  },
+  {
+   "data": "1977-04-07",
+   "citta": "New York",
+   "tipo": "concerto",
+   "evento": "I Damned al CBGB (7–10 aprile): prima band punk britannica a suonare in America",
+   "fonte": "https://www.loudersound.com/bands-artists/the-story-behind-damned-first-us-tour",
+   "band": "damned",
+   "luogo": "cbgb"
+  },
+  {
+   "data": "1976-12-14",
+   "citta": "Londra",
+   "tipo": "locale",
+   "evento": "Prima serata al Roxy di Neal Street, con Generation X",
+   "fonte": "https://en.wikipedia.org/wiki/The_Roxy_(London)",
+   "luogo": "roxy"
+  },
+  {
+   "data": "1977-01",
+   "citta": "Londra",
+   "tipo": "contratto",
+   "evento": "EMI rescinde il contratto dei Sex Pistols",
+   "fonte": "https://en.wikipedia.org/wiki/Sex_Pistols",
+   "band": "pistols"
+  },
+  {
+   "data": "1977-01-25",
+   "citta": "Londra",
+   "tipo": "contratto",
+   "evento": "I Clash firmano con CBS",
+   "fonte": "https://en.wikipedia.org/wiki/The_Clash",
+   "band": "clash"
+  },
+  {
+   "data": "1977-02-08",
+   "citta": "New York",
+   "tipo": "disco",
+   "evento": "Esce Marquee Moon dei Television",
+   "fonte": "https://en.wikipedia.org/wiki/Marquee_Moon",
+   "band": "television"
+  },
+  {
+   "data": "1977-02-18",
+   "citta": "Londra",
+   "tipo": "disco",
+   "evento": "Esce Damned Damned Damned",
+   "fonte": "https://en.wikipedia.org/wiki/The_Damned_discography",
+   "band": "damned"
+  },
+  {
+   "data": "1977-02-28",
+   "citta": "Londra",
+   "tipo": "formazione",
+   "evento": "Annunciata l'uscita di Glen Matlock dai Sex Pistols",
+   "fonte": "https://en.wikipedia.org/wiki/Sex_Pistols",
+   "band": "pistols"
+  },
+  {
+   "data": "1977-03",
+   "citta": "Londra",
+   "tipo": "contratto",
+   "evento": "Sex Pistols con A&M davanti a Buckingham Palace; il 16 marzo A&M rompe il contratto",
+   "fonte": "https://en.wikipedia.org/wiki/Sex_Pistols",
+   "band": "pistols"
+  },
+  {
+   "data": "1977-03-28",
+   "citta": "Londra",
+   "tipo": "concerto",
+   "evento": "Primo concerto di Sid Vicious con i Sex Pistols (Notre Dame Hall)",
+   "fonte": "https://en.wikipedia.org/wiki/Sex_Pistols",
+   "band": "pistols"
+  },
+  {
+   "data": "1977-04-08",
+   "citta": "Londra",
+   "tipo": "disco",
+   "evento": "Esce The Clash",
+   "fonte": "https://en.wikipedia.org/wiki/The_Clash_discography",
+   "band": "clash"
+  },
+  {
+   "data": "1977-05",
+   "citta": "Londra",
+   "tipo": "contratto",
+   "evento": "I Sex Pistols firmano con Virgin",
+   "fonte": "https://en.wikipedia.org/wiki/Sex_Pistols",
+   "band": "pistols"
+  },
+  {
+   "data": "1977-05-27",
+   "citta": "Londra",
+   "tipo": "disco",
+   "evento": "Esce God Save the Queen (n. 2 nel Regno Unito)",
+   "fonte": "https://en.wikipedia.org/wiki/Sex_Pistols_discography",
+   "band": "pistols"
+  },
+  {
+   "data": "1977-06-07",
+   "citta": "Londra",
+   "tipo": "concerto",
+   "evento": "Concerto sul Tamigi in battello",
+   "fonte": "https://en.wikipedia.org/wiki/Sex_Pistols",
+   "band": "pistols"
+  },
+  {
+   "data": "1977-10-28",
+   "citta": "Londra",
+   "tipo": "disco",
+   "evento": "Esce Never Mind the Bollocks (n. 1 nel Regno Unito)",
+   "fonte": "https://en.wikipedia.org/wiki/Sex_Pistols_discography",
+   "band": "pistols"
+  },
+  {
+   "data": "1978-01-14",
+   "citta": "San Francisco",
+   "tipo": "concerto",
+   "evento": "Ultimo concerto dei Sex Pistols, al Winterland",
+   "fonte": "https://en.wikipedia.org/wiki/Sex_Pistols",
+   "band": "pistols"
+  },
+  {
+   "data": "1978-01-18",
+   "citta": "Londra",
+   "tipo": "formazione",
+   "evento": "Rotten annuncia la fine dei Sex Pistols",
+   "fonte": "https://en.wikipedia.org/wiki/Sex_Pistols",
+   "band": "pistols"
+  },
+  {
+   "data": "1978-07",
+   "citta": "New York",
+   "tipo": "formazione",
+   "evento": "I Television si sciolgono",
+   "fonte": "https://en.wikipedia.org/wiki/Television_(band)",
+   "band": "television"
+  },
+  {
+   "data": "1979-02",
+   "citta": "Nord America",
+   "tipo": "concerto",
+   "evento": "Primo tour nordamericano dei Clash",
+   "fonte": "https://en.wikipedia.org/wiki/The_Clash",
+   "band": "clash"
+  },
+  {
+   "data": "1979-02-01",
+   "citta": "New York",
+   "tipo": "morte",
+   "evento": "Muore Sid Vicious",
+   "fonte": "https://en.wikipedia.org/wiki/Sex_Pistols",
+   "band": "pistols"
+  },
+  {
+   "data": "1979-12-14",
+   "citta": "Londra",
+   "tipo": "disco",
+   "evento": "Esce London Calling",
+   "fonte": "https://en.wikipedia.org/wiki/The_Clash_discography",
+   "band": "clash"
+  }
+ ],
+ "luoghi": [
+  {
+   "id": "cbgb",
+   "nome": "CBGB",
+   "citta": "New York",
+   "indirizzo": "315 Bowery",
+   "anni": "1973–2006",
+   "capienza": 350,
+   "lat": 40.7253,
+   "lon": -73.9919,
+   "fonte": "https://en.wikipedia.org/wiki/CBGB",
+   "nota": "Chiuso il 15/10/2006, ultimo concerto di Patti Smith."
+  },
+  {
+   "id": "maxs",
+   "nome": "Max's Kansas City",
+   "citta": "New York",
+   "indirizzo": "213 Park Avenue South",
+   "anni": "1965–1974, 1975–1981",
+   "lat": 40.7368,
+   "lon": -73.9889,
+   "fonte": "https://en.wikipedia.org/wiki/Max%27s_Kansas_City",
+   "nota": "Riaperto nel 1975 da Tommy Dean Mills, concerti prenotati da Peter Crowley."
+  },
+  {
+   "id": "sex",
+   "nome": "SEX (430 King's Road)",
+   "citta": "Londra",
+   "indirizzo": "430 King's Road, Chelsea",
+   "anni": "SEX dal 1974, Seditionaries dal dicembre 1976",
+   "lat": 51.4819,
+   "lon": -0.1793,
+   "fonte": "https://en.wikipedia.org/wiki/SEX_(boutique)",
+   "nota": "Negozio di Vivienne Westwood e Malcolm McLaren; Glen Matlock ci lavorava il sabato."
+  },
+  {
+   "id": "100club",
+   "nome": "100 Club",
+   "citta": "Londra",
+   "indirizzo": "100 Oxford Street",
+   "anni": "punk special 20–21/9/1976",
+   "capienza": 600,
+   "lat": 51.5163,
+   "lon": -0.1353,
+   "fonte": "https://en.wikipedia.org/wiki/100_Club_Punk_Special"
+  },
+  {
+   "id": "roxy",
+   "nome": "The Roxy",
+   "citta": "Londra",
+   "indirizzo": "41–43 Neal Street, Covent Garden",
+   "anni": "1976–1978",
+   "lat": 51.514,
+   "lon": -0.1255,
+   "fonte": "https://en.wikipedia.org/wiki/The_Roxy_(London)"
+  },
+  {
+   "id": "roundhouse",
+   "nome": "Roundhouse",
+   "citta": "Londra",
+   "indirizzo": "Chalk Farm Road, Camden",
+   "anni": "Ramones 4/7/1976",
+   "lat": 51.5432,
+   "lon": -0.1519,
+   "fonte": "https://en.wikipedia.org/wiki/Ramones"
+  },
+  {
+   "id": "lfth",
+   "nome": "Lesser Free Trade Hall",
+   "citta": "Manchester",
+   "indirizzo": "Peter Street",
+   "anni": "4/6 e 20/7/1976",
+   "capienza": 150,
+   "lat": 53.4778,
+   "lon": -2.247,
+   "fonte": "https://en.wikipedia.org/wiki/Lesser_Free_Trade_Hall"
+  }
+ ],
+ "luoghi_nota": "Coordinate approssimate ricavate dall'indirizzo: da geocodificare prima della UI.",
+ "stampa": [
+  {
+   "titolo": "Sniffin' Glue",
+   "fondatore": "Mark Perry",
+   "primo_numero": "1976-07-13",
+   "ultimo_numero": "1977-08",
+   "numeri": 12,
+   "copie_iniziali": 50,
+   "tiratura_massima": 15000,
+   "fonte": "https://en.wikipedia.org/wiki/Sniffin%27_Glue"
+  }
+ ],
+ "anarchy_tour": {
+  "fonte": "https://blackmarketclash.co.uk/Pages/Gigs/The%20Clash/1976-The-Clash-Live/1976-gigs.html",
+  "nota": "La tabella della fonte elenca 32 date (alcune nello stesso giorno in locali diversi); il testo parla di 19 date prenotate.",
+  "suonate": [
+   {
+    "data": "1976-12-06",
+    "citta": "Leeds",
+    "luogo": "Polytechnic"
+   },
+   {
+    "data": "1976-12-09",
+    "citta": "Manchester",
+    "luogo": "Electric Circus"
+   },
+   {
+    "data": "1976-12-14",
+    "citta": "Caerphilly",
+    "luogo": "Castle Cinema"
+   },
+   {
+    "data": "1976-12-19",
+    "citta": "Manchester",
+    "luogo": "Electric Circus"
+   },
+   {
+    "data": "1976-12-20",
+    "citta": "Cleethorpes",
+    "luogo": "Winter Gardens"
+   },
+   {
+    "data": "1976-12-21",
+    "citta": "Plymouth",
+    "luogo": "Woods Centre"
+   },
+   {
+    "data": "1976-12-22",
+    "citta": "Plymouth",
+    "luogo": "Woods Centre"
+   }
+  ],
+  "cancellate": 25
+ },
+ "morti": [
+  {
+   "persona": "Sid Vicious",
+   "band": "pistols",
+   "data": "1979-02-01",
+   "causa": "overdose di eroina",
+   "fonte": "https://en.wikipedia.org/wiki/Sex_Pistols"
+  },
+  {
+   "persona": "Richard Sohl",
+   "band": "psg",
+   "data": "1990",
+   "causa": "causa non resa pubblica nella fonte",
+   "fonte": "https://en.wikipedia.org/wiki/Patti_Smith_Group",
+   "verifica": "Data esatta da raccogliere."
+  },
+  {
+   "persona": "Johnny Thunders",
+   "band": "heartbreakers",
+   "data": "1991-04",
+   "causa": "incerta: metadone, ma l'autopsia rivelò una leucemia avanzata",
+   "fonte": "https://en.wikipedia.org/wiki/The_Heartbreakers"
+  },
+  {
+   "persona": "Jerry Nolan",
+   "band": "heartbreakers",
+   "data": "1992",
+   "causa": "ictus durante il ricovero per meningite e polmonite",
+   "fonte": "https://en.wikipedia.org/wiki/The_Heartbreakers"
+  },
+  {
+   "persona": "Joey Ramone",
+   "band": "ramones",
+   "data": "2001-04-15",
+   "causa": "linfoma",
+   "fonte": "https://en.wikipedia.org/wiki/Ramones"
+  },
+  {
+   "persona": "Dee Dee Ramone",
+   "band": "ramones",
+   "data": "2002-06-05",
+   "causa": "overdose di eroina",
+   "fonte": "https://en.wikipedia.org/wiki/Ramones"
+  },
+  {
+   "persona": "Joe Strummer",
+   "band": "clash",
+   "data": "2002-12-22",
+   "causa": "difetto cardiaco congenito",
+   "fonte": "https://en.wikipedia.org/wiki/The_Clash"
+  },
+  {
+   "persona": "Robert Quine",
+   "band": "voidoids",
+   "data": "2004",
+   "causa": "causa non resa pubblica nella fonte",
+   "fonte": "https://en.wikipedia.org/wiki/Richard_Hell_and_the_Voidoids"
+  },
+  {
+   "persona": "Johnny Ramone",
+   "band": "ramones",
+   "data": "2004-09-15",
+   "causa": "cancro alla prostata",
+   "fonte": "https://en.wikipedia.org/wiki/Ramones"
+  },
+  {
+   "persona": "Ari Up",
+   "band": "slits",
+   "data": "2010-10",
+   "causa": "causa non resa pubblica nella fonte",
+   "fonte": "https://en.wikipedia.org/wiki/The_Slits"
+  },
+  {
+   "persona": "Tommy Ramone",
+   "band": "ramones",
+   "data": "2014-07-11",
+   "causa": "cancro alle vie biliari",
+   "fonte": "https://en.wikipedia.org/wiki/Ramones"
+  },
+  {
+   "persona": "Billy Rath",
+   "band": "heartbreakers",
+   "data": "2014-08-16",
+   "causa": "causa non resa pubblica nella fonte",
+   "fonte": "https://en.wikipedia.org/wiki/The_Heartbreakers"
+  },
+  {
+   "persona": "Pete Shelley",
+   "band": "buzzcocks",
+   "data": "2018-12-06",
+   "causa": "sospetto infarto",
+   "fonte": "https://en.wikipedia.org/wiki/Buzzcocks"
+  },
+  {
+   "persona": "Ivan Král",
+   "band": "psg",
+   "data": "2020",
+   "causa": "causa non resa pubblica nella fonte",
+   "fonte": "https://en.wikipedia.org/wiki/Patti_Smith_Group"
+  },
+  {
+   "persona": "Walter Lure",
+   "band": "heartbreakers",
+   "data": "2020-08-21",
+   "causa": "causa non resa pubblica nella fonte",
+   "fonte": "https://en.wikipedia.org/wiki/The_Heartbreakers"
+  },
+  {
+   "persona": "Fred Smith",
+   "band": "television",
+   "data": "2026-02-05",
+   "causa": "cancro",
+   "fonte": "https://en.wikipedia.org/wiki/Fred_Smith_(bassist)"
+  },
+  {
+   "persona": "Tom Verlaine",
+   "band": "television",
+   "data": "2023-01-28",
+   "causa": "causa non resa pubblica nella fonte",
+   "fonte": "https://en.wikipedia.org/wiki/Television_(band)"
+  }
+ ],
+ "da_raccogliere": [
+  "Picchi Billboard 200: billboard.com non è consultabile da qui; i valori USA vengono dalle discografie Wikipedia che citano Billboard.",
+  "Picchi USA di Damned, Slits, Adventure e primo album di Blondie (le fonti consultate non hanno la colonna o il valore).",
+  "Date esatte di uscita di Blank Generation, L.A.M.F., Pretty Vacant, Holidays in the Sun.",
+  "Anni di ingresso di Viv Albertine, Tessa Pollitt e Budgie nelle Slits.",
+  "Antenati da aggiungere all'albero: New York Dolls (Thunders, Nolan), Stooges, MC5.",
+  "Coordinate esatte dei luoghi."
+ ]
+};
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const tx=(p,x,y,s,a={})=>{const t=el('text',Object.assign({x,y},a),p);t.textContent=s;return t};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const NY=new Set(D.band.filter(b=>b.citta==='New York').map(b=>b.id));
+const BN=Object.fromEntries(D.band.map(b=>[b.id,b.nome]));
+const COL={ramones:'var(--ramones)',television:'var(--television)',neonboys:'var(--television)',psg:'var(--psg)',pistols:'var(--pistols)',strand:'var(--pistols)',clash:'var(--clash)',buzzcocks:'var(--buzzcocks)'};
+const col=b=>COL[b]||(NY.has(b)?'#cfc8b8':'#8a8478');
+const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const yf=d=>{const [y,m,g]=String(d).split('-').map(Number);return y+((m||6.5)-1)/12+((g||15)-1)/365};
+/* tooltip */
+const tip=$('#tip');
+function hov(node,html){node.addEventListener('mousemove',e=>{tip.innerHTML=html;tip.style.opacity=1;const w=tip.offsetWidth;tip.style.left=Math.min(e.clientX+14,innerWidth-w-8)+'px';tip.style.top=(e.clientY+14)+'px'});node.addEventListener('mouseleave',()=>tip.style.opacity=0);node.addEventListener('click',()=>{const f=node.closest('figure'),c=f&&f.querySelector('.card');if(c)c.innerHTML=html.replace(/<br>/g,' · ')})}
+/* scaletta */
+const nav=$('#nav'),secs=$$('main>section[data-t]');
+secs.forEach((s,i)=>{const a=document.createElement('a');a.className='t';a.href='#'+s.id;a.innerHTML=`<span>${s.id==='fonti'?'—':String(i+1).padStart(2,'0')}</span><span>${s.dataset.t}</span>`;nav.appendChild(a);a.onclick=()=>{nav.classList.remove('open');$('#mnu').setAttribute('aria-expanded','false')}});
+const snd=document.createElement('button');snd.className='snd';snd.textContent='♪ Audio: spento';nav.appendChild(snd);
+$('#mnu').onclick=()=>{const o=nav.classList.toggle('open');$('#mnu').setAttribute('aria-expanded',o)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('.nav a.t').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>io.observe(s));
+/* audio: power chord in loop, solo dopo un tocco */
+let ac,loop;snd.onclick=()=>{if(loop){clearInterval(loop);loop=null;snd.textContent='♪ Audio: spento';return}
+ ac=ac||new AudioContext();const ws=ac.createWaveShaper(),c=new Float32Array(256);for(let i=0;i<256;i++){const x=i/128-1;c[i]=Math.tanh(4*x)}ws.curve=c;const g=ac.createGain();g.gain.value=.06;ws.connect(g).connect(ac.destination);
+ const roots=[82.41,82.41,110,98];let i=0;const hit=()=>{const f=roots[i++%4],t=ac.currentTime;[f,f*1.5,f*2].forEach(fr=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=fr;const e=ac.createGain();e.gain.setValueAtTime(1,t);e.gain.exponentialRampToValueAtTime(.01,t+.22);o.connect(e).connect(ws);o.start(t);o.stop(t+.25)})};
+ hit();loop=setInterval(hit,250);snd.textContent='♪ Audio: acceso (180 bpm)'};
+/* KPI */
+const r1=D.durate[0].brani;$('#k1').textContent=mmss(Math.round(r1.reduce((a,b)=>a+b.secondi,0)/r1.length));
+
+/* 02 albero delle formazioni */
+(function(){
+ const svg=$('#tree'),order=['neonboys','strand','101ers','londonss','television','ramones','psg','blondie','talkingheads','heartbreakers','voidoids','pistols','clash','damned','banshees','slits','buzzcocks'];
+ const X0=215,X1=885,Y0=1972,Y1=1981,x=y=>X0+(y-Y0)/(Y1-Y0)*(X1-X0);
+ const byB={};D.membri.forEach(m=>(byB[m.band]=byB[m.band]||[]).push(m));
+ const people=[...new Set(D.membri.map(m=>m.persona))].sort();
+ const cnt={};D.membri.forEach(m=>cnt[m.persona]=(cnt[m.persona]||new Set()).add(m.band));
+ const crossers=new Set(people.filter(p=>cnt[p].size>1));
+ const ax=el('g',{class:'ax'},svg);for(let y=Y0;y<=Y1;y++){el('line',{x1:x(y),x2:x(y),y1:18,y2:630},ax);if(y<Y1)tx(ax,x(y)+3,14,y)}
+ let yy=26;const bars=[],rowY={};
+ order.forEach((b,bi)=>{const ms=byB[b]||[];const anc=D.band.find(d=>d.id===b).antenato;
+  if(b==='television'||b==='pistols'){el('line',{x1:0,x2:900,y1:yy-3,y2:yy-3,stroke:'#151313','stroke-width':1.5},svg);}
+  tx(svg,X0-8,yy+Math.max(ms.length,1)*7/2+4,BN[b].replace('Richard Hell and the Voidoids','Hell & the Voidoids').replace('Siouxsie and the Banshees','Siouxsie & Banshees')+(anc?' ·':''),{'text-anchor':'end',style:'font-weight:600;font-size:11px'});
+  rowY[b]=yy;
+  ms.forEach((m,i)=>{const y=yy+i*7,w=Math.max(x(m.a+1)-x(m.da),4);
+   const r=el('rect',{x:x(m.da),y,width:w,height:5,fill:col(b),stroke:m.verifica?'#151313':'none','stroke-dasharray':m.verifica?'2 2':'', 'stroke-width':.8,class:'hit'},svg);
+   r.dataset.p=m.persona;bars.push({r,m});hov(r,`<b>${m.persona}</b><br>${BN[b]} · ${m.ruolo}<br>${m.da}–${m.a}${m.verifica?'<br>⚠ '+m.verifica:''}`);r.onclick=()=>sel(m.persona)});
+  yy+=Math.max(ms.length,1)*7+10});
+ svg.setAttribute('viewBox',`0 0 900 ${yy+6}`);
+ const links=el('g',{},svg);
+ const s=$('#selP');s.innerHTML='<option value="">— tutti i musicisti —</option>'+people.map(p=>`<option>${p}</option>`).join('');
+ let cur='',onlyX=false,yr=null;
+ function paint(){bars.forEach(({r,m})=>{let on=true;if(cur)on=m.persona===cur;else if(onlyX)on=crossers.has(m.persona);if(yr&&!(m.da<=yr&&m.a>=yr))on=false;r.classList.toggle('dim',!on);r.setAttribute('fill',cur&&m.persona===cur?'#151313':col(m.band))});
+  links.innerHTML='';if(cur){const ms=bars.filter(b=>b.m.persona===cur).sort((a,b)=>a.m.da-b.m.da);for(let i=1;i<ms.length;i++){const a=ms[i-1].r,b=ms[i].r;const x1=+a.getAttribute('x')+ +a.getAttribute('width'),y1=+a.getAttribute('y')+2.5,x2=+b.getAttribute('x'),y2=+b.getAttribute('y')+2.5;el('path',{d:`M${x1},${y1} C${x1+20},${y1} ${x2-20},${y2} ${x2},${y2}`,fill:'none',stroke:'#151313','stroke-width':1.8},links)}
+  const list=D.membri.filter(m=>m.persona===cur).sort((a,b)=>a.da-b.da);$('#treeCard').innerHTML=`<b>${cur}</b> · `+list.map(m=>`${BN[m.band]} ${m.da}–${m.a} (${m.ruolo})`).join(' → ')}
+  else $('#treeCard').textContent=onlyX?`${crossers.size} musicisti suonano in più di una band: ${[...crossers].join(', ')}.`:'Tocca una barra o scegli un musicista dal menu.'}
+ function sel(p){cur=cur===p?'':p;s.value=cur;paint()}
+ s.onchange=()=>{cur=s.value;paint()};
+ $('#f-tree [data-x=cross]').onclick=e=>{onlyX=!onlyX;e.target.setAttribute('aria-pressed',onlyX);paint()};
+ $('#yr').oninput=e=>{const v=+e.target.value;yr=v>=1980?null:v;$('#yrv').textContent=yr||'tutti';paint()};
+})();
+
+/* mappe schematiche + scrollytelling */
+function mapSteps(svgId,stepsId,titleId,city,places,steps,bbox,geo){
+ const svg=$(svgId),[lo0,lo1,la0,la1]=bbox,k=Math.cos((la0+la1)/2*Math.PI/180),W=(lo1-lo0)*k,H=la1-la0,s=Math.min(560/W,420/H),ox=20+(560-W*s)/2,oy=20+(420-H*s)/2;
+ const X=lo=>ox+(lo-lo0)*k*s,Y=la=>oy+(la1-la)*s,pts=a=>a.map(([la,lo])=>X(lo).toFixed(1)+','+Y(la).toFixed(1)).join(' ');
+ const fg=city==='ny'?'var(--yellow)':'var(--pink)';
+ (geo.parks||[]).forEach(([n,a])=>{el('polygon',{points:pts(a),fill:'url(#ht-'+city+')',stroke:'#151313','stroke-width':1},svg)});
+ const defs=el('defs',{},svg),pt=el('pattern',{id:'ht-'+city,width:7,height:7,patternUnits:'userSpaceOnUse'},defs);el('circle',{cx:3.5,cy:3.5,r:1.6,fill:'#151313',opacity:.55},pt);
+ (geo.water||[]).forEach(([n,a])=>{el('polyline',{points:pts(a),fill:'none',stroke:'#0078bf','stroke-width':9,'stroke-linecap':'round','stroke-linejoin':'round',opacity:.85},svg);el('polyline',{points:pts(a),fill:'none',stroke:'#151313','stroke-width':16,'stroke-linecap':'round','stroke-linejoin':'round',opacity:.9,transform:'translate(-3,-2)','stroke-dasharray':'0',style:'mix-blend-mode:multiply;opacity:.12'},svg)});
+ (geo.streets||[]).forEach(([n,a,lab])=>{el('polyline',{points:pts(a),fill:'none',stroke:'#151313','stroke-width':n.big?3.2:1.8,'stroke-linecap':'round'},svg)});
+ (geo.labels||[]).forEach(([n,la,lo,rot])=>tx(svg,X(lo),Y(la),n,{class:'halo','text-anchor':'middle',transform:`rotate(${rot||0} ${X(lo)} ${Y(la)})`,style:'font-size:10px;letter-spacing:.08em;fill:#5f5a52'}));
+ const P={};places.forEach(p=>{const g=el('g',{},svg);el('circle',{cx:X(p.lon)+3,cy:Y(p.lat)+2,r:10,fill:fg,opacity:.9},g);const c=el('circle',{cx:X(p.lon),cy:Y(p.lat),r:9,fill:'none',stroke:'#151313','stroke-width':2.2,class:'hit'},g);
+  const lt=tx(g,X(p.lon)+(p.lx||16),Y(p.lat)+(p.ly||4),p.nome,{class:'halo',style:'font-weight:600;font-size:12px','text-anchor':p.la||'start'});P[p.id]={g,c};hov(c,`<b>${p.nome}</b><br>${p.indirizzo}<br>${p.anni}${p.capienza?' · '+p.capienza+' posti':''}`)});
+ const box=$(stepsId);steps.forEach(s=>{const d=document.createElement('div');d.className='step';d.dataset.l=s.luogo||'';d.dataset.t=s.titolo;d.innerHTML=`<div><small>${s.data}</small><p>${s.testo}</p></div>`;box.appendChild(d)});
+ const o=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;$$(stepsId+' .step').forEach(s=>s.classList.toggle('on',s===e.target));$(titleId).textContent=e.target.dataset.t;
+  for(const k in P){const on=k===e.target.dataset.l;P[k].c.setAttribute('r',on?15:9);P[k].c.setAttribute('fill',on?'#151313':'none')}}),{rootMargin:'-45% 0px -45% 0px'});
+ $$(stepsId+' .step').forEach(s=>o.observe(s));
+}
+const fmtD=d=>{const [y,m,g]=d.split('-');const M=['','gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];return (g?(+g)+' ':'')+(m?M[+m]+' ':'')+y};
+const NYG={streets:[[{big:1},[[40.7155,-73.9965],[40.7253,-73.9919],[40.7290,-73.9910],[40.7350,-73.9895],[40.7368,-73.9889],[40.7445,-73.9840]]],
+ [{big:1},[[40.7170,-74.0040],[40.7290,-73.9960],[40.7345,-73.9912],[40.7360,-73.9905],[40.7450,-73.9885]]],
+ [{big:1},[[40.7280,-74.0050],[40.7255,-73.9960],[40.7220,-73.9850],[40.7200,-73.9795]]],
+ [{big:1},[[40.7410,-74.0050],[40.7360,-73.9905],[40.7310,-73.9800]]],
+ [{},[[40.7232,-73.9888],[40.7318,-73.9849],[40.7376,-73.9806],[40.7430,-73.9768]]],
+ [{},[[40.7290,-73.9890],[40.7265,-73.9830]]],[{},[[40.7210,-73.9940],[40.7300,-73.9870]]]],
+ parks:[['Washington Sq',[[40.7318,-73.9990],[40.7322,-73.9965],[40.7298,-73.9955],[40.7294,-73.9982]]],['Union Sq',[[40.7372,-73.9915],[40.7377,-73.9898],[40.7347,-73.9885],[40.7342,-73.9903]]]],
+ labels:[['BOWERY',40.7205,-73.9955,-66],['BROADWAY',40.7215,-74.0012,-60],['HOUSTON ST',40.7247,-73.9895,-17],['14TH ST',40.7385,-74.0005,-18],['PARK AVE S',40.7420,-73.9875,-58],['2ND AVE',40.7395,-73.9775,-57],['ST MARKS PL',40.7283,-73.9850,-20],['UNION SQ',40.7330,-73.9940,0],['WASHINGTON SQ',40.7280,-74.0005,0]]};
+const LDG={water:[['Tamigi',[[51.4790,-0.2000],[51.4840,-0.1800],[51.4830,-0.1650],[51.4870,-0.1450],[51.4930,-0.1240],[51.5010,-0.1210],[51.5075,-0.1190],[51.5095,-0.1080]]]],
+ streets:[[{big:1},[[51.4924,-0.1565],[51.4875,-0.1690],[51.4830,-0.1770],[51.4805,-0.1860]]],[{big:1},[[51.5134,-0.1585],[51.5152,-0.1420],[51.5163,-0.1310]]],[{},[[51.5163,-0.1310],[51.5100,-0.1280]]],[{},[[51.5152,-0.1420],[51.5100,-0.1365]]],[{},[[51.5130,-0.1585],[51.5030,-0.1520]]],[{},[[51.5225,-0.1640],[51.5260,-0.1340]]],[{big:1},[[51.5300,-0.1380],[51.5390,-0.1430],[51.5440,-0.1530]]]],
+ parks:[['Hyde Park',[[51.5110,-0.1880],[51.5130,-0.1600],[51.5030,-0.1520],[51.5025,-0.1880]]],["Regent's Park",[[51.5340,-0.1590],[51.5320,-0.1460],[51.5240,-0.1450],[51.5225,-0.1560],[51.5270,-0.1630]]]],
+ labels:[['TAMIGI',51.4890,-0.1330,-20],["KING'S ROAD",51.4885,-0.1745,-30],['OXFORD STREET',51.5172,-0.1470,-6],['HYDE PARK',51.5075,-0.1730,0],["REGENT'S PARK",51.5285,-0.1530,0],['CAMDEN',51.5355,-0.1340,-50],['CHARING CROSS RD',51.5120,-0.1240,-80]]};
+mapSteps('#nyMap','#nySteps','#nyT','ny',D.luoghi.filter(l=>l.citta==='New York').map(l=>Object.assign({},l,l.id==='cbgb'?{lx:-14,ly:-12,la:'end'}:{})),
+ D.eventi.filter(e=>e.citta==='New York'&&(e.data<'1976-05'||e.luogo==='cbgb')).map(e=>({data:fmtD(e.data),testo:e.evento,luogo:e.luogo||'',titolo:e.luogo==='cbgb'?'Al CBGB, 315 Bowery':'Fuori dal CBGB'})),[-74.004,-73.977,40.717,40.745],NYG);
+mapSteps('#ldMap','#ldSteps','#ldT','ld',D.luoghi.filter(l=>l.citta==='Londra').map(l=>Object.assign({},l,l.id==='roxy'?{lx:14,ly:18}:l.id==='100club'?{lx:-16,la:'end',ly:-10}:{})),
+ [{data:'primavera 1974',testo:"Al 430 di King's Road il negozio di Vivienne Westwood e Malcolm McLaren prende il nome SEX. Glen Matlock ci lavora il sabato; nell'agosto 1975 John Lydon fa il provino cantando sul jukebox del negozio.",luogo:'sex',titolo:"430 King's Road"}].concat(D.eventi.filter(e=>e.citta==='Londra'&&e.data>='1976-03'&&e.data<'1977').map(e=>({data:fmtD(e.data),testo:e.evento,luogo:e.luogo||'',titolo:e.luogo?D.luoghi.find(l=>l.id===e.luogo).nome:'Londra'}))),[-0.20,-0.11,51.476,51.548],LDG);
+
+/* 04 durate */
+(function(){
+ const svg=$('#dur'),rows=D.durate,X0=150,X1=880,mx=600,x=s=>X0+s/mx*(X1-X0);
+ const ax=el('g',{class:'ax'},svg);for(let s=0;s<=600;s+=60){el('line',{x1:x(s),x2:x(s),y1:20,y2:300},ax);tx(ax,x(s),316,mmss(s),{'text-anchor':'middle'})}
+ el('line',{x1:x(180),x2:x(180),y1:20,y2:300,stroke:'#151313','stroke-dasharray':'3 3'},svg);tx(svg,x(180)+4,30,'3:00',{class:'halo'});
+ const gs=[];rows.forEach((r,i)=>{const y=45+i*55,g=el('g',{},svg);gs.push(g);tx(g,X0-10,y+4,r.album,{'text-anchor':'end',style:'font-weight:600'});tx(g,X0-10,y+18,r.anno,{'text-anchor':'end',fill:'#5f5a52'});
+  el('line',{x1:X0,x2:X1,y1:y,y2:y,stroke:'#e6dfcf'},g);
+  const avg=r.brani.reduce((a,b)=>a+b.secondi,0)/r.brani.length;el('line',{x1:x(avg),x2:x(avg),y1:y-14,y2:y+14,stroke:'#151313','stroke-width':2},g);
+  const seen={};r.brani.forEach(b=>{const k=b.secondi;seen[k]=(seen[k]||0)+1;const c=el('circle',{cx:x(b.secondi),cy:y+(seen[k]-1)*-8,r:6,fill:col(r.band),stroke:'#151313','stroke-width':1,class:'hit'},g);hov(c,`<b>${b.titolo}</b><br>${r.album} (${r.anno}) · ${mmss(b.secondi)}`)});
+  const lg=r.brani.reduce((a,b)=>b.secondi>a.secondi?b:a);if(lg.secondi>200)tx(g,x(lg.secondi)-10,y-12,lg.titolo+' '+mmss(lg.secondi),{class:'halo','text-anchor':'end'})});
+ const ctl=$('#durCtl');[['Tutti',-1]].concat(rows.map((r,i)=>[r.album,i])).forEach(([n,i])=>{const b=document.createElement('button');b.className='chip';b.textContent=n;b.setAttribute('aria-pressed',i<0);b.onclick=()=>{$$('#durCtl .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));gs.forEach((g,j)=>g.classList.toggle('dim',i>=0&&j!==i))};ctl.appendChild(b)});
+})();
+
+/* 05 timeline Patti Smith e Television */
+(function(){
+ const svg=$('#tl'),X0=60,X1=880,x=y=>X0+(y-1972)/(1980.5-1972)*(X1-X0);
+ const ax=el('g',{class:'ax'},svg);for(let y=1972;y<=1980;y++){el('line',{x1:x(y),x2:x(y),y1:20,y2:350},ax);tx(ax,x(y)+3,366,y)}
+ const lanes=[['neonboys',40],['television',80],['psg',200]];
+ lanes.forEach(([b,y0])=>{const ms=D.membri.filter(m=>m.band===b);tx(svg,X0,y0-8,BN[b],{style:'font-weight:600'});ms.forEach((m,i)=>{const r=el('rect',{x:x(m.da),y:y0+i*8,width:x(m.a+1)-x(m.da),height:6,fill:col(b),class:'hit'},svg);hov(r,`<b>${m.persona}</b><br>${BN[b]} · ${m.ruolo} · ${m.da}–${m.a}`)})});
+ D.album.filter(a=>a.band==='psg'||a.band==='television').forEach((a,i)=>{const xx=x(yf(a.uscita)),y=a.band==='psg'?296:160;
+  const d=el('path',{d:`M${xx},${y-9} l9,9 l-9,9 l-9,-9z`,fill:col(a.band),stroke:'#151313',class:'hit'},svg);
+  tx(svg,xx,y+24,a.titolo,{'text-anchor':'middle',class:'halo',style:'font-weight:600'});tx(svg,xx,y+37,`US ${a.picco_us||'—'} / UK ${a.picco_uk||'—'}`,{'text-anchor':'middle',class:'halo',fill:'#5f5a52'});
+  hov(d,`<b>${a.titolo}</b> (${fmtD(a.uscita)})<br>Billboard 200: ${a.picco_us?'n. '+a.picco_us:'non in classifica'}<br>UK: ${a.picco_uk?'n. '+a.picco_uk:'non in classifica'}${a.nota?'<br>'+a.nota:''}`)});
+})();
+
+/* 06 slope UK vs US */
+(function(){
+ const svg=$('#slope'),L=260,R=640,lg=v=>40+Math.log10(v)/Math.log10(200)*360,OUT=430;
+ const ax=el('g',{class:'ax'},svg);[1,2,5,10,20,50,100,200].forEach(v=>{el('line',{x1:L,x2:R,y1:lg(v),y2:lg(v),'stroke-dasharray':'2 4'},ax);tx(ax,L-8,lg(v)+4,'n. '+v,{'text-anchor':'end'});tx(ax,R+8,lg(v)+4,'n. '+v)});
+ tx(svg,L,22,'REGNO UNITO',{'text-anchor':'middle',style:'font-weight:600'});tx(svg,R,22,'STATI UNITI',{'text-anchor':'middle',style:'font-weight:600'});
+ el('line',{x1:L-30,x2:R+30,y1:OUT-12,y2:OUT-12,stroke:'#151313'},svg);tx(svg,450,OUT+6,'non in classifica',{'text-anchor':'middle',fill:'#5f5a52'});
+ const nc=(a,k)=>(a.non_in_classifica||[]).includes(k);const al=D.album.filter(a=>a.uscita<'1980'&&(a.picco_uk||nc(a,'uk'))&&(a.picco_us||nc(a,'us')));const lines=[];
+ al.forEach(a=>{const y1=a.picco_uk?lg(a.picco_uk):OUT,y2=a.picco_us?lg(a.picco_us):OUT,ny=NY.has(a.band);
+  const g=el('g',{class:'hit'},svg);el('line',{x1:L,y1,x2:R,y2,stroke:ny?'#a39c8c':'#151313','stroke-width':2,'stroke-dasharray':(!a.picco_uk||!a.picco_us)?'5 4':''},g);
+  el('circle',{cx:L,cy:y1,r:4,fill:col(a.band),stroke:'#151313'},g);el('circle',{cx:R,cy:y2,r:4,fill:col(a.band),stroke:'#151313'},g);
+  hov(g,`<b>${a.titolo}</b> · ${BN[a.band]}<br>UK ${a.picco_uk?'n. '+a.picco_uk:'—'} · US ${a.picco_us?'n. '+a.picco_us:'—'}`);lines.push({g,a})});
+ /* etichette dirette a destra per alcune, senza sovrapposizioni */
+ const lab=['Never Mind the Bollocks, Here\'s the Sex Pistols','Leave Home','Marquee Moon','Parallel Lines','Give \'Em Enough Rope','Horses'];let used=[];
+ lines.filter(l=>lab.includes(l.a.titolo)).forEach(l=>{const left=!l.a.picco_us;let y=left?(l.a.picco_uk?lg(l.a.picco_uk):OUT):lg(l.a.picco_us);while(used.some(u=>u.s===left&&Math.abs(u.y-y)<13))y+=13;used.push({y,s:left});
+  tx(svg,left?L-60:R+60,y+4,l.a.titolo.replace(', Here\'s the Sex Pistols',''),{class:'halo','text-anchor':left?'end':'start',style:'font-weight:600'})});
+ const ctl=$('#slopeCtl');[['Tutte',null],['New York',true],['Londra e Manchester',false]].forEach(([n,v])=>{const b=document.createElement('button');b.className='chip';b.textContent=n;b.setAttribute('aria-pressed',v===null);b.onclick=()=>{$$('#slopeCtl .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));lines.forEach(l=>l.g.classList.toggle('dim',v!==null&&NY.has(l.a.band)!==v))};ctl.appendChild(b)});
+})();
+
+/* 07 calendario Sex Pistols */
+(function(){
+ const svg=$('#cal'),X0=110,X1=880,a=1975.75,b=1978.15,x=v=>X0+(v-a)/(b-a)*(X1-X0);
+ const lanes={concerto:60,contratto:120,disco:180,tv:240,formazione:240,morte:240};const nm={concerto:'Concerti',contratto:'Contratti',disco:'Dischi',tv:'TV e formazione'};
+ const ax=el('g',{class:'ax'},svg);for(let y=1976;y<=1978;y++){el('line',{x1:x(y),x2:x(y),y1:30,y2:270},ax);tx(ax,x(y)+3,286,y)}
+ for(let q=1976.25;q<1978;q+=.25){if(q%1)el('line',{x1:x(q),x2:x(q),y1:30,y2:270,stroke:'#eee7d8'},svg)}
+ Object.entries(nm).forEach(([k,n])=>tx(svg,X0-10,lanes[k]+4,n,{'text-anchor':'end',style:'font-weight:600'}));
+ const shp=(t,xx,y,dash)=>{const s={fill:'var(--pink)',stroke:'#151313','stroke-width':1.2,'stroke-dasharray':dash?'2 2':'',class:'hit'};
+  if(t==='concerto')return el('circle',Object.assign({cx:xx,cy:y,r:6},s),svg);if(t==='contratto')return el('rect',Object.assign({x:xx-6,y:y-6,width:12,height:12},s),svg);
+  if(t==='disco')return el('path',Object.assign({d:`M${xx},${y-8} l8,8 l-8,8 l-8,-8z`},s),svg);return el('path',Object.assign({d:`M${xx},${y-8} l8,14 h-16z`},s),svg)};
+ const ev=D.eventi.filter(e=>e.band==='pistols'&&e.tipo!=='morte'&&e.data<'1978-02');const stack={};
+ ev.forEach(e=>{const xx=x(yf(e.data)),k=e.tipo,bin=k+Math.round(xx/12);stack[bin]=(stack[bin]||0)+1;const y=lanes[k]-(stack[bin]-1)*14;
+  const n=shp(k,xx,y,e.data.length<8);hov(n,`<b>${fmtD(e.data)}</b><br>${e.evento}`);n.onclick=()=>$('#calCard').innerHTML=`<b>${fmtD(e.data)}</b> · ${e.evento} · <a href="${e.fonte}">fonte</a>`});
+ const ann=[['1976-12-01','Bill Grundy',240,-14],['1977-10-28','n. 1 UK',180,-16],['1978-01-14','Winterland',60,-14]];ann.forEach(([d,t,y,o])=>tx(svg,x(yf(d)),y+o-6,t,{'text-anchor':'middle',class:'halo'}));
+ const e1=x(yf('1976-10-08')),e2=x(yf('1977-01-15'));el('line',{x1:e1,x2:e2,y1:136,y2:136,stroke:'#151313','stroke-width':2},svg);tx(svg,(e1+e2)/2,152,'EMI ~3 mesi',{'text-anchor':'middle',class:'halo'});
+})();
+
+/* 08 Clash */
+(function(){
+ const svg=$('#clash'),al=D.album.filter(a=>a.band==='clash'),X0=60,bw=46,y=v=>30+(v-1)/(150-1)*250;
+ const ax=el('g',{class:'ax'},svg);[1,25,50,75,100,125,150].forEach(v=>{el('line',{x1:X0,x2:880,y1:y(v),y2:y(v)},ax);tx(ax,X0-8,y(v)+4,'n. '+v,{'text-anchor':'end'})});
+ al.forEach((a,i)=>{const cx=170+i*260;[['uk','var(--clash)',a.picco_uk],['us','#f2a5ae',a.picco_us]].forEach(([k,c,v],j)=>{const xx=cx+j*(bw+8)-bw;
+   const r=el('rect',{x:xx,y:y(1)-6,width:bw,height:y(v)-y(1)+6,fill:c,stroke:'#151313',class:'hit'},svg);tx(svg,xx+bw/2,y(v)+16,'n. '+v,{'text-anchor':'middle',class:'halo',style:'font-weight:600'});
+   hov(r,`<b>${a.titolo}</b> (${fmtD(a.uscita)})<br>${k==='uk'?'Regno Unito':'Billboard 200'}: n. ${v}${a.nota?'<br>'+a.nota:''}`)});
+  tx(svg,cx+4,306,a.titolo,{'text-anchor':'middle',style:'font-weight:600'})});
+ tx(svg,880,18,'le barre scendono: più lunga = posizione peggiore',{'text-anchor':'end',fill:'#5f5a52'});
+})();
+
+/* 10 vita delle band */
+(function(){
+ const svg=$('#life'),X0=210,X1=880,a=1972,b=1997,x=v=>X0+(v-a)/(b-a)*(X1-X0);
+ const bs=D.band.filter(b=>!b.antenato);const dur=b=>yf(b.fine)-yf(b.nascita);
+ const ax=el('g',{class:'ax'},svg);el('rect',{x:x(1974),y:20,width:x(1980)-x(1974),height:360,fill:'#efe9dc'},svg);for(let y=1972;y<=1996;y+=2){el('line',{x1:x(y),x2:x(y),y1:20,y2:380},ax);tx(ax,x(y)+3,396,y)}
+ const g=el('g',{},svg),loss=el('g',{style:'display:none'},svg);let sort='city';
+ function draw(){g.innerHTML='';loss.innerHTML='';const L=[...bs].sort(sort==='len'?(p,q)=>dur(p)-dur(q):(p,q)=>(NY.has(q.id)-NY.has(p.id))||yf(p.nascita)-yf(q.nascita));
+  L.forEach((bd,i)=>{const y=34+i*27;tx(g,X0-10,y+4,bd.nome,{'text-anchor':'end',style:'font-weight:600'});
+   const r=el('rect',{x:x(yf(bd.nascita)),y:y-7,width:x(yf(bd.fine))-x(yf(bd.nascita)),height:14,fill:col(bd.id),stroke:'#151313',class:'hit'},g);
+   hov(r,`<b>${bd.nome}</b><br>${fmtD(String(bd.nascita))} – ${fmtD(String(bd.fine))}${bd.nota?'<br>'+bd.nota:''}`);
+   D.morti.filter(m=>m.band===bd.id).forEach(m=>{const xx=x(yf(m.data));const c=el('path',{d:`M${xx-5},${y-5} l10,10 m0,-10 l-10,10`,stroke:'#151313','stroke-width':2.2,class:'hit'},loss);
+    const h=el('rect',{x:xx-7,y:y-7,width:14,height:14,fill:'transparent',class:'hit'},loss);hov(h,`<b>${m.persona}</b><br>${fmtD(String(m.data))} · ${m.causa}`)})})}
+ draw();
+ $('#lossBtn').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);loss.style.display=on?'':'none'};
+ $$('#f-life [data-s]').forEach(btn=>btn.onclick=()=>{sort=btn.dataset.s;$$('#f-life [data-s]').forEach(c=>c.setAttribute('aria-pressed',c===btn));draw()});
+})();
+
+/* 11 small multiples */
+(function(){
+ const box=$('#sm'),nc=(a,k)=>(a.non_in_classifica||[]).includes(k);D.band.filter(b=>!b.antenato).forEach(bd=>{const al=D.album.filter(a=>a.band===bd.id&&a.uscita<'1980'&&(a.picco_uk||a.picco_us||nc(a,'uk')||nc(a,'us')));if(!al.length)return;
+  const f=document.createElement('figure');f.className='cf';f.style.margin='0';const best=Math.min(...al.map(a=>a.picco_uk||999));
+  f.innerHTML=`<h3 style="font-size:21px">${bd.nome}</h3><p class="sub2">${bd.citta} · migliore UK: ${best<999?'n. '+best:'—'}</p>`;
+  const s=el('svg',{viewBox:'0 0 260 140'});const lg=v=>12+Math.log10(v)/Math.log10(200)*86;const w=215/al.length;
+  [1,10,100].forEach(v=>{el('line',{x1:40,x2:255,y1:lg(v),y2:lg(v),stroke:'#cfc8b8'},s);tx(s,36,lg(v)+4,'n. '+v,{'text-anchor':'end',fill:'#5f5a52',style:'font-size:10px'})});
+  el('line',{x1:40,x2:255,y1:110,y2:110,stroke:'#cfc8b8','stroke-dasharray':'3 3'},s);
+  al.forEach((a,i)=>{const cx=40+i*w+w/2;
+   if(a.picco_uk)el('circle',{cx:cx-4,cy:lg(a.picco_uk),r:5,fill:col(bd.id),stroke:'#151313',class:'an pop',style:`--d:${i*80}ms`},s);else if(nc(a,'uk'))el('circle',{cx:cx-4,cy:110,r:2.5,fill:'#5f5a52'},s);
+   if(a.picco_us)el('circle',{cx:cx+4,cy:lg(a.picco_us),r:5,fill:'#fff',stroke:'#151313',class:'an pop',style:`--d:${i*80+40}ms`},s);else if(nc(a,'us'))el('circle',{cx:cx+4,cy:110,r:2.5,fill:'#5f5a52'},s);
+   tx(s,cx,128,"'"+a.uscita.slice(2,4),{'text-anchor':'middle',fill:'#5f5a52',style:'font-size:10px'});
+   const st=x=>a['picco_'+x]?'n. '+a['picco_'+x]:nc(a,x)?'non in classifica':'non disponibile';
+   const h=el('rect',{x:cx-w/2,y:0,width:w,height:140,fill:'transparent'},s);hov(h,`<b>${a.titolo}</b> (${a.uscita.slice(0,4)})<br>UK ${st('uk')} · USA ${st('us')}${a.certificazioni?'<br>'+a.certificazioni:''}`)});
+  f.appendChild(s);const c=document.createElement('div');c.className='card';f.appendChild(c);box.appendChild(f)});
+})();
+
+/* fonti, raggruppate per sito */
+(function(){const u=new Set();const walk=o=>{if(Array.isArray(o))o.forEach(walk);else if(o&&typeof o==='object'){for(const k in o)(k==='fonte'||k==='verifica_uk')?u.add(o[k]):walk(o[k])}};walk(D);
+ ['https://www.digitalmusicnews.com/?p=34121','https://en.wikipedia.org/wiki/Sniffin%27_Glue','https://www.eyestorm.com/Pages/Magazine.aspx/TONY_MOON_and_PETER_LLOYD___|___%e2%80%98Three_Chords%e2%80%99/1071'].forEach(x=>u.add(x));
+ const grp={};[...u].forEach(l=>{const h=new URL(l).hostname.replace(/^www\./,'');const n=h.includes('wikipedia')?'Wikipedia (inglese)':h.includes('officialcharts')?'Official Charts Company':h;(grp[n]=grp[n]||[]).push(l)});
+ const name=l=>{try{const x=new URL(l);if(x.hostname.includes('wikipedia'))return decodeURIComponent(x.pathname.split('/').pop()).replace(/_/g,' ');if(x.hostname.includes('officialcharts'))return 'Artista: '+(x.pathname.split('/').filter(Boolean)[2]||'clash').replace(/-/g,' ');return decodeURIComponent(x.pathname+x.search).replace(/[\/_]+/g,' ').trim().slice(0,90)||x.hostname}catch(e){return l}};
+ const order=Object.keys(grp).sort((a,b)=>grp[b].length-grp[a].length);
+ $('#src').innerHTML=order.map(n=>`<section><h3>${n}</h3><ul>${grp[n].sort().map(l=>`<li><a href="${l}" rel="noopener">${name(l)}</a></li>`).join('')}</ul></section>`).join('')})();
+/* ===== illustrazioni (due lastre fuori registro) ===== */
+function plates(svg,draw,{a='var(--pink)',b='var(--yellow)',ink='#efe9dc',dx=7,dy=5}={}){
+ const g1=el('g',{transform:`translate(${dx},${dy})`,opacity:.95},svg);draw(g1,a,a);
+ const g2=el('g',{transform:`translate(${-dx/2},${-dy/2})`,opacity:.9},svg);if(b)draw(g2,b,b);
+ const g3=el('g',{},svg);draw(g3,ink,'none');}
+(function(){const svg=$('#illIntro');const defs=el('defs',{},svg);const pt=el('pattern',{id:'dots',width:9,height:9,patternUnits:'userSpaceOnUse'},defs);el('circle',{cx:4.5,cy:4.5,r:2.4,fill:'#efe9dc'},pt);
+ plates(svg,(g,st,fl)=>{const S={stroke:st,'stroke-width':4,fill:'none'};
+  el('rect',Object.assign({x:90,y:70,width:340,height:90,rx:6},S),g);for(let i=0;i<6;i++)el('circle',Object.assign({cx:150+i*44,cy:130,r:9},S),g);el('line',Object.assign({x1:110,y1:95,x2:410,y2:95},S),g);
+  [[90,170],[90,375]].forEach(([x,y])=>{el('rect',Object.assign({x,y,width:340,height:195,rx:6},S),g);[[175,y+52],[345,y+52],[175,y+145],[345,y+145]].forEach(([cx,cy])=>{el('circle',Object.assign({cx,cy:cy-2,r:40},S),g);el('circle',Object.assign({cx,cy:cy-2,r:12},S),g)})});
+  el('path',Object.assign({d:'M150,130 C120,30 20,60 40,200 S70,520 20,590'},S),g);
+  const pin=el('g',{transform:'translate(150,650) rotate(-8)'},g);el('path',Object.assign({d:'M0,0 h190 a16,16 0 0 1 0,32 h-170'},S),pin);el('circle',Object.assign({cx:0,cy:16,r:16},S),pin);el('rect',Object.assign({x:150,y:-6,width:44,height:44,rx:6},S),pin);
+ },{ink:'#efe9dc'});
+ el('rect',{x:110,y:190,width:300,height:150,fill:'url(#dots)',opacity:.35},svg);
+})();
+(function(){const svg=$('#illCount');['1','2','3','4!'].forEach((n,i)=>{const x=10+i*128,r=[-3,2,-1.5,3][i];el('rect',{x:x+5,y:12,width:108,height:96,fill:'var(--pink)',transform:`rotate(${r} ${x+60} 60)`},svg);el('rect',{x,y:8,width:108,height:96,fill:'var(--yellow)',stroke:'#151313','stroke-width':3,transform:`rotate(${r} ${x+54} 56)`},svg);tx(svg,x+54,88,n,{'text-anchor':'middle',style:"font:400 70px 'Anton',sans-serif;fill:#151313"})})})();
+(function(){const svg=$('#illVinyl');[['HORSES','1975',110,'var(--psg)'],['MARQUEE MOON','1977',360,'var(--television)']].forEach(([n,y,cx,c])=>{
+ el('circle',{cx:cx+8,cy:116,r:98,fill:c},svg);el('circle',{cx,cy:110,r:98,fill:'#151313',stroke:'#efe9dc','stroke-width':2.5},svg);for(let r=40;r<96;r+=6)el('circle',{cx,cy:110,r,fill:'none',stroke:'#3a3530','stroke-width':1},svg);
+ el('circle',{cx,cy:110,r:34,fill:'#efe9dc'},svg);el('circle',{cx,cy:110,r:4,fill:'#151313'},svg);tx(svg,cx,100,n,{'text-anchor':'middle',style:'font-size:9px;font-weight:600'});tx(svg,cx,126,y,{'text-anchor':'middle',style:'font-size:9px'})})})();
+(function(){const svg=$('#illContr');const C=[['EMI','firmato 8 ottobre 1976','RESCISSO','rescisso a gennaio 1977',-3],['A&M','firmato marzo 1977','RESCISSO','rescisso il 16 marzo 1977',2],['VIRGIN','firmato maggio 1977','FIRMATO','Never Mind the Bollocks, n. 1',-1.5]];
+ C.forEach(([l,d,st,s2,rot],i)=>{const x=40+i*290,g=el('g',{transform:`rotate(${rot} ${x+110} 110)`},svg),red=st!=='FIRMATO';el('rect',{x:x+6,y:16,width:220,height:190,fill:'var(--pink)',opacity:.85},g);el('rect',{x,y:10,width:220,height:190,fill:'#efe9dc',stroke:'#151313','stroke-width':2},g);
+  tx(g,x+16,40,'CONTRATTO DISCOGRAFICO',{style:'font-size:10px;letter-spacing:.1em;fill:#5f5a52'});tx(g,x+16,82,l,{style:"font:400 38px 'Anton',sans-serif;fill:#151313"});
+  for(let k=0;k<4;k++)el('line',{x1:x+16,x2:x+200-(k%2)*40,y1:104+k*12,y2:104+k*12,stroke:'#cfc8b8','stroke-width':4},g);tx(g,x+16,170,d,{style:'font-size:11px'});tx(g,x+16,186,s2,{style:'font-size:11px;fill:#5f5a52'});
+  const sg=el('g',{transform:`rotate(${-14+i*6} ${x+150} 116)`},g);el('rect',{x:x+88,y:96,width:124,height:40,fill:'none',stroke:red?'#c4122f':'#151313','stroke-width':3.5},sg);tx(sg,x+150,124,st,{'text-anchor':'middle',style:`font:400 24px 'Anton',sans-serif;fill:${red?'#c4122f':'#151313'};letter-spacing:.06em`})})})();
+(function(){const svg=$('#illChords');const shapes=[['A',[null,0,2,2,2,0]],['D',[null,null,0,2,3,2]],['E',[0,2,2,1,0,0]]];
+ shapes.forEach(([n,f],i)=>{const x=30+i*170,y=40,w=100,h=130;el('rect',{x:x+5,y:y+4,width:w,height:h,fill:'var(--pink)',opacity:.8},svg);
+  for(let s=0;s<6;s++)el('line',{x1:x+s*20,x2:x+s*20,y1:y,y2:y+h,stroke:'#efe9dc','stroke-width':2},svg);for(let r=0;r<=4;r++)el('line',{x1:x,x2:x+w,y1:y+r*32.5,y2:y+r*32.5,stroke:'#efe9dc','stroke-width':r?2:6},svg);
+  f.forEach((v,s)=>{if(v===null)tx(svg,x+s*20,y-8,'×',{'text-anchor':'middle',style:'fill:#efe9dc;font-size:14px'});else if(v===0)el('circle',{cx:x+s*20,cy:y-12,r:5,fill:'none',stroke:'#efe9dc','stroke-width':2},svg);else el('circle',{cx:x+s*20,cy:y+(v-.5)*32.5,r:8,fill:'var(--yellow)',stroke:'#151313'},svg)});
+  tx(svg,x+w+16,y+h,n,{style:"font:400 40px 'Anton',sans-serif;fill:#efe9dc"})})})();
+
+/* rotte atlantiche */
+(function(){const svg=$('#rotte'),NYx=110,LDx=790,y0=130;
+ [[NYx,'NEW YORK'],[LDx,'LONDRA']].forEach(([x,n])=>{el('circle',{cx:x,cy:y0,r:12,fill:'#151313'},svg);tx(svg,x,y0+40,n,{'text-anchor':'middle',style:"font:400 22px 'Anton',sans-serif"})});
+ const R=[['luglio 1976','Ramones alla Roundhouse, 4 luglio 1976: primo concerto nel Regno Unito','ramones',1,-46],['dicembre 1976',"Heartbreakers in Gran Bretagna per l'Anarchy Tour; restano a Londra per cercare un contratto",'heartbreakers',1,-82],['aprile 1977','Damned al CBGB dal 7 al 10 aprile 1977: prima band punk britannica in America','damned',-1,46],['gennaio 1978','Sex Pistols in tour negli USA: ultimo concerto al Winterland di San Francisco, 14 gennaio 1978','pistols',-1,72],['febbraio 1979','Clash: primo tour nordamericano','clash',-1,98]];
+ R.forEach(([d,t,b,dir,h])=>{const g=el('g',{class:'hit'},svg),a=dir>0?NYx+16:LDx-16,z=dir>0?LDx-16:NYx+16,mx=(a+z)/2;
+  el('path',{d:`M${a},${y0} Q${mx},${y0+h*2} ${z},${y0}`,fill:'none',stroke:col(b)==='#cfc8b8'?'#8a8478':col(b),'stroke-width':3.5},g);
+  el('path',{d:`M${z},${y0} l${-dir*14},${h<0?-12:12} l${dir*2},${h<0?14:-14}z`,fill:'#151313'},g);
+  tx(g,mx,y0+h+(h<0?-2:12),d+' · '+BN[b],{'text-anchor':'middle',class:'halo',style:'font-weight:600'});hov(g,`<b>${d}</b><br>${t}`)});
+ tx(svg,450,18,'sopra: da New York a Londra · sotto: da Londra all\'America',{'text-anchor':'middle',fill:'#5f5a52'});})();
+
+/* Sniffin' Glue */
+(function(){const svg=$('#glue'),g=D.stampa[0],sc=260/Math.sqrt(g.tiratura_massima),s1=Math.sqrt(g.copie_iniziali)*sc;
+ const d=el('defs',{},svg),p=el('pattern',{id:'gl',width:10,height:10,patternUnits:'userSpaceOnUse'},d);el('rect',{width:10,height:10,fill:'var(--yellow)'},p);el('circle',{cx:5,cy:5,r:2.2,fill:'#151313',opacity:.45},p);
+ const a=el('rect',{x:120,y:290-s1,width:s1,height:s1,fill:'var(--pink)',stroke:'#151313','stroke-width':1.5,class:'hit'},svg);hov(a,`<b>Primo numero</b><br>${fmtD(g.primo_numero)} · circa ${g.copie_iniziali} copie`);tx(svg,120,290-s1-10,g.copie_iniziali+' copie',{style:'font-weight:600'});tx(svg,120,312,'n. 1 · '+fmtD(g.primo_numero),{fill:'#5f5a52'});
+ const b=el('rect',{x:300,y:30,width:260,height:260,fill:'url(#gl)',stroke:'#151313','stroke-width':2,class:'hit'},svg);hov(b,`<b>Tiratura massima</b><br>${g.tiratura_massima.toLocaleString('it-IT')} copie`);
+ tx(svg,430,170,'15.000',{'text-anchor':'middle',class:'halo',style:"font:400 54px 'Anton',sans-serif"});tx(svg,430,196,'copie, tiratura massima',{'text-anchor':'middle',class:'halo'});
+ tx(svg,610,60,'12 numeri',{style:'font-weight:600'});for(let i=0;i<12;i++){el('rect',{x:610+(i%6)*40,y:76+Math.floor(i/6)*56,width:30,height:42,fill:'#efe9dc',stroke:'#151313'},svg);tx(svg,625+(i%6)*40,103+Math.floor(i/6)*56,i+1,{'text-anchor':'middle',style:'font-size:10px'})}
+ tx(svg,610,212,'luglio 1976 – agosto 1977',{fill:'#5f5a52'});tx(svg,610,232,'fondata da Mark Perry',{fill:'#5f5a52'})})();
+
+/* titoli fuori registro + timbro */
+$$('.chh h2').forEach(h=>{h.classList.add('mr');h.dataset.mr=h.textContent});
+(function(){const h=$('.intro h1');h.classList.add('mr');h.dataset.mr='Fuori\nregistro';h.style.whiteSpace='pre-line';const m=h.querySelector('.mis');if(m)m.remove()})();
+const stampIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('stamp');stampIO.unobserve(e.target)}}),{rootMargin:'0px'});$$('.chh h2').forEach(h=>stampIO.observe(h));
+/* volantini strappati con seme fisso */
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+$$('.step>div').forEach(d=>{const pts=['0 1%','100% 0'];for(let x=100;x>=0;x-=5)pts.push(`${x}% ${(95+rnd()*5).toFixed(1)}%`);d.style.setProperty('--torn',`polygon(${pts.join(',')})`)});
+/* animazioni d'ingresso dei grafici, una volta sola */
+$$('.cf svg').forEach(svg=>{let i=0;svg.querySelectorAll('circle.hit,rect.hit,path.hit,g.hit').forEach(n=>{if(n.closest('#sm')||n.classList.contains('an')||(n.tagName!=='g'&&n.parentNode.closest('g.hit')))return;n.classList.add('an',n.tagName==='rect'?(svg.id==='clash'?'barv':svg.id==='glue'?'pop':'bar'):n.tagName==='g'?'fade':'pop');n.style.setProperty('--d',Math.min(i++*14,700)+'ms')})});
+const figIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');figIO.unobserve(e.target)}}),{rootMargin:'0px 0px -15% 0px'});$$('.cf').forEach(f=>figIO.observe(f));
+</script>
+</body>
+</html>
