@@ -64,7 +64,7 @@ h1 small{display:block;font:400 13px/1.4 'IBM Plex Mono',monospace;letter-spacin
 .scale.drag .needle{transition:none}
 .scale:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 @media (max-width:760px){
- header{padding:14px 16px 4px}.snd{font-size:12px}
+ header{padding:14px 16px 4px;flex-wrap:wrap;align-items:flex-start}.hbtns{flex-wrap:wrap}.snd,.pal-btn{font-size:12px;padding:6px 9px;min-height:36px}h1 small{display:none}
  .card{left:12px;right:12px;width:auto;top:auto;bottom:8px}
  .hint{display:none}
  .dial{padding:8px 12px 16px;gap:12px}.freq{font-size:32px;min-width:2.6em}
@@ -72,7 +72,7 @@ h1 small{display:block;font:400 13px/1.4 'IBM Plex Mono',monospace;letter-spacin
 }
 
 .hbtns{display:flex;gap:8px}
-.pal-btn{background:none;border:1px solid var(--cream);padding:8px 12px;font:600 13px 'IBM Plex Mono',monospace;min-height:40px;letter-spacing:.04em}
+.pal-btn{color:var(--cream);background:none;border:1px solid var(--cream);padding:8px 12px;font:600 13px 'IBM Plex Mono',monospace;min-height:40px;letter-spacing:.04em}
 .pal-btn[aria-expanded=true]{background:var(--cream);color:var(--bg)}
 .pal{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;padding:28px 28px 60px;opacity:0;pointer-events:none;transition:opacity .3s}
 .pal.on{opacity:1;pointer-events:auto}
@@ -98,7 +98,7 @@ h1 small{display:block;font:400 13px/1.4 'IBM Plex Mono',monospace;letter-spacin
 <div class="app">
 <header>
  <h1>Frequenze<small>un atlante dei generi musicali · sintonizza un decennio, scegli una città</small></h1>
- <div class="hbtns"><button class="pal-btn" id="palb" aria-expanded="false" aria-controls="pal">Palinsesto</button><button class="snd" id="snd" aria-pressed="false">♪ fruscio spento</button></div>
+ <div class="hbtns"><a class="pal-btn" id="about" href="chi-sono/" style="text-decoration:none;display:inline-flex;align-items:center">Chi sono</a><button class="pal-btn" id="palb" aria-expanded="false" aria-controls="pal">Palinsesto</button><button class="snd" id="snd" aria-pressed="false">♪ fruscio spento</button></div>
 </header>
 <div class="stage">
  <svg id="map" viewBox="0 40 1000 440" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mappa del mondo con le città dove sono nati i generi musicali">

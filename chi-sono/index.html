@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chi sono · Frequenze · Marco Viti</title>
+<meta name="description" content="Frequenze è un progetto personale nato dall'incrocio tra data visualization, musica e voglia di condividere: chi lo fa e come contattarlo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;800&family=IBM+Plex+Mono:wght@400;600&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0e0c;--panel:#171512;--cream:#efe6d2;--dim:#8d8574;--amber:#ffb347;--line:#2b2822}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--cream);font:18px/1.62 'Fraunces',Georgia,serif}
+a{color:var(--cream)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px}
+.back{font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid var(--line);padding:10px 12px}
+.back:hover,.back:focus-visible{border-color:var(--amber);color:var(--amber);outline:none}
+.logo{font:800 26px/1 'Big Shoulders Display',sans-serif;text-transform:uppercase;text-decoration:none}
+main{max-width:1060px;margin:0 auto;padding:30px 28px 80px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px}
+h1{margin:0 0 6px;font:800 clamp(48px,7vw,96px)/.9 'Big Shoulders Display',sans-serif;text-transform:uppercase}
+.kick{font:13px 'IBM Plex Mono',monospace;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin:0 0 30px}
+p{margin:0 0 1em;max-width:60ch}
+.amp{color:var(--amber)}
+.venn{margin:10px 0 34px;max-width:420px}
+.venn text{font:600 12px 'IBM Plex Mono',monospace;fill:var(--cream);letter-spacing:.06em}
+aside{border-top:1px solid var(--line);padding-top:18px}
+aside h2{font:800 22px/1 'Big Shoulders Display',sans-serif;text-transform:uppercase;margin:0 0 14px;color:var(--amber)}
+.links{list-style:none;margin:0 0 30px;padding:0}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none;font:600 14px 'IBM Plex Mono',monospace}
+.links a span{color:var(--dim);font-weight:400;font-size:12px}
+.links a:hover,.links a:focus-visible{color:var(--amber);outline:none}
+.kofi{display:block;text-align:center;background:var(--amber);color:#1a1408;text-decoration:none;font:800 22px/1 'Big Shoulders Display',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:16px;margin:0 0 10px}
+.kofi:hover,.kofi:focus-visible{background:#ffc46b;outline:2px solid var(--cream);outline-offset:2px}
+.note{font:12px/1.5 'IBM Plex Mono',monospace;color:var(--dim)}
+@media (max-width:820px){main{grid-template-columns:1fr;gap:30px}}
+</style>
+</head>
+<body>
+<div class="top"><a class="back" href="../">← Atlante</a><a class="logo" href="../">Frequenze</a></div>
+<main>
+ <article>
+  <h1>Chi sono</h1>
+  <p class="kick">Marco Viti</p>
+  <svg class="venn" viewBox="0 0 420 230" role="img" aria-label="Tre cerchi che si sovrappongono: data visualization, musica, condivisione; al centro Frequenze">
+   <circle cx="150" cy="92" r="78" fill="#ffb347" fill-opacity=".16" stroke="#ffb347" stroke-width="1.5"/>
+   <circle cx="270" cy="92" r="78" fill="#d9603f" fill-opacity=".16" stroke="#d9603f" stroke-width="1.5"/>
+   <circle cx="210" cy="150" r="78" fill="#9fb7d9" fill-opacity=".16" stroke="#9fb7d9" stroke-width="1.5"/>
+   <text x="112" y="62" text-anchor="middle">DATA VIZ</text><text x="308" y="62" text-anchor="middle">MUSICA</text><text x="210" y="212" text-anchor="middle">CONDIVISIONE</text>
+   <text x="210" y="118" text-anchor="middle" style="fill:#ffb347;font-size:13px">FREQUENZE</text>
+  </svg>
+  <p>Ciao, sono <b>Marco Viti</b>. Frequenze è un progetto personale, nato dove si incrociano tre cose che amo: <span class="amp">la data visualization</span>, <span class="amp">la musica</span> e <span class="amp">la voglia di condividere</span> quello che scopro.</p>
+  <p>Mi piace capire le cose guardandole: una classifica che sale, una formazione che cambia, una città che per qualche anno diventa il centro del mondo. Ogni genere musicale ha una storia fatta di persone, luoghi e numeri, e qui provo a raccontarla mettendo insieme tutte e tre.</p>
+  <p>Ogni storia di Frequenze usa solo dati verificati, con le fonti sempre citate. Le illustrazioni sono disegnate nel codice, senza foto, copertine o testi di canzoni. Lo faccio nel tempo libero, per passione, e non ci sono pubblicità.</p>
+  <p>Se hai un genere da suggerire, una correzione o vuoi solo dire ciao, scrivimi. E se una storia ti è piaciuta, puoi offrirmi un caffè: aiuta a tenere accese le frequenze.</p>
+ </article>
+ <aside>
+  <h2>Contatti</h2>
+  <ul class="links">
+   <li><a href="https://www.linkedin.com/in/marco-viti/" rel="me noopener" target="_blank">LinkedIn <span>↗</span></a></li>
+   <li><a href="https://www.instagram.com/marcoviti/" rel="me noopener" target="_blank">Instagram <span>@marcoviti ↗</span></a></li>
+  </ul>
+  <a class="kofi" href="https://ko-fi.com/marcoviti" target="_blank" rel="noopener">Offrimi un caffè su Ko-fi</a>
+  <p class="note">Frequenze è un progetto indipendente e senza scopo di lucro. Il caffè è facoltativo, le storie restano gratis.</p>
+ </aside>
+</main>
+</body>
+</html>
