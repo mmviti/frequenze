@@ -139,35 +139,39 @@ h1 small{display:block;font:400 13px/1.4 'IBM Plex Mono',monospace;letter-spacin
 </section>
 <script>
 const $=s=>document.querySelector(s);
-const P={"Memphis":[269.4,188.9],"Liverpool":[493,132.2],"SanFrancisco":[189.7,180.6],"Kingston":[294.1,243.2],"RioDeJaneiro":[385.3,372.3],"NewYork":[314.8,171.3],"London":[499.7,138],"Lagos":[509.2,279.5],"Dusseldorf":[516,138.8],"Detroit":[293.7,166.3],"Chicago":[281.8,167.7],"Manchester":[494.8,132],"BayArea":[190.1,180.5],"LosAngeles":[196,192.4],"Seattle":[204.2,149.9],"Bristol":[493.9,138.1],"Oslo":[524,113.1],"Bakersfield":[195.5,188.2],"Atlanta":[282.8,193.3],"Tokyo":[857,187.2],"Kinshasa":[541.5,314],"Berlin":[531.5,134.9]};
+const P={"Memphis":[269.4,188.9],"Liverpool":[493,132.2],"SanFrancisco":[189.7,180.6],"Kingston":[294.1,243.2],"RioDeJaneiro":[385.3,372.3],"NewYork":[314.8,171.3],"London":[499.7,138],"Lagos":[509.2,279.5],"Dusseldorf":[516,138.8],"Detroit":[293.7,166.3],"Chicago":[281.8,167.7],"Manchester":[494.8,132],"BayArea":[190.1,180.5],"LosAngeles":[196,192.4],"Seattle":[204.2,149.9],"Bristol":[493.9,138.1],"Oslo":[524,113.1],"Bakersfield":[195.5,188.2],"Atlanta":[282.8,193.3],"Tokyo":[857,187.2],"Kinshasa":[541.5,314],"Berlin":[531.5,134.9],"Goteborg":[527.3,119.6],"Tampa":[287.6,211.6],"Helsinki":[558,112.3]};
 const DEC=[1950,1960,1970,1980,1990,2000];
 /* status: live = storia pubblicata, wip = in lavorazione, todo = da raccontare */
 const G=[
  {id:'grunge',city:'Seattle',at:'Seattle',dec:[1980,1990],name:'Grunge',c:'#d9603f',st:'live',title:'Rumore di fondo',url:'grunge/',txt:'Sei band, 45 musicisti, una città sotto la pioggia: Nirvana, Pearl Jam, Soundgarden, Alice in Chains, Mudhoney e Mother Love Bone, dal 1984 al 2002.'},
  {id:'merseybeat',city:'Liverpool',at:'Liverpool',dec:[1960],name:'Merseybeat',c:'#e3c34a',st:'live',title:'Quattro giri',url:'https://mmviti.github.io/quattrogiri/',txt:'La storia dei Beatles raccontata con i dati.'},
  {id:'numetal',city:'Bakersfield',at:'Bakersfield',dec:[1990,2000],name:'Nu metal',c:'#9fb7d9',st:'live',title:'Sette corde',url:'nu-metal/',txt:'Il nu metal dal 1993 al 2003: Korn, Deftones, Limp Bizkit, System of a Down, Slipknot e Linkin Park, da Bakersfield a Meteora, in 12 tracce.'},
- {id:'rnr',city:'Memphis',at:'Memphis',dec:[1950],name:'Rock and roll',st:'todo'},
- {id:'bossa',city:'Rio de Janeiro',at:'RioDeJaneiro',dec:[1950,1960],name:'Bossa nova',st:'todo'},
+ {id:'rnr',city:'Memphis',at:'Memphis',dec:[1950],name:'Rock and roll',st:'wip'},
+ {id:'bossa',city:'Rio de Janeiro',at:'RioDeJaneiro',dec:[1950,1960],name:'Bossa nova',st:'wip'},
  {id:'rnbuk',city:'Londra',at:'London',dec:[1960],name:'British R&B',st:'todo'},
- {id:'psych',city:'San Francisco',at:'SanFrancisco',dec:[1960],name:'Rock psichedelico',st:'todo'},
+ {id:'psych',city:'San Francisco',at:'SanFrancisco',dec:[1960],name:'Rock psichedelico',st:'wip'},
  {id:'ska',city:'Kingston',at:'Kingston',dec:[1960,1970,1980],name:'Ska e reggae',c:'#ffc20e',st:'live',title:'Riddim',url:'ska-reggae/',txt:'Ska, rocksteady e reggae a Kingston dal 1959 al 1984: Skatalites, Wailers, Maytals, Desmond Dekker, Jimmy Cliff, Lee Perry e Burning Spear, in 12 tracce.'},
  {id:'punkny',city:'New York',at:'NewYork',dec:[1970],name:'Punk',c:'#e5007e',st:'live',title:'Fuori registro',url:'punk/',txt:'Il punk tra New York e Londra, 1974–1979: Ramones, Television, Patti Smith, Sex Pistols e Clash, dal CBGB al 100 Club, in 11 tracce.'},
- {id:'hiphop',city:'New York',at:'NewYork',dec:[1970,1980],name:'Hip hop',st:'todo'},
+ {id:'hiphop',city:'New York',at:'NewYork',dec:[1970,1980],name:'Hip hop',st:'wip'},
  {id:'punkuk',city:'Londra',at:'London',dec:[1970],name:'Punk',c:'#e5007e',st:'live',title:'Fuori registro',url:'punk/',txt:'Il punk tra New York e Londra, 1974–1979: Ramones, Television, Patti Smith, Sex Pistols e Clash, dal CBGB al 100 Club, in 11 tracce.'},
- {id:'afro',city:'Lagos',at:'Lagos',dec:[1970],name:'Afrobeat',st:'todo'},
+ {id:'afro',city:'Lagos',at:'Lagos',dec:[1970],name:'Afrobeat',st:'wip'},
  {id:'kraut',city:'Düsseldorf',at:'Dusseldorf',dec:[1970],name:'Elettronica tedesca',st:'todo'},
  {id:'techno',city:'Detroit',at:'Detroit',dec:[1980],name:'Techno',st:'todo'},
- {id:'house',city:'Chicago',at:'Chicago',dec:[1980],name:'House',st:'todo'},
+ {id:'house',city:'Chicago',at:'Chicago',dec:[1980],name:'House',st:'wip'},
  {id:'thrash',city:'Bay Area',at:'BayArea',dec:[1980],name:'Thrash metal',c:'#ff2a1a',st:'live',title:'Corde stoppate',url:'thrash/',txt:'Il thrash metal della Bay Area dal 1979 al 1992: Metallica, Exodus, Testament, Death Angel, Possessed e Vio-lence, con Megadeth e Slayer da Los Angeles, in 12 tracce.'},
  {id:'madchester',city:'Manchester',at:'Manchester',dec:[1980,1990],name:'Madchester',st:'todo'},
- {id:'gangsta',city:'Los Angeles',at:'LosAngeles',dec:[1980,1990],name:'Hip hop West Coast',st:'todo'},
+ {id:'gangsta',city:'Los Angeles',at:'LosAngeles',dec:[1980,1990],name:'Hip hop West Coast',st:'wip'},
  {id:'triphop',city:'Bristol',at:'Bristol',dec:[1990],name:'Trip hop',st:'todo'},
  {id:'blackmetal',city:'Oslo',at:'Oslo',dec:[1990],name:'Black metal',st:'todo'},
  {id:'berlin',city:'Berlino',at:'Berlin',dec:[1990],name:'Techno berlinese',st:'todo'},
- {id:'trap',city:'Atlanta',at:'Atlanta',dec:[2000],name:'Trap',st:'todo'},
- {id:'grime',city:'Londra',at:'London',dec:[2000],name:'Grime',st:'todo'}];
+ {id:'trap',city:'Atlanta',at:'Atlanta',dec:[2000],name:'Trap',st:'wip'},
+ {id:'grime',city:'Londra',at:'London',dec:[2000],name:'Grime',st:'todo'},
+ {id:'glam',city:'Los Angeles',at:'LosAngeles',dec:[1980],name:'Glam metal',st:'todo'},
+ {id:'deathflorida',city:'Tampa',at:'Tampa',dec:[1980,1990],name:'Death metal',st:'todo'},
+ {id:'deathgbg',city:'Göteborg',at:'Goteborg',dec:[1990],name:'Death metal melodico',st:'todo'},
+ {id:'lovemetal',city:'Helsinki',at:'Helsinki',dec:[1990,2000],name:'Love metal',st:'todo'}];
 /* posizione etichetta per evitare sovrapposizioni: [dx,dy,anchor] */
-const OFF={Seattle:[-10,-4,'end'],Bakersfield:[-12,2,'end'],LosAngeles:[10,16,'start'],SanFrancisco:[-10,-6,'end'],BayArea:[-10,-6,'end'],Memphis:[10,8,'start'],Chicago:[-10,-6,'end'],Detroit:[10,-8,'start'],NewYork:[10,6,'start'],Atlanta:[10,10,'start'],Kingston:[10,6,'start'],RioDeJaneiro:[10,6,'start'],Liverpool:[-10,-6,'end'],Manchester:[-10,-8,'end'],London:[-10,14,'end'],Bristol:[-10,14,'end'],Dusseldorf:[10,12,'start'],Berlin:[4,17,'middle'],Oslo:[10,-4,'start'],Lagos:[10,6,'start']};
+const OFF={Seattle:[-10,-4,'end'],Bakersfield:[-12,2,'end'],LosAngeles:[-6,20,'end'],SanFrancisco:[-10,-6,'end'],BayArea:[-10,-6,'end'],Memphis:[10,8,'start'],Chicago:[-10,-6,'end'],Detroit:[10,-8,'start'],NewYork:[10,6,'start'],Atlanta:[10,10,'start'],Kingston:[10,6,'start'],RioDeJaneiro:[10,6,'start'],Liverpool:[-10,-6,'end'],Manchester:[-10,-8,'end'],London:[-10,14,'end'],Bristol:[-10,14,'end'],Dusseldorf:[10,12,'start'],Berlin:[4,17,'middle'],Oslo:[10,-4,'start'],Lagos:[10,6,'start'],Goteborg:[-10,-6,'end'],Tampa:[10,-6,'start'],Helsinki:[10,-4,'start']};
 const ST={live:'storia online',wip:'in lavorazione',todo:'da raccontare'};
 let dec=1990,sel=null;
 const NS='http://www.w3.org/2000/svg';
