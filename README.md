@@ -8,4 +8,6 @@ Un atlante dei generi musicali: sintonizzi un decennio, scegli una città ed ent
 - `/nu-metal/` Sette corde, il nu metal da Bakersfield a Meteora (1993–2003)
 - `/ska-reggae/` Riddim, ska e reggae a Kingston (1959–1984)
 
+Parti comuni (footer, scaletta, cornice dei grafici, tooltip, helper SVG) in `/comune/`: vedi `comune/LEGGIMI.md`.
+
 Pagine statiche, nessuna build: si pubblicano con GitHub Pages dal branch principale.

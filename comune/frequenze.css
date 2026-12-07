@@ -1,0 +1,66 @@
+/* Frequenze · base comune (v1)
+   Caricata da tutte le pagine. Contiene solo struttura e componenti della serie;
+   colori e font di ogni genere stanno nella pagina, come variabili:
+   --ink --paper --surface --grey --hair --spot --nav (larghezza della scaletta)
+   --fq-title (font dei titoli) --fq-text (font del testo). */
+
+/* ---------- footer comune (tutte le pagine) ---------- */
+.fq-foot{background:#0f0e0c;color:#efe6d2;font:14px/1.6 'IBM Plex Mono',ui-monospace,monospace;padding:28px 5vw 34px;border-top:3px solid #ffb347;display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;position:relative;z-index:5;margin-left:var(--nav,0)}
+.fq-foot b{font-weight:600;letter-spacing:.08em;margin-right:auto}
+.fq-foot a{color:#efe6d2;text-decoration:none;border-bottom:1px solid #8d8574;padding:6px 0}
+.fq-foot a:hover,.fq-foot a:focus-visible{color:#ffb347;border-color:#ffb347}
+.fq-foot.fixed{position:fixed;left:0;right:0;bottom:0;height:46px;padding:0 28px;border-top-width:2px;font-size:13px;margin-left:0;z-index:30}
+
+/* ---------- componenti per le storie (opt-in: aggiungi la classe fq al <body>) ---------- */
+.fq{--nav:178px}
+.fq .mono,.fq .nav,.fq .tk,.fq .cap,.fq .chip,.fq .sub2,.fq .lg,.fq .tip,.fq .card,.fq button,.fq select{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.fq main{margin-left:var(--nav)}
+/* scaletta */
+.fq .nav{position:fixed;inset:0 auto 0 0;width:var(--nav);background:#0f0e0c;color:#efe6d2;padding:18px 12px;z-index:20;display:flex;flex-direction:column;gap:2px;font-size:13px;overflow:auto}
+.fq .nav .back{color:#efe6d2;text-decoration:none;border:1px solid #6d675d;padding:8px 10px;margin-bottom:14px;display:block;min-height:40px}
+.fq .nav b{font:400 22px/1.05 var(--fq-title,serif);margin-bottom:12px}
+.fq .nav a.t{color:#c8c1b2;text-decoration:none;padding:6px 4px;display:grid;grid-template-columns:2.2em 1fr;line-height:1.25}
+.fq .nav a.t.on{color:#fff;box-shadow:inset 3px 0 0 var(--spot);background:#221f1c}
+.fq .nav .snd{margin-top:auto;background:none;border:1px dashed #6d675d;color:#efe6d2;padding:10px;min-height:44px;text-align:left}
+.fq .mbar{display:none}
+/* cornice dei grafici (ChartFrame) */
+.fq .cf{background:var(--surface);color:var(--ink);border:2px solid var(--ink);padding:18px 18px 12px;margin:22px 0}
+.fq .cf h3{font-family:var(--fq-title,serif);font-size:clamp(22px,2.4vw,30px);margin:0 0 4px}
+.fq .sub2{font-size:12.5px;color:var(--grey);margin:0 0 10px}
+.fq .lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--grey);margin:0 0 8px}
+.fq .lg i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px;border:1px solid var(--ink)}
+.fq .lg i.dash{border:0;border-top:2px dashed var(--grey);height:0;width:18px;vertical-align:3px}
+.fq .ctrl{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;align-items:center}
+.fq .chip{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);padding:7px 10px;min-height:38px;font-size:13px;cursor:pointer}
+.fq .chip[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+.fq .scr{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.fq .scr svg{display:block;width:100%;height:auto}
+.fq .cap{font-size:12px;color:var(--grey);margin:8px 0 0;line-height:1.5}
+.fq .card{border:2px solid var(--ink);background:var(--paper);padding:10px 12px;font-size:13px;line-height:1.5;margin-top:10px;min-height:48px}
+.fq svg text{font-family:'IBM Plex Mono',monospace;font-size:11px;fill:var(--ink)}
+.fq svg .halo{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.fq svg .ax text{fill:var(--grey)}
+.fq svg .ax line,.fq svg .grid line{stroke:var(--hair)}
+.fq svg .hit{cursor:pointer}
+.fq svg .dim{opacity:.18}
+/* tooltip */
+.fq-tip{position:fixed;z-index:50;pointer-events:none;background:#0f0e0c;color:#efe6d2;font:12px/1.45 'IBM Plex Mono',monospace;padding:8px 10px;max-width:280px;opacity:0;transition:opacity .12s}
+.fq-tip b{color:#fff}
+/* scrollytelling */
+.fq .scrolly{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4vw}
+.fq .step{min-height:70vh;display:flex;flex-direction:column;justify-content:center}
+.fq .step>div{background:var(--surface);color:var(--ink);border:2px solid var(--ink);padding:16px 18px;opacity:.35;transition:opacity .3s}
+.fq .step.on>div{opacity:1}
+.fq .fig{position:sticky;top:6vh;height:84vh;display:flex;flex-direction:column}
+@media (max-width:900px){
+ .fq{--nav:0px}
+ .fq .nav{transform:translateX(-100%);transition:transform .25s;width:260px}
+ .fq .nav.open{transform:none}
+ .fq .mbar{display:flex;position:sticky;top:0;z-index:21;background:#0f0e0c;color:#efe6d2;align-items:center;gap:10px;padding:8px 12px;font:13px 'IBM Plex Mono',monospace}
+ .fq .mbar button{background:none;border:1px solid #6d675d;color:#efe6d2;min-height:40px;padding:6px 10px}
+ .fq .scrolly{grid-template-columns:1fr}
+ .fq .scr svg{min-width:820px}
+ .fq .fig{top:52px;height:auto;z-index:2;order:-1}
+ .fq .fig .cf .scr,.fq .fig .cf .lg,.fq .fig .cf .cap{display:none}
+}
+@media (prefers-reduced-motion:reduce){.fq *{transition:none!important;animation:none!important}}

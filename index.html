@@ -103,8 +103,11 @@ h1 small{display:block;font:400 13px/1.4 'IBM Plex Mono',monospace;letter-spacin
 @keyframes breathe{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.7;transform:scale(.82)}}
 @media (prefers-reduced-motion:reduce){#swb,.pin .core{animation:none}#map .sweep{display:none}}
 </style>
+<style>.app{height:calc(100dvh - 46px)!important}</style>
+<link rel="stylesheet" href="comune/frequenze.css">
+<script src="comune/frequenze.js" defer></script>
 </head>
-<body>
+<body data-fq-root="" data-fq-foot="fixed">
 <div class="app">
 <header>
  <div class="intro"><h1>Frequenze<small>un atlante dei generi musicali · sintonizza un decennio, scegli una città</small></h1><p class="lead">Ogni genere musicale nasce in un posto e in un momento precisi. Frequenze è un atlante che li mette sulla mappa e racconta ognuno con una storia a scorrimento fatta di dati verificati e grafici interattivi. Gira la manopola su un decennio, scegli una città e sintonizzati.</p></div>
@@ -221,6 +224,5 @@ $('#grid').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;const 
 const fit=()=>$('#map').setAttribute('viewBox',innerWidth<760?'100 95 470 300':'0 40 1000 440');fit();addEventListener('resize',fit);
 setDec(1990,1);
 </script>
-<style>.app{height:calc(100dvh - 46px)!important}.fq-foot{position:fixed;left:0;right:0;bottom:0;height:46px;padding:0 28px!important;border-top-width:2px!important;font-size:13px!important;background:#0f0e0c;color:#efe6d2;font:14px/1.6 "IBM Plex Mono",ui-monospace,monospace;padding:28px 5vw 34px;border-top:3px solid #ffb347;display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;z-index:30}.fq-foot b{font-weight:600;letter-spacing:.08em;margin-right:auto}.fq-foot a{color:#efe6d2;text-decoration:none;border-bottom:1px solid #8d8574;padding:6px 0}.fq-foot a:hover,.fq-foot a:focus-visible{color:#ffb347;border-color:#ffb347}</style><footer class="fq-foot" aria-label="Frequenze"><b>FREQUENZE</b><a href="">Atlante</a><a href="fonti/">Fonti</a><a href="risorse/">Risorse</a><a href="chi-sono/">Chi sono</a></footer>
 </body>
 </html>
