@@ -7,7 +7,8 @@ Un atlante dei generi musicali: sintonizzi un decennio, scegli una città ed ent
 - `/grunge/` Rumore di fondo, il grunge di Seattle (1984–2002)
 - `/nu-metal/` Sette corde, il nu metal da Bakersfield a Meteora (1993–2003)
 - `/ska-reggae/` Riddim, ska e reggae a Kingston (1959–1984)
+- `/thrash/` Corde stoppate, il thrash metal della Bay Area (1979–1992)
 
-Parti comuni (footer, scaletta, cornice dei grafici, tooltip, helper SVG) in `/comune/`: vedi `comune/LEGGIMI.md`.
+Parti comuni (footer, scaletta, cornice dei grafici, tooltip, helper SVG) in `/comune/`: vedi `comune/LEGGIMI.md`. Le librerie esterne (d3, Observable Plot, Scrollama) sono copiate in `/comune/vendor/` con le loro licenze, così le pagine non dipendono da un CDN.
 
 Pagine statiche, nessuna build: si pubblicano con GitHub Pages dal branch principale.
