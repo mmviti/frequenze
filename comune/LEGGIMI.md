@@ -3,7 +3,7 @@
 Due file caricati da tutte le pagine del sito:
 
 - `frequenze.css`: footer comune e, per le storie che lo scelgono, i componenti della serie (scaletta, cornice dei grafici, legenda, chip, scheda, tooltip, scrollytelling, versione telefono).
-- `frequenze.js`: inserisce il footer (Atlante, Fonti, Risorse, Chi sono) ed espone l'oggetto `FQ` con gli helper per i grafici.
+- `frequenze.js`: inserisce il footer (Atlante, Fonti, Risorse, Il progetto, Chi sono) ed espone l'oggetto `FQ` con gli helper per i grafici.
 
 ## Come si usa in una nuova storia (es. `/thrash/`)
 

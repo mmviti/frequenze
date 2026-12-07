@@ -72,7 +72,7 @@ h1 small{display:block;font:400 13px/1.4 'IBM Plex Mono',monospace;letter-spacin
  .scale .lab{font-size:11px;padding:4px 2px}
 }
 
-.hbtns{display:flex;gap:8px}
+.hbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .pal-btn{color:var(--cream);background:none;border:1px solid var(--cream);padding:8px 12px;font:600 13px 'IBM Plex Mono',monospace;min-height:40px;letter-spacing:.04em}
 .pal-btn[aria-expanded=true]{background:var(--cream);color:var(--bg)}
 .pal{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;padding:28px 28px 60px;opacity:0;pointer-events:none;transition:opacity .3s}
@@ -90,6 +90,25 @@ h1 small{display:block;font:400 13px/1.4 'IBM Plex Mono',monospace;letter-spacin
 .st-card span{display:block;font-size:12px;color:var(--dim);margin-bottom:7px}
 .st-card i{font-style:normal}
 .pal .close{position:fixed;top:16px;right:20px;background:var(--bg);border:1px solid var(--dim);font:13px 'IBM Plex Mono',monospace;padding:8px 12px;min-height:40px}
+.hbtns>*{white-space:nowrap}.card{z-index:3}
+.vt{position:absolute;top:6px;left:28px;z-index:4;display:inline-flex;align-items:center;gap:10px;background:var(--bg);border:0;padding:6px 10px 6px 0;font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);min-height:40px;cursor:pointer}
+.vt i{position:relative;width:44px;height:22px;border-radius:11px;border:1px solid var(--dim);flex:none;transition:border-color .2s}
+.vt i::after{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber);transition:transform .25s}
+.vt[aria-checked=true] i::after{transform:translateX(22px)}
+.vt span:first-child{color:var(--cream)}.vt[aria-checked=true] span:first-child{color:var(--dim)}.vt[aria-checked=true] span:last-child{color:var(--cream)}
+.vt:hover i,.vt:focus-visible i{border-color:var(--amber)}.vt:focus-visible{outline:1px solid var(--amber);outline-offset:2px}
+.tl{display:none;position:absolute;inset:48px 0 0;overflow:auto;padding:4px 28px 24px}.app.tlv .tl{display:block}.app.tlv #map,.app.tlv .hint,.app.tlv .static{display:none}.app.tlv .dial{display:none}
+.tl-in{position:relative}
+.tl-row{display:grid;grid-template-columns:220px 1fr;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:0;text-align:left;font-family:'IBM Plex Mono',monospace;min-height:40px;transition:opacity .15s}
+.tl-row:hover .tl-n b,.tl-row:focus-visible .tl-n b{color:var(--amber)}.tl-row:focus-visible{outline:1px solid var(--amber)}.tl-row.dim{opacity:.25}
+.tl-n{padding:5px 12px 5px 0}.tl-n b{display:block;font:800 18px/1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:var(--c,var(--cream))}.tl-n span{display:block;font-size:11px;color:var(--dim);margin-top:3px}.tl-n em{font-style:normal}.tl-n u{text-decoration:none;white-space:nowrap}
+.tl-t{position:relative;align-self:stretch;min-height:40px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 12.5%)}
+.tl-b{position:absolute;top:50%;height:14px;margin-top:-7px;min-width:4px}
+.tl-b.live{background:var(--c)}.tl-b.wip{border:1px solid #9fb7d9;background:repeating-linear-gradient(135deg,rgba(159,183,217,.45) 0 3px,transparent 3px 7px)}.tl-b.todo{border:1px solid var(--dim)}
+.tl-ax{display:grid;grid-template-columns:220px 1fr;position:sticky;top:-4px;background:var(--bg);z-index:2;border-bottom:1px solid var(--dim)}.tl-ax div{position:relative;height:30px}.tl-ax i{position:absolute;bottom:6px;font:800 20px/1 'Big Shoulders Display',sans-serif;font-style:normal;color:var(--amber);transform:translateX(-1px)}
+.tl-cur{position:absolute;top:0;bottom:0;width:1px;background:var(--amber);pointer-events:none;opacity:0;z-index:1}.tl-cur b{position:sticky;top:34px;display:inline-block;margin-left:5px;font:600 12px 'IBM Plex Mono',monospace;color:var(--bg);background:var(--amber);padding:1px 5px}.tl.cur .tl-cur{opacity:1}
+.tl-note{font:12px 'IBM Plex Mono',monospace;color:var(--dim);margin:12px 0 0}
+@media (max-width:640px){.vt{left:16px}.tl{padding:4px 16px 24px}.tl-row,.tl-ax{grid-template-columns:118px 1fr}.tl-n b{font-size:15px}.tl-ax i{font-size:15px}.tl-ax i:nth-child(even){display:none}.tl-n em{display:none}.tl-n u{display:block}}
 @media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.grid{grid-template-columns:1fr}.pal{padding:20px 16px 50px}}
 @media (prefers-reduced-motion:reduce){.pin .ring{animation:none;opacity:.5}.needle{transition:none}}
@@ -111,7 +130,7 @@ h1 small{display:block;font:400 13px/1.4 'IBM Plex Mono',monospace;letter-spacin
 <div class="app">
 <header>
  <div class="intro"><h1>Frequenze<small>un atlante dei generi musicali · sintonizza un decennio, scegli una città</small></h1><p class="lead">Ogni genere musicale nasce in un posto e in un momento precisi. Frequenze è un atlante che li mette sulla mappa e racconta ognuno con una storia a scorrimento fatta di dati verificati e grafici interattivi. Gira la manopola su un decennio, scegli una città e sintonizzati.</p></div>
- <div class="hbtns"><a class="pal-btn" href="risorse/" style="text-decoration:none;display:inline-flex;align-items:center">Risorse</a><a class="pal-btn" id="about" href="chi-sono/" style="text-decoration:none;display:inline-flex;align-items:center">Chi sono</a><button class="pal-btn" id="palb" aria-expanded="false" aria-controls="pal">Palinsesto</button><button class="snd" id="snd" aria-pressed="false">♪ fruscio spento</button></div>
+ <div class="hbtns"><button class="pal-btn" id="palb" aria-expanded="false" aria-controls="pal">Palinsesto</button><a class="pal-btn" href="risorse/" style="text-decoration:none;display:inline-flex;align-items:center">Risorse</a><a class="pal-btn" href="il-progetto/" style="text-decoration:none;display:inline-flex;align-items:center">Il progetto</a><a class="pal-btn" id="about" href="chi-sono/" style="text-decoration:none;display:inline-flex;align-items:center">Chi sono</a><button class="snd" id="snd" aria-pressed="false">♪ fruscio spento</button></div>
 </header>
 <div class="stage">
  <svg id="map" viewBox="0 40 1000 440" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mappa del mondo con le città dove sono nati i generi musicali">
@@ -120,6 +139,8 @@ h1 small{display:block;font:400 13px/1.4 'IBM Plex Mono',monospace;letter-spacin
   <g id="pins"></g>
  </svg>
  <div class="static" id="static"></div>
+ <button class="vt" id="vt" role="switch" aria-checked="false" aria-label="Vista linea del tempo"><span>Mappa</span><i aria-hidden="true"></i><span>Linea del tempo</span></button>
+ <div class="tl" id="tl"></div>
  <div class="card" id="card" role="dialog" aria-live="polite"></div>
  <p class="hint" id="hint">Gira la manopola per cambiare decennio: si accendono le città dove nasce un genere. Tocca una città per entrare nella sua storia.</p>
 </div>
@@ -143,29 +164,29 @@ const P={"Memphis":[269.4,188.9],"Liverpool":[493,132.2],"SanFrancisco":[189.7,1
 const DEC=[1950,1960,1970,1980,1990,2000];
 /* status: live = storia pubblicata, wip = in lavorazione, todo = da raccontare */
 const G=[
- {id:'grunge',city:'Seattle',at:'Seattle',dec:[1980,1990],name:'Grunge',c:'#d9603f',st:'live',title:'Rumore di fondo',url:'grunge/',txt:'Sei band, 45 musicisti, una città sotto la pioggia: Nirvana, Pearl Jam, Soundgarden, Alice in Chains, Mudhoney e Mother Love Bone, dal 1984 al 2002.'},
- {id:'merseybeat',city:'Liverpool',at:'Liverpool',dec:[1960],name:'Merseybeat',c:'#e3c34a',st:'live',title:'Quattro giri',url:'https://mmviti.github.io/quattrogiri/',txt:'La storia dei Beatles raccontata con i dati.'},
- {id:'numetal',city:'Bakersfield',at:'Bakersfield',dec:[1990,2000],name:'Nu metal',c:'#9fb7d9',st:'live',title:'Sette corde',url:'nu-metal/',txt:'Il nu metal dal 1993 al 2003: Korn, Deftones, Limp Bizkit, System of a Down, Slipknot e Linkin Park, da Bakersfield a Meteora, in 12 tracce.'},
- {id:'rnr',city:'Memphis',at:'Memphis',dec:[1950],name:'Rock and roll',st:'todo'},
- {id:'bossa',city:'Rio de Janeiro',at:'RioDeJaneiro',dec:[1950,1960],name:'Bossa nova',st:'todo'},
- {id:'rnbuk',city:'Londra',at:'London',dec:[1960],name:'British R&B',st:'todo'},
- {id:'psych',city:'San Francisco',at:'SanFrancisco',dec:[1960],name:'Rock psichedelico',st:'todo'},
- {id:'ska',city:'Kingston',at:'Kingston',dec:[1960,1970,1980],name:'Ska e reggae',c:'#ffc20e',st:'live',title:'Riddim',url:'ska-reggae/',txt:'Ska, rocksteady e reggae a Kingston dal 1959 al 1984: Skatalites, Wailers, Maytals, Desmond Dekker, Jimmy Cliff, Lee Perry e Burning Spear, in 12 tracce.'},
- {id:'punkny',city:'New York',at:'NewYork',dec:[1970],name:'Punk',c:'#e5007e',st:'live',title:'Fuori registro',url:'punk/',txt:'Il punk tra New York e Londra, 1974–1979: Ramones, Television, Patti Smith, Sex Pistols e Clash, dal CBGB al 100 Club, in 11 tracce.'},
- {id:'hiphop',city:'New York',at:'NewYork',dec:[1970,1980],name:'Hip hop',st:'todo'},
- {id:'punkuk',city:'Londra',at:'London',dec:[1970],name:'Punk',c:'#e5007e',st:'live',title:'Fuori registro',url:'punk/',txt:'Il punk tra New York e Londra, 1974–1979: Ramones, Television, Patti Smith, Sex Pistols e Clash, dal CBGB al 100 Club, in 11 tracce.'},
- {id:'afro',city:'Lagos',at:'Lagos',dec:[1970],name:'Afrobeat',st:'todo'},
- {id:'kraut',city:'Düsseldorf',at:'Dusseldorf',dec:[1970],name:'Elettronica tedesca',st:'todo'},
- {id:'techno',city:'Detroit',at:'Detroit',dec:[1980],name:'Techno',st:'todo'},
- {id:'house',city:'Chicago',at:'Chicago',dec:[1980],name:'House',st:'todo'},
- {id:'thrash',city:'Bay Area',at:'BayArea',dec:[1980],name:'Thrash metal',c:'#ff2a1a',st:'live',title:'Corde stoppate',url:'thrash/',txt:'Il thrash metal della Bay Area dal 1979 al 1992: Metallica, Exodus, Testament, Death Angel, Possessed e Vio-lence, con Megadeth e Slayer da Los Angeles, in 12 tracce.'},
- {id:'madchester',city:'Manchester',at:'Manchester',dec:[1980,1990],name:'Madchester',st:'todo'},
- {id:'gangsta',city:'Los Angeles',at:'LosAngeles',dec:[1980,1990],name:'Hip hop West Coast',st:'todo'},
- {id:'triphop',city:'Bristol',at:'Bristol',dec:[1990],name:'Trip hop',st:'todo'},
- {id:'blackmetal',city:'Oslo',at:'Oslo',dec:[1990],name:'Black metal',st:'todo'},
- {id:'berlin',city:'Berlino',at:'Berlin',dec:[1990],name:'Techno berlinese',st:'todo'},
- {id:'trap',city:'Atlanta',at:'Atlanta',dec:[2000],name:'Trap',st:'todo'},
- {id:'grime',city:'Londra',at:'London',dec:[2000],name:'Grime',st:'todo'}];
+ {id:'grunge',city:'Seattle',at:'Seattle',dec:[1980,1990],name:'Grunge',c:'#d9603f',st:'live',title:'Rumore di fondo',url:'grunge/',txt:'Sei band, 45 musicisti, una città sotto la pioggia: Nirvana, Pearl Jam, Soundgarden, Alice in Chains, Mudhoney e Mother Love Bone, dal 1984 al 2002.',y:[1984,2002]},
+ {id:'merseybeat',city:'Liverpool',at:'Liverpool',dec:[1960],name:'Merseybeat',c:'#e3c34a',st:'live',title:'Quattro giri',url:'https://mmviti.github.io/quattrogiri/',txt:'La storia dei Beatles raccontata con i dati.',y:[1960,1970]},
+ {id:'numetal',city:'Bakersfield',at:'Bakersfield',dec:[1990,2000],name:'Nu metal',c:'#9fb7d9',st:'live',title:'Sette corde',url:'nu-metal/',txt:'Il nu metal dal 1993 al 2003: Korn, Deftones, Limp Bizkit, System of a Down, Slipknot e Linkin Park, da Bakersfield a Meteora, in 12 tracce.',y:[1993,2003]},
+ {id:'rnr',city:'Memphis',at:'Memphis',dec:[1950],name:'Rock and roll',st:'wip',y:[1951,1963]},
+ {id:'bossa',city:'Rio de Janeiro',at:'RioDeJaneiro',dec:[1950,1960],name:'Bossa nova',st:'wip',y:[1956,1967]},
+ {id:'rnbuk',city:'Londra',at:'London',dec:[1960],name:'British R&B',st:'todo',y:[1962,1967]},
+ {id:'psych',city:'San Francisco',at:'SanFrancisco',dec:[1960],name:'Rock psichedelico',st:'wip',y:[1965,1971]},
+ {id:'ska',city:'Kingston',at:'Kingston',dec:[1960,1970,1980],name:'Ska e reggae',c:'#ffc20e',st:'live',title:'Riddim',url:'ska-reggae/',txt:'Ska, rocksteady e reggae a Kingston dal 1959 al 1984: Skatalites, Wailers, Maytals, Desmond Dekker, Jimmy Cliff, Lee Perry e Burning Spear, in 12 tracce.',y:[1959,1984]},
+ {id:'punkny',city:'New York',at:'NewYork',dec:[1970],name:'Punk',c:'#e5007e',st:'live',title:'Fuori registro',url:'punk/',txt:'Il punk tra New York e Londra, 1974–1979: Ramones, Television, Patti Smith, Sex Pistols e Clash, dal CBGB al 100 Club, in 11 tracce.',y:[1974,1979]},
+ {id:'hiphop',city:'New York',at:'NewYork',dec:[1970,1980],name:'Hip hop',st:'wip',y:[1973,1990]},
+ {id:'punkuk',city:'Londra',at:'London',dec:[1970],name:'Punk',c:'#e5007e',st:'live',title:'Fuori registro',url:'punk/',txt:'Il punk tra New York e Londra, 1974–1979: Ramones, Television, Patti Smith, Sex Pistols e Clash, dal CBGB al 100 Club, in 11 tracce.',y:[1974,1979]},
+ {id:'afro',city:'Lagos',at:'Lagos',dec:[1970],name:'Afrobeat',st:'wip',y:[1965,1997]},
+ {id:'kraut',city:'Düsseldorf',at:'Dusseldorf',dec:[1970],name:'Elettronica tedesca',st:'todo',y:[1968,1981]},
+ {id:'techno',city:'Detroit',at:'Detroit',dec:[1980],name:'Techno',st:'todo',y:[1977,1992]},
+ {id:'house',city:'Chicago',at:'Chicago',dec:[1980],name:'House',st:'wip',y:[1977,1992]},
+ {id:'thrash',city:'Bay Area',at:'BayArea',dec:[1980],name:'Thrash metal',c:'#ff2a1a',st:'live',title:'Corde stoppate',url:'thrash/',txt:'Il thrash metal della Bay Area dal 1979 al 1992: Metallica, Exodus, Testament, Death Angel, Possessed e Vio-lence, con Megadeth e Slayer da Los Angeles, in 12 tracce.',y:[1979,1992]},
+ {id:'madchester',city:'Manchester',at:'Manchester',dec:[1980,1990],name:'Madchester',st:'todo',y:[1986,1992]},
+ {id:'gangsta',city:'Los Angeles',at:'LosAngeles',dec:[1980,1990],name:'Hip hop West Coast',st:'wip',y:[1984,2000]},
+ {id:'triphop',city:'Bristol',at:'Bristol',dec:[1990],name:'Trip hop',st:'todo',y:[1982,1998]},
+ {id:'blackmetal',city:'Oslo',at:'Oslo',dec:[1990],name:'Black metal',st:'todo',y:[1987,1996]},
+ {id:'berlin',city:'Berlino',at:'Berlin',dec:[1990],name:'Techno berlinese',st:'todo',y:[1989,2024]},
+ {id:'trap',city:'Atlanta',at:'Atlanta',dec:[2000],name:'Trap',st:'wip',y:[2001,2010]},
+ {id:'grime',city:'Londra',at:'London',dec:[2000],name:'Grime',st:'todo',y:[2002,2016]}];
 /* posizione etichetta per evitare sovrapposizioni: [dx,dy,anchor] */
 const OFF={Seattle:[-10,-4,'end'],Bakersfield:[-12,2,'end'],LosAngeles:[10,16,'start'],SanFrancisco:[-10,-6,'end'],BayArea:[-10,-6,'end'],Memphis:[10,8,'start'],Chicago:[-10,-6,'end'],Detroit:[10,-8,'start'],NewYork:[10,6,'start'],Atlanta:[10,10,'start'],Kingston:[10,6,'start'],RioDeJaneiro:[10,6,'start'],Liverpool:[-10,-6,'end'],Manchester:[-10,-8,'end'],London:[-10,14,'end'],Bristol:[-10,14,'end'],Dusseldorf:[10,12,'start'],Berlin:[4,17,'middle'],Oslo:[10,-4,'start'],Lagos:[10,6,'start']};
 const ST={live:'storia online',wip:'in lavorazione',todo:'da raccontare'};
@@ -221,6 +242,22 @@ const openPal=o=>{pal.classList.toggle('on',o);pal.setAttribute('aria-hidden',!o
 palb.onclick=()=>openPal(!pal.classList.contains('on'));$('#palx').onclick=()=>openPal(false);
 addEventListener('keydown',e=>{if(e.key==='Escape')openPal(false)});
 $('#grid').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;const v=G.find(x=>x.id===b.dataset.id);openPal(false);setDec(v.dec[0]);card(v.at)};
+/* linea del tempo: vista alternativa alla mappa */
+const T0=1950,T1=2030,tx=y=>((y-T0)/(T1-T0)*100).toFixed(2)+'%';
+const TL=G.filter(v=>v.id!=='punkuk').slice().sort((a,b)=>a.y[0]-b.y[0]||a.y[1]-b.y[1]);
+const tlCity=v=>v.id==='punkny'?'New York e Londra':v.city;
+$('#tl').innerHTML='<div class="tl-in"><div class="tl-ax" aria-hidden="true"><span></span><div>'+[1950,1960,1970,1980,1990,2000,2010,2020].map(d=>'<i style="left:'+tx(d)+'">’'+String(d).slice(2)+'</i>').join('')+'</div></div><div class="tl-cur" id="tlcur"><b id="tlyr"></b></div>'+
+ TL.map(v=>{const yr=v.y[0]+'–'+v.y[1];return '<button class="tl-row" data-id="'+v.id+'" style="--c:'+(v.c||'var(--cream)')+'" aria-label="'+v.name+', '+tlCity(v)+', '+yr+', '+ST[v.st]+'"><span class="tl-n"><b>'+v.name+'</b><span>'+tlCity(v)+'<em> · </em><u>'+yr+'</u></span></span><span class="tl-t"><span class="tl-b '+v.st+'" style="left:'+tx(v.y[0])+';width:calc('+tx(v.y[1]+1)+' - '+tx(v.y[0])+')"></span></span></button>'}).join('')+
+ '</div><p class="tl-note">Passa sopra la linea del tempo per vedere quali generi suonavano nello stesso anno. Pieno: storia online · righe: in lavorazione · vuoto: da raccontare.</p>';
+const tl=$('#tl'),cur=$('#tlcur');
+tl.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const t=tl.querySelector('.tl-t').getBoundingClientRect(),inn=tl.querySelector('.tl-in').getBoundingClientRect();
+ if(e.clientX<t.left||e.clientX>t.right){tl.classList.remove('cur');tl.querySelectorAll('.tl-row').forEach(r=>r.classList.remove('dim'));return}
+ const yr=Math.floor(T0+(e.clientX-t.left)/t.width*(T1-T0));tl.classList.add('cur');cur.style.left=(e.clientX-inn.left)+'px';$('#tlyr').textContent=yr;
+ tl.querySelectorAll('.tl-row').forEach(r=>{const v=G.find(x=>x.id===r.dataset.id);r.classList.toggle('dim',yr<v.y[0]||yr>v.y[1])})});
+tl.addEventListener('pointerleave',()=>{tl.classList.remove('cur');tl.querySelectorAll('.tl-row').forEach(r=>r.classList.remove('dim'))});
+tl.onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;const v=G.find(x=>x.id===b.dataset.id);setDec(v.dec[0]);card(v.at)};
+const app=$('.app'),view=t=>{app.classList.toggle('tlv',t);$('#vt').setAttribute('aria-checked',t);$('#card').classList.remove('on');sel=null;pins()};
+$('#vt').onclick=()=>view(!app.classList.contains('tlv'));
 const fit=()=>$('#map').setAttribute('viewBox',innerWidth<760?'100 95 470 300':'0 40 1000 440');fit();addEventListener('resize',fit);
 setDec(1990,1);
 </script>
