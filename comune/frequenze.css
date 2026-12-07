@@ -64,3 +64,4 @@
  .fq .fig .cf .scr,.fq .fig .cf .lg,.fq .fig .cf .cap{display:none}
 }
 @media (prefers-reduced-motion:reduce){.fq *{transition:none!important;animation:none!important}}
+@media (max-width:600px){.fq-foot.fixed{flex-wrap:nowrap;overflow-x:auto;gap:18px;padding:0 16px}.fq-foot.fixed b{display:none}.fq-foot.fixed a{white-space:nowrap}}

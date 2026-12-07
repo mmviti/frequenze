@@ -90,8 +90,14 @@ h1 small{display:block;font:400 13px/1.4 'IBM Plex Mono',monospace;letter-spacin
 .st-card span{display:block;font-size:12px;color:var(--dim);margin-bottom:7px}
 .st-card i{font-style:normal}
 .pal .close{position:fixed;top:16px;right:20px;background:var(--bg);border:1px solid var(--dim);font:13px 'IBM Plex Mono',monospace;padding:8px 12px;min-height:40px}
-.vsw{display:inline-flex}.hbtns>*{white-space:nowrap}.card{z-index:3}.vsw button{background:none;border:1px solid var(--cream);color:var(--cream);font:600 13px 'IBM Plex Mono',monospace;letter-spacing:.04em;padding:8px 12px;min-height:40px}.vsw button+button{border-left:0}.vsw button[aria-pressed=true]{background:var(--cream);color:var(--bg)}
-.tl{display:none;position:absolute;inset:0;overflow:auto;padding:4px 28px 24px}.app.tlv .tl{display:block}.app.tlv #map,.app.tlv .hint,.app.tlv .static{display:none}.app.tlv .dial{display:none}
+.hbtns>*{white-space:nowrap}.card{z-index:3}
+.vt{position:absolute;top:6px;left:28px;z-index:4;display:inline-flex;align-items:center;gap:10px;background:var(--bg);border:0;padding:6px 10px 6px 0;font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);min-height:40px;cursor:pointer}
+.vt i{position:relative;width:44px;height:22px;border-radius:11px;border:1px solid var(--dim);flex:none;transition:border-color .2s}
+.vt i::after{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber);transition:transform .25s}
+.vt[aria-checked=true] i::after{transform:translateX(22px)}
+.vt span:first-child{color:var(--cream)}.vt[aria-checked=true] span:first-child{color:var(--dim)}.vt[aria-checked=true] span:last-child{color:var(--cream)}
+.vt:hover i,.vt:focus-visible i{border-color:var(--amber)}.vt:focus-visible{outline:1px solid var(--amber);outline-offset:2px}
+.tl{display:none;position:absolute;inset:48px 0 0;overflow:auto;padding:4px 28px 24px}.app.tlv .tl{display:block}.app.tlv #map,.app.tlv .hint,.app.tlv .static{display:none}.app.tlv .dial{display:none}
 .tl-in{position:relative}
 .tl-row{display:grid;grid-template-columns:220px 1fr;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:0;text-align:left;font-family:'IBM Plex Mono',monospace;min-height:40px;transition:opacity .15s}
 .tl-row:hover .tl-n b,.tl-row:focus-visible .tl-n b{color:var(--amber)}.tl-row:focus-visible{outline:1px solid var(--amber)}.tl-row.dim{opacity:.25}
@@ -102,7 +108,7 @@ h1 small{display:block;font:400 13px/1.4 'IBM Plex Mono',monospace;letter-spacin
 .tl-ax{display:grid;grid-template-columns:220px 1fr;position:sticky;top:-4px;background:var(--bg);z-index:2;border-bottom:1px solid var(--dim)}.tl-ax div{position:relative;height:30px}.tl-ax i{position:absolute;bottom:6px;font:800 20px/1 'Big Shoulders Display',sans-serif;font-style:normal;color:var(--amber);transform:translateX(-1px)}
 .tl-cur{position:absolute;top:0;bottom:0;width:1px;background:var(--amber);pointer-events:none;opacity:0;z-index:1}.tl-cur b{position:sticky;top:34px;display:inline-block;margin-left:5px;font:600 12px 'IBM Plex Mono',monospace;color:var(--bg);background:var(--amber);padding:1px 5px}.tl.cur .tl-cur{opacity:1}
 .tl-note{font:12px 'IBM Plex Mono',monospace;color:var(--dim);margin:12px 0 0}
-@media (max-width:640px){.tl{padding:4px 16px 24px}.tl-row,.tl-ax{grid-template-columns:118px 1fr}.tl-n b{font-size:15px}.tl-ax i{font-size:15px}.tl-ax i:nth-child(even){display:none}.tl-n em{display:none}.tl-n u{display:block}}
+@media (max-width:640px){.vt{left:16px}.tl{padding:4px 16px 24px}.tl-row,.tl-ax{grid-template-columns:118px 1fr}.tl-n b{font-size:15px}.tl-ax i{font-size:15px}.tl-ax i:nth-child(even){display:none}.tl-n em{display:none}.tl-n u{display:block}}
 @media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.grid{grid-template-columns:1fr}.pal{padding:20px 16px 50px}}
 @media (prefers-reduced-motion:reduce){.pin .ring{animation:none;opacity:.5}.needle{transition:none}}
@@ -124,7 +130,7 @@ h1 small{display:block;font:400 13px/1.4 'IBM Plex Mono',monospace;letter-spacin
 <div class="app">
 <header>
  <div class="intro"><h1>Frequenze<small>un atlante dei generi musicali · sintonizza un decennio, scegli una città</small></h1><p class="lead">Ogni genere musicale nasce in un posto e in un momento precisi. Frequenze è un atlante che li mette sulla mappa e racconta ognuno con una storia a scorrimento fatta di dati verificati e grafici interattivi. Gira la manopola su un decennio, scegli una città e sintonizzati.</p></div>
- <div class="hbtns"><span class="vsw" role="group" aria-label="Vista"><button id="vmap" aria-pressed="true">Mappa</button><button id="vtl" aria-pressed="false">Linea del tempo</button></span><a class="pal-btn" href="risorse/" style="text-decoration:none;display:inline-flex;align-items:center">Risorse</a><a class="pal-btn" id="about" href="chi-sono/" style="text-decoration:none;display:inline-flex;align-items:center">Chi sono</a><button class="pal-btn" id="palb" aria-expanded="false" aria-controls="pal">Palinsesto</button><button class="snd" id="snd" aria-pressed="false">♪ fruscio spento</button></div>
+ <div class="hbtns"><button class="pal-btn" id="palb" aria-expanded="false" aria-controls="pal">Palinsesto</button><a class="pal-btn" href="risorse/" style="text-decoration:none;display:inline-flex;align-items:center">Risorse</a><a class="pal-btn" href="il-progetto/" style="text-decoration:none;display:inline-flex;align-items:center">Il progetto</a><a class="pal-btn" id="about" href="chi-sono/" style="text-decoration:none;display:inline-flex;align-items:center">Chi sono</a><button class="snd" id="snd" aria-pressed="false">♪ fruscio spento</button></div>
 </header>
 <div class="stage">
  <svg id="map" viewBox="0 40 1000 440" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mappa del mondo con le città dove sono nati i generi musicali">
@@ -133,6 +139,7 @@ h1 small{display:block;font:400 13px/1.4 'IBM Plex Mono',monospace;letter-spacin
   <g id="pins"></g>
  </svg>
  <div class="static" id="static"></div>
+ <button class="vt" id="vt" role="switch" aria-checked="false" aria-label="Vista linea del tempo"><span>Mappa</span><i aria-hidden="true"></i><span>Linea del tempo</span></button>
  <div class="tl" id="tl"></div>
  <div class="card" id="card" role="dialog" aria-live="polite"></div>
  <p class="hint" id="hint">Gira la manopola per cambiare decennio: si accendono le città dove nasce un genere. Tocca una città per entrare nella sua storia.</p>
@@ -249,8 +256,8 @@ tl.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const t=
  tl.querySelectorAll('.tl-row').forEach(r=>{const v=G.find(x=>x.id===r.dataset.id);r.classList.toggle('dim',yr<v.y[0]||yr>v.y[1])})});
 tl.addEventListener('pointerleave',()=>{tl.classList.remove('cur');tl.querySelectorAll('.tl-row').forEach(r=>r.classList.remove('dim'))});
 tl.onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;const v=G.find(x=>x.id===b.dataset.id);setDec(v.dec[0]);card(v.at)};
-const app=$('.app'),view=t=>{app.classList.toggle('tlv',t);$('#vtl').setAttribute('aria-pressed',t);$('#vmap').setAttribute('aria-pressed',!t);$('#card').classList.remove('on');sel=null;pins()};
-$('#vmap').onclick=()=>view(false);$('#vtl').onclick=()=>view(true);
+const app=$('.app'),view=t=>{app.classList.toggle('tlv',t);$('#vt').setAttribute('aria-checked',t);$('#card').classList.remove('on');sel=null;pins()};
+$('#vt').onclick=()=>view(!app.classList.contains('tlv'));
 const fit=()=>$('#map').setAttribute('viewBox',innerWidth<760?'100 95 470 300':'0 40 1000 440');fit();addEventListener('resize',fit);
 setDec(1990,1);
 </script>
