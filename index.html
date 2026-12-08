@@ -130,6 +130,7 @@ h1 small{display:block;font:400 13px/1.4 'IBM Plex Mono',monospace;letter-spacin
 @keyframes breathe{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.7;transform:scale(.82)}}
 @media (prefers-reduced-motion:reduce){#swb,.pin .core{animation:none}#map .sweep{display:none}}
 @media (max-width:640px){:root{--px:16px}header .pal-btn{font-size:16px;padding:5px 10px 4px}}
+.logo{display:block;height:clamp(44px,6vw,84px);width:auto}
 </style>
 <style>.app{height:calc(100dvh - 46px)!important}</style>
 <link rel="stylesheet" href="https://mmviti.github.io/frequenze-design-system/base/v1/frequenze.css">
@@ -140,7 +141,7 @@ h1 small{display:block;font:400 13px/1.4 'IBM Plex Mono',monospace;letter-spacin
 <body data-fq-root="" data-fq-foot="fixed">
 <div class="app">
 <header>
- <div class="intro"><h1>Frequenze<small>un atlante dei generi musicali · sintonizza un decennio, scegli una città</small></h1><p class="lead">Ogni genere musicale nasce in un posto e in un momento precisi. Frequenze è un atlante che li mette sulla mappa e racconta ognuno con una storia a scorrimento fatta di dati verificati e grafici interattivi. Gira la manopola su un decennio, scegli una città e sintonizzati.</p></div>
+ <div class="intro"><h1><img class="logo" src="comune/logo/frequenze-logo-negativo.svg" alt="Frequenze" width="300" height="70"><small>un atlante dei generi musicali · sintonizza un decennio, scegli una città</small></h1><p class="lead">Ogni genere musicale nasce in un posto e in un momento precisi. Frequenze è un atlante che li mette sulla mappa e racconta ognuno con una storia a scorrimento fatta di dati verificati e grafici interattivi. Gira la manopola su un decennio, scegli una città e sintonizzati.</p></div>
  <div class="hbtns"><button class="pal-btn" id="palb" aria-expanded="false" aria-controls="pal">Palinsesto</button><a class="pal-btn" href="risorse/" style="text-decoration:none;display:inline-flex;align-items:center">Risorse</a><a class="pal-btn" href="il-progetto/" style="text-decoration:none;display:inline-flex;align-items:center">Il progetto</a><a class="pal-btn" id="about" href="chi-sono/" style="text-decoration:none;display:inline-flex;align-items:center">Chi sono</a><button class="snd" id="snd" aria-pressed="false">♪ fruscio spento</button></div>
 </header>
 <div class="stage">
