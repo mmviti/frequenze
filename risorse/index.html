@@ -18,50 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Big+Shoulders+Display:wght@500;800&family=Unbounded:wght@800&family=IBM+Plex+Mono:wght@400;600&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0f0e0c;--panel:#171512;--cream:#efe6d2;--dim:#8d8574;--amber:#ffb347;--line:#2b2822}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--cream);font:18px/1.62 'Fraunces',Georgia,serif}
-a{color:var(--cream)}
-a:hover{color:var(--amber)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:18px 28px}
-.top nav{display:flex;gap:8px;flex-wrap:wrap}
-.back,.top nav a{font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid var(--line);padding:10px 12px}
-.top nav a[aria-current]{border-color:var(--amber);color:var(--amber)}
-.back:hover,.back:focus-visible,.top nav a:hover,.top nav a:focus-visible{border-color:var(--amber);color:var(--amber);outline:none}
-main{max-width:900px;margin:0 auto;padding:30px 28px 80px}
-h1{margin:0 0 6px;font:800 clamp(48px,7vw,96px)/.9 'Big Shoulders Display',sans-serif;text-transform:uppercase}
-.kick{font:13px 'IBM Plex Mono',monospace;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin:0 0 24px}
-p{margin:0 0 1em;max-width:62ch}
-details{border-top:1px solid var(--line)}
-details:last-of-type{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:14px 1fr auto;align-items:center;gap:16px;padding:20px 4px}
-summary::-webkit-details-marker{display:none}
-summary:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
-summary .dot{width:14px;height:14px;border-radius:50%;background:var(--c)}
-summary b{font:800 30px/1 'Big Shoulders Display',sans-serif;text-transform:uppercase;letter-spacing:.02em}
-summary small{display:block;font:12px 'IBM Plex Mono',monospace;color:var(--dim);letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
-summary::after{content:'+';font:400 28px/1 'IBM Plex Mono',monospace;color:var(--dim);grid-column:3;grid-row:1}
-details[open] summary::after{content:'–';color:var(--amber)}
-.body{padding:0 4px 28px 34px}
-.src{margin:0 0 18px;padding-left:22px;font-size:16px}
-.src li{margin:0 0 10px}
-.src li::marker{font:600 12px 'IBM Plex Mono',monospace;color:var(--dim)}
-.note{font:13px/1.55 'IBM Plex Mono',monospace;color:var(--dim);max-width:70ch}
-.go{display:inline-block;font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:1px solid var(--c,var(--amber));color:var(--c,var(--amber));padding:9px 12px;margin-top:4px}
-h3{font:600 12px 'IBM Plex Mono',monospace;color:var(--amber);letter-spacing:.12em;text-transform:uppercase;margin:24px 0 10px}
-.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
-.sw div{border:1px solid var(--line);font:12px/1.35 'IBM Plex Mono',monospace}
-.sw i{display:block;height:46px;background:var(--v)}
-.sw span{display:block;padding:7px 8px}
-.sw span em{font-style:normal;color:var(--dim);display:block}
-.ty{display:grid;gap:10px}
-.ty div{border-left:2px solid var(--line);padding:2px 0 2px 12px;font-size:16px}
-.ty div span{font:12px 'IBM Plex Mono',monospace;color:var(--dim);display:block}
-ul.sg{margin:0;padding-left:20px;font-size:16px}
-ul.sg li{margin:0 0 8px}
-@media (max-width:600px){.top{padding:14px 16px}main{padding:20px 16px 60px}.body{padding-left:4px}summary b{font-size:26px}}
-</style>
+<link rel="stylesheet" href="https://mmviti.github.io/frequenze-design-system/base/v1/pagine/archivio.css">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bebas+Neue&family=DM+Serif+Display&family=Source+Serif+4:opsz,wght@8..60,400&family=Newsreader:opsz,wght@6..72,400&family=DM+Sans:opsz,wght@9..40,400&family=Fraunces:opsz,wght@9..144,900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://mmviti.github.io/frequenze-design-system/base/v1/frequenze.css">
 <script src="https://mmviti.github.io/frequenze-design-system/base/v1/frequenze.js" defer></script>
@@ -84,7 +41,7 @@ ul.sg li{margin:0 0 8px}
   <h3>Un colore per band, sempre lo stesso</h3>
   <div class="sw"><div><i style="--v:#b5381f"></i><span>Nirvana<em>#b5381f</em></span></div><div><i style="--v:#5b6b3a"></i><span>Pearl Jam<em>#5b6b3a</em></span></div><div><i style="--v:#2c4a8c"></i><span>Soundgarden<em>#2c4a8c</em></span></div><div><i style="--v:#e3d14a"></i><span>Alice in Chains<em>#e3d14a</em></span></div><div><i style="--v:#6b3d7a"></i><span>Mudhoney / Sub Pop<em>#6b3d7a</em></span></div><div><i style="--v:#c08a2b"></i><span>Mother Love Bone<em>#c08a2b</em></span></div></div>
   <h3>Tipografia</h3>
-  <div class="ty"><div style="font-family:'Archivo Black',sans-serif">TITOLI A RITAGLI<span>Archivo Black + DM Serif Display + Bebas Neue mescolati</span></div><div style="font-family:'DM Serif Display',serif">Superunknown raggiunge Nevermind<span>DM Serif Display · titoli dei grafici e citazioni</span></div><div style="font-family:'Bebas Neue',sans-serif">SUB POP · 1988<span>Bebas Neue · logotipo, schede, nomi</span></div><div style="font-family:'Source Serif 4',serif">Il rumore di fondo di una città piovosa…<span>Source Serif 4 · testo</span></div><div style="font-family:'IBM Plex Mono',monospace">track 05 · 1991<span>IBM Plex Mono · dati, assi, etichette</span></div></div>
+  <div class="ty"><div class="f-archivo-black">TITOLI A RITAGLI<span>Archivo Black + DM Serif Display + Bebas Neue mescolati</span></div><div class="f-dm-serif">Superunknown raggiunge Nevermind<span>DM Serif Display · titoli dei grafici e citazioni</span></div><div class="f-bebas">SUB POP · 1988<span>Bebas Neue · logotipo, schede, nomi</span></div><div class="f-source-serif">Il rumore di fondo di una città piovosa…<span>Source Serif 4 · testo</span></div><div class="f-plex-mono">track 05 · 1991<span>IBM Plex Mono · dati, assi, etichette</span></div></div>
   <h3>Texture e segni</h3>
   <ul class="sg"><li>Grana frattale fissa su tutta la pagina e filtro «xerox» sulle illustrazioni</li><li>Retino a tre densità, usato anche per le aree senza dati</li><li>Bordi strappati, nastro adesivo, ombre dure come ritagli incollati, angoli sempre vivi</li><li>Pioggia in sottofondo che cambia intensità a ogni capitolo; flanella sbiadita dietro la Track 02</li></ul>
   <h3>Regole dei grafici</h3>
@@ -102,7 +59,7 @@ ul.sg li{margin:0 0 8px}
   <h3>Un colore per band, sempre lo stesso</h3>
   <div class="sw"><div><i style="--v:#c9b400"></i><span>Ramones<em>#c9b400</em></span></div><div><i style="--v:#0078bf"></i><span>Television<em>#0078bf</em></span></div><div><i style="--v:#ff6c2f"></i><span>Patti Smith Group<em>#ff6c2f</em></span></div><div><i style="--v:#e5007e"></i><span>Sex Pistols<em>#e5007e</em></span></div><div><i style="--v:#d7263d"></i><span>The Clash<em>#d7263d</em></span></div><div><i style="--v:#00a95c"></i><span>Buzzcocks<em>#00a95c</em></span></div><div><i style="--v:#cfc8b8"></i><span>Altre band di New York<em>#cfc8b8</em></span></div><div><i style="--v:#8a8478"></i><span>Altre band di Londra<em>#8a8478</em></span></div></div>
   <h3>Tipografia</h3>
-  <div class="ty"><div style="font-family:'Anton',sans-serif;text-transform:uppercase;font-size:26px">Fuori registro<span>Anton · titoli e numeri grandi, con la copia rosa sfalsata</span></div><div style="font-family:'Newsreader',serif">Un bar country da 350 posti al 315 di Bowery…<span>Newsreader · il racconto, come un quotidiano</span></div><div style="font-family:'IBM Plex Mono',monospace">traccia 07 · 1977<span>IBM Plex Mono · dati, assi, etichette, scaletta</span></div></div>
+  <div class="ty"><div class="f-anton">Fuori registro<span>Anton · titoli e numeri grandi, con la copia rosa sfalsata</span></div><div class="f-newsreader">Un bar country da 350 posti al 315 di Bowery…<span>Newsreader · il racconto, come un quotidiano</span></div><div class="f-plex-mono">traccia 07 · 1977<span>IBM Plex Mono · dati, assi, etichette, scaletta</span></div></div>
   <h3>Texture e segni</h3>
   <ul class="sg"><li>Titoli stampati due volte: nero (o carta) sopra, rosa o giallo sotto, spostati di qualche pixel</li><li>Retino a puntini rosa nelle sezioni scure e giallo in quelle chiare, sfumato verso il centro</li><li>Grana da carta di giornale fissa su tutta la pagina</li><li>Nastro adesivo seghettato sui grafici, passi dello scrollytelling come volantini con il bordo strappato</li><li>Illustrazioni a due lastre: amplificatori e spilla da balia, vinili, contratti timbrati, tre accordi disegnati</li><li>Titoli dei capitoli che arrivano come un timbro; audio a power chord, 180 bpm, spento di default</li></ul>
   <h3>Regole dei grafici</h3>
@@ -120,7 +77,7 @@ ul.sg li{margin:0 0 8px}
   <h3>Un colore per band, sempre lo stesso</h3>
   <div class="sw"><div><i style="--v:#3d7bff"></i><span>Korn<em>#3d7bff</em></span></div><div><i style="--v:#b48cff"></i><span>Deftones<em>#b48cff</em></span></div><div><i style="--v:#ff3b30"></i><span>Limp Bizkit<em>#ff3b30</em></span></div><div><i style="--v:#ffb000"></i><span>System of a Down<em>#ffb000</em></span></div><div><i style="--v:#ff6a00"></i><span>Slipknot<em>#ff6a00</em></span></div><div><i style="--v:#00c2b8"></i><span>Linkin Park<em>#00c2b8</em></span></div><div><i style="--v:#8b96a3"></i><span>Antenati e contorno<em>#8b96a3</em></span></div></div>
   <h3>Tipografia</h3>
-  <div class="ty"><div style="font-family:'Unbounded',sans-serif;font-weight:800;text-transform:uppercase;font-size:24px">Sette corde<span>Unbounded 800 · titoli cromati e numeri grandi</span></div><div style="font-family:'Archivo',sans-serif">Nel 1993 a Bakersfield nascono i Korn…<span>Archivo · il racconto</span></div><div style="font-family:'IBM Plex Mono',monospace">track 05 · 2000<span>IBM Plex Mono · dati, assi, etichette, scaletta</span></div></div>
+  <div class="ty"><div class="f-unbounded">Sette corde<span>Unbounded 800 · titoli cromati e numeri grandi</span></div><div class="f-archivo">Nel 1993 a Bakersfield nascono i Korn…<span>Archivo · il racconto</span></div><div class="f-plex-mono">track 05 · 2000<span>IBM Plex Mono · dati, assi, etichette, scaletta</span></div></div>
   <h3>Texture e segni</h3>
   <ul class="sg"><li>Titoli con gradiente cromato; all’ingresso due copie rossa e ciano si spezzano in fasce per un attimo</li><li>Righe di scansione leggere sulle sezioni scure e rumore di pixel fisso su tutta la pagina</li><li>Bordo cromato in cima a ogni grafico, passi dello scrollytelling con la separazione RGB ai lati</li><li>Illustrazioni disegnate nel codice: la paletta di una chitarra a sette corde spezzata dal glitch, un giradischi da DJ, l’accordatura Si-Mi-La-Re-Sol-Si-Mi</li><li>Audio: corde stoppate sul Si basso, distorte, a circa 100 bpm, spento finché non lo accendi</li></ul>
   <h3>Regole dei grafici</h3>
@@ -138,7 +95,7 @@ ul.sg li{margin:0 0 8px}
   <h3>Un colore per artista, sempre lo stesso</h3>
   <div class="sw"><div><i style="--v:#1f6f8b"></i><span>Skatalites<em>#1f6f8b</em></span></div><div><i style="--v:#c8102e"></i><span>Wailers<em>#c8102e</em></span></div><div><i style="--v:#e08a00"></i><span>Maytals<em>#e08a00</em></span></div><div><i style="--v:#6a4c93"></i><span>Desmond Dekker<em>#6a4c93</em></span></div><div><i style="--v:#2e8b57"></i><span>Jimmy Cliff<em>#2e8b57</em></span></div><div><i style="--v:#7a1f3d"></i><span>Peter Tosh<em>#7a1f3d</em></span></div><div><i style="--v:#9c5a1c"></i><span>Bunny Wailer<em>#9c5a1c</em></span></div><div><i style="--v:#3f6d2a"></i><span>Lee Perry<em>#3f6d2a</em></span></div><div><i style="--v:#a88400"></i><span>Burning Spear<em>#a88400</em></span></div><div><i style="--v:#3b3355"></i><span>Black Uhuru<em>#3b3355</em></span></div></div>
   <h3>Tipografia</h3>
-  <div class="ty"><div style="font-family:'Alfa Slab One',serif;font-size:24px">Riddim<span>Alfa Slab One · titoli in legno tipografico</span></div><div style="font-family:'Newsreader',serif">Nel dicembre 1963 i Wailers incidono Simmer Down…<span>Newsreader · il racconto</span></div><div style="font-family:'IBM Plex Mono',monospace">traccia 06 · 1977<span>IBM Plex Mono · dati, assi, etichette, scaletta</span></div></div>
+  <div class="ty"><div class="f-alfa-slab">Riddim<span>Alfa Slab One · titoli in legno tipografico</span></div><div class="f-newsreader">Nel dicembre 1963 i Wailers incidono Simmer Down…<span>Newsreader · il racconto</span></div><div class="f-plex-mono">traccia 06 · 1977<span>IBM Plex Mono · dati, assi, etichette, scaletta</span></div></div>
   <h3>Texture e segni</h3>
   <ul class="sg"><li>Titoli con doppia ombra sfalsata, retino a puntini sui fondi pieni e grana di stampa leggera</li><li>Strisce rosse, oro, verdi e nere tra un capitolo e l’altro</li><li>Illustrazione disegnata nel codice: un sound system con le casse che pulsano e i raggi dietro</li><li>Audio: un riddim in levare a 76 bpm con basso, accordi stoppati e cassa, spento finché non lo accendi</li></ul>
   <h3>Regole dei grafici</h3>
@@ -154,11 +111,11 @@ ul.sg li{margin:0 0 8px}
   <h3>Palette: i quattro colori-membro</h3>
   <div class="sw"><div><i style="--v:#c8452f"></i><span>Vermiglio · John<em>#c8452f</em></span></div><div><i style="--v:#2f5d9e"></i><span>Cobalto · Paul<em>#2f5d9e</em></span></div><div><i style="--v:#d49a2a"></i><span>Senape · George<em>#d49a2a</em></span></div><div><i style="--v:#3f7f5c"></i><span>Verde · Ringo<em>#3f7f5c</em></span></div><div><i style="--v:#15131a"></i><span>Inchiostro<em>#15131a</em></span></div><div><i style="--v:#f6f0e3"></i><span>Carta<em>#f6f0e3</em></span></div></div>
   <h3>Tipografia</h3>
-  <div class="ty"><div style="font-family:'Fraunces',serif"><b style="font-weight:900">Quattro giri</b><span>Fraunces nero e morbido · titoli, con le curve delle copertine anni ’60</span></div><div style="font-family:'Big Shoulders Display',sans-serif"><b>1957 · 292 · 55.600</b><span>Big Shoulders Display · anni e numeri</span></div><div style="font-family:'Newsreader',serif">Una festa di parrocchia a Woolton<span>Newsreader · il racconto</span></div><div style="font-family:'DM Sans',sans-serif">Etichette e dati<span>DM Sans · etichette</span></div></div>
+  <div class="ty"><div class="f-fraunces"><b class="nero">Quattro giri</b><span>Fraunces nero e morbido · titoli, con le curve delle copertine anni ’60</span></div><div class="f-big-shoulders"><b>1957 · 292 · 55.600</b><span>Big Shoulders Display · anni e numeri</span></div><div class="f-newsreader">Una festa di parrocchia a Woolton<span>Newsreader · il racconto</span></div><div class="f-dm-sans">Etichette e dati<span>DM Sans · etichette</span></div></div>
   <h3>Segni ricorrenti</h3>
   <ul class="sg"><li>L’etichetta tonda con l’anno su ogni scheda</li><li>I quattro punti colorati che indicano il gruppo</li><li>Fogli di carta dai bordi morbidi</li><li>I solchi del disco nella barra di avanzamento</li></ul>
   <h3>Illustrazione</h3>
-  <p style="font-size:16px">Acquerello su carta ruvida: velature sovrapposte, bordi che sbavano, grana visibile. Figure in controluce, slanciate e senza volto, una sola luce per tavola. Anche barre e campioni dei grafici sono stesi ad acquerello, e ogni membro ha sempre il suo colore.</p>
+  <p class="corpo-16">Acquerello su carta ruvida: velature sovrapposte, bordi che sbavano, grana visibile. Figure in controluce, slanciate e senza volto, una sola luce per tavola. Anche barre e campioni dei grafici sono stesi ad acquerello, e ogni membro ha sempre il suo colore.</p>
   <a class="go" href="https://mmviti.github.io/quattrogiri/#identita">Vedi l’identità nella storia →</a>
  </div>
 </details>
@@ -170,7 +127,7 @@ ul.sg li{margin:0 0 8px}
   <h3>Colori</h3>
   <div class="sw"><div><i style="--v:#0f0e0c"></i><span>Fondo<em>#0f0e0c</em></span></div><div><i style="--v:#171512"></i><span>Pannello<em>#171512</em></span></div><div><i style="--v:#efe6d2"></i><span>Testo<em>#efe6d2</em></span></div><div><i style="--v:#8d8574"></i><span>Didascalie<em>#8d8574</em></span></div><div><i style="--v:#ffb347"></i><span>Ambra (spot)<em>#ffb347</em></span></div><div><i style="--v:#ff5a36"></i><span>Ago<em>#ff5a36</em></span></div></div>
   <h3>Tipografia</h3>
-  <div class="ty"><div style="font-family:'Big Shoulders Display',sans-serif"><b>FREQUENZE</b><span>Big Shoulders Display · titoli</span></div><div style="font-family:'Fraunces',serif">Ogni genere ha la sua città<span>Fraunces · testo</span></div><div style="font-family:'IBM Plex Mono',monospace">ANNI ’90 · SEATTLE<span>IBM Plex Mono · etichette e quadrante</span></div></div>
+  <div class="ty"><div class="f-big-shoulders"><b>FREQUENZE</b><span>Big Shoulders Display · titoli</span></div><div class="f-fraunces">Ogni genere ha la sua città<span>Fraunces · testo</span></div><div class="f-plex-mono">ANNI ’90 · SEATTLE<span>IBM Plex Mono · etichette e quadrante</span></div></div>
   <h3>Componenti condivisi</h3>
   <ul class="sg"><li>Cornice dei grafici: titolo-scoperta, sottotitolo, legenda, fonte</li><li>Tooltip e schede informative</li><li>Pulsante «← Atlante» in ogni storia</li><li>Manopola dei decenni e scheda della stazione</li></ul>
  </div>
