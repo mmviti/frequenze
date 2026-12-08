@@ -20,180 +20,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=IBM+Plex+Mono:wght@400;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
-<style>
-/* VOICE: storia con i dati, calda e ritmata, mai folkloristica.
-   IDEA: un cartellone da dance di Kingston stampato in legno tipografico; ogni capitolo è una traccia.
-   COLOUR: carta crema #f1e8d2, nero #17130f, sezioni a colori pieni da cartellone (oro, verde, rosso, arancio, blu, viola) con fogli crema per i grafici.
-   TYPE: titoli Alfa Slab One, testo Newsreader, dati IBM Plex Mono (filo comune di Frequenze). */
-:root{color-scheme:light;--ink:#17130f;--paper:#f1e8d2;--surface:#fbf6e8;--grey:#5e5547;--hair:#d3c7ab;--pink:#c8102e;--yellow:#f2b705;--note:#fff27a;--nav:178px;
---skatalites:#1f6f8b;--wailers:#c8102e;--maytals:#e08a00;--dekker:#6a4c93;--cliff:#2e8b57;--tosh:#7a1f3d;--bunny:#9c5a1c;--perry:#3f6d2a;--buster:#0f4c81;--millie:#d64f8a;--spear:#a88400;--culture:#5c6b2f;--uhuru:#3b3355;--other:#8a8070}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 'Newsreader',Georgia,serif;overflow-x:clip}
-.mono,.nav,.tk,.cap,.note,.chip,.step small,.hint,.sub2,button,select,.lg,.tip,.kv{font-family:'IBM Plex Mono',ui-monospace,monospace}
-button,select{font-size:14px;cursor:pointer}
-a{color:inherit}
-main{margin-left:var(--nav)}
-h1,h2,h3{font-family:'Alfa Slab One',Rockwell,serif;font-weight:400;letter-spacing:.01em;line-height:1.02}
-/* scaletta */
-.nav{position:fixed;inset:0 auto 0 0;width:var(--nav);background:var(--ink);color:var(--paper);padding:18px 12px;z-index:20;display:flex;flex-direction:column;gap:2px;font-size:13px;overflow:auto}
-.nav .back{color:var(--paper);text-decoration:none;border:1px solid #6d675d;padding:8px 10px;margin-bottom:14px;display:block;min-height:40px}
-.nav .back:hover{background:#2a2623}
-.nav b{font:400 22px/1.05 'Alfa Slab One',serif;margin-bottom:12px;color:var(--paper);letter-spacing:.02em}
-.nav a.t{color:#c8c1b2;text-decoration:none;padding:6px 4px;display:grid;grid-template-columns:2.2em 1fr;line-height:1.25}
-.nav a.t.on{color:#fff;box-shadow:inset 3px 0 0 var(--pink);background:#221f1c}
-.nav a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
-.nav .snd{margin-top:auto;background:none;border:1px dashed #6d675d;color:var(--paper);padding:10px;min-height:44px;text-align:left}
-.mbar{display:none}
-/* segnaposto */
-.ph{position:relative;border:2px dashed currentColor;min-height:280px;display:grid;place-items:center;text-align:center;padding:16px;color:var(--grey);background:linear-gradient(to top right,transparent calc(50% - 1px),currentColor 50%,transparent calc(50% + 1px)),linear-gradient(to top left,transparent calc(50% - 1px),currentColor 50%,transparent calc(50% + 1px))}
-.ph span{background:var(--bg,var(--paper));color:var(--ink);padding:6px 10px;font:13px/1.4 'IBM Plex Mono',monospace;max-width:32ch}
-.note{background:var(--note);color:var(--ink);font-size:13px;line-height:1.45;padding:12px 14px;max-width:380px;transform:rotate(-1deg);box-shadow:0 6px 14px -8px rgba(0,0,0,.5);margin:14px 0}
-.note::before{content:'NOTA WIREFRAME · ';font-weight:600}
-/* intro */
-.intro{min-height:100vh;background:var(--ink);color:var(--paper);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4vw;align-items:center;padding:8vh 5vw}
-.intro h1{font-size:clamp(56px,9vw,140px);margin:0 0 12px;position:relative;text-transform:uppercase}
-.intro h1 .mis{position:absolute;inset:0;color:var(--pink);transform:translate(5px,3px);mix-blend-mode:screen;opacity:.85;pointer-events:none}
-.intro .sub{font-size:clamp(20px,2.2vw,28px);line-height:1.3;margin:0 0 18px;color:#e3dccb;max-width:30ch}
-.intro .ph{--bg:var(--ink);min-height:60vh}.intro .ph span{color:var(--paper)}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
-.kpi{border-top:2px solid var(--paper);padding-top:8px}
-.kpi b{font:400 clamp(28px,3.2vw,42px)/1 'Alfa Slab One',serif;display:block}
-.kpi span{display:block;font:12px/1.4 'IBM Plex Mono',monospace;color:#cfc8b8}
-.hint{font-size:13px;color:#cfc8b8}
-/* capitoli */
-.ch{padding:clamp(48px,8vw,110px) 5vw;border-top:3px solid var(--ink);position:relative}
-.ch.dk{background:var(--ink);color:var(--paper)}
-.ch.dk .ph span{--bg:var(--ink);color:var(--paper)}
-.ch.dk .ph{color:#9c9586}
-.tk{font-size:13px;letter-spacing:.08em;color:var(--grey);margin:0 0 6px;text-transform:uppercase}
-.dk .tk{color:#bdb5a5}
-.chh{max-width:800px;margin-bottom:28px}
-.chh h2{font-size:clamp(40px,5.4vw,72px);margin:0 0 10px;text-transform:uppercase}
-.kick{font-size:clamp(20px,2vw,25px);line-height:1.3;margin:0 0 14px;max-width:44ch;font-weight:600}
-.lede{max-width:64ch;margin:0 0 .8em}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;align-items:start}
-/* cornice dei grafici */
-.cf{background:var(--surface);color:var(--ink);border:2px solid var(--ink);padding:18px 18px 12px;margin:22px 0;box-shadow:6px 6px 0 var(--ink)}
-.dk .cf{box-shadow:6px 6px 0 #4a453e}
-.cf h3{font-size:clamp(22px,2.4vw,30px);margin:0 0 4px}
-.sub2{font-size:12.5px;color:var(--grey);margin:0 0 10px}
-.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--grey);margin:0 0 8px}
-.lg i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px;border:1px solid var(--ink)}
-.lg i.dash{border:0;border-top:2px dashed var(--grey);height:0;width:18px;vertical-align:3px}
-.ctrl{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;align-items:center}
-.chip{border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:7px 10px;min-height:38px;font-size:13px}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--surface)}
-select{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);padding:7px 8px;min-height:38px}
-.scr{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.scr svg{display:block;width:100%;height:auto}
-.cap{font-size:12px;color:var(--grey);margin:8px 0 0;line-height:1.5}
-.cap a{color:var(--grey)}
-svg text{font-family:'IBM Plex Mono',monospace;font-size:11px;fill:var(--ink)}
-svg .halo{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
-svg .ax text{fill:var(--grey)}
-svg .ax line,svg .grid line{stroke:var(--hair)}
-svg .hit{cursor:pointer}
-svg .dim{opacity:.18}
-.tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--paper);font-size:12px;line-height:1.45;padding:8px 10px;max-width:280px;opacity:0;transition:opacity .12s}
-.tip b{color:#fff}
-.card{border:2px solid var(--ink);background:var(--paper);padding:10px 12px;font:13px/1.5 'IBM Plex Mono',monospace;margin-top:10px;min-height:48px}
-/* scrollytelling */
-.scrolly{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4vw}
-.steps{padding-bottom:30vh}
-.step{min-height:70vh;display:flex;flex-direction:column;justify-content:center}
-.step>div{background:var(--surface);color:var(--ink);border:2px solid var(--ink);padding:16px 18px;opacity:.35;transition:opacity .3s,transform .3s;box-shadow:5px 5px 0 var(--ink)}
-.step.on>div{opacity:1;transform:rotate(-.6deg)}
-.step small{display:block;font-size:12px;color:var(--grey);margin-bottom:4px}
-.step p{margin:0}
-.fig{position:sticky;top:6vh;height:84vh;display:flex;flex-direction:column}
-.fig .cf{flex:1;display:flex;flex-direction:column;margin:0}
-.fig .scr{flex:1;display:flex;align-items:center}
-/* fonti */
-.src{columns:2;column-gap:4vw;font-size:14px}
-.src li{break-inside:avoid;margin-bottom:6px}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (max-width:900px){
- :root{--nav:0px}
- .nav{transform:translateX(-100%);transition:transform .25s;width:260px}
- .nav.open{transform:none}
- .mbar{display:flex;position:sticky;top:0;z-index:21;background:var(--ink);color:var(--paper);align-items:center;gap:10px;padding:8px 12px;font:13px 'IBM Plex Mono',monospace}
- .mbar button{background:none;border:1px solid #6d675d;color:var(--paper);min-height:40px;padding:6px 10px}
- .intro,.cols,.scrolly{grid-template-columns:1fr}
- .intro .ph{min-height:36vh}
- .scr svg{min-width:820px}
- .fig{top:52px;height:auto;z-index:2;order:-1}
- .fig .cf .scr,.fig .cf .lg,.fig .cf .cap{display:none}
- .fig .cf{padding:10px 12px;box-shadow:none}
- .scrolly .figbody{display:block}
- .src{columns:1}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-.intro h1{font-size:clamp(52px,8vw,124px)}
-.chh h2{font-size:clamp(34px,4.6vw,62px)}
-.stripe{height:10px;background:repeating-linear-gradient(90deg,var(--ink) 0 40px,var(--yellow) 40px 80px,var(--pink) 80px 120px);margin:18px 0}
-.legend-wk{font-size:12px}
-.pill{display:inline-block;border:1.5px solid var(--ink);padding:1px 7px;font:12px 'IBM Plex Mono',monospace;margin:2px 4px 2px 0;background:var(--surface);color:var(--ink)}
-table.mini{border-collapse:collapse;font:13px/1.45 'IBM Plex Mono',monospace;width:100%}
-table.mini td,table.mini th{border-bottom:1px solid var(--hair);padding:5px 6px;text-align:left;vertical-align:top}
-table.mini th{font-weight:600}
-.dk table.mini td,.dk table.mini th{border-color:#4a443a}
-/* === UI: cartellone da sound system === */
-:root{--ink:#17130f;--paper:#f6edd6;--surface:#fffaf0;--gold:#ffc20e;--green:#0a7a45;--red:#d4142f;--teal:#0f5e86;--violet:#43307a;--orange:#ff8a1f;--pinkhot:#e8337a}
-body{background:var(--ink)}
-body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-h1,h2,h3{font-family:'Alfa Slab One',Rockwell,serif}
-.ch{--bg:var(--paper);--fg:var(--ink);--sh:var(--ink);--acc:var(--red);background:var(--bg);color:var(--fg);border-top:0;overflow:hidden}
-.ch::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(currentColor 1.1px,transparent 1.6px);background-size:14px 14px;opacity:.07;-webkit-mask-image:linear-gradient(120deg,#000 0,transparent 55%);mask-image:linear-gradient(120deg,#000 0,transparent 55%)}
-.ch>*{position:relative}
-.ch .tk{color:var(--fg);opacity:.85}
-.chh h2{color:var(--fg);text-shadow:5px 5px 0 var(--acc);letter-spacing:.01em}
-.ch .lede,.ch .kick{color:var(--fg)}
-.cf{box-shadow:9px 9px 0 var(--sh)!important;border-width:3px}
-.cf h3{color:var(--ink)}
-.band{height:16px;background:repeating-linear-gradient(90deg,var(--red) 0 60px,var(--gold) 60px 120px,var(--green) 120px 180px,var(--ink) 180px 200px)}
-.k-gold{--bg:var(--gold);--fg:var(--ink);--acc:var(--surface);--sh:var(--ink)}
-.k-green{--bg:var(--green);--fg:#fffaf0;--acc:var(--ink);--sh:var(--gold)}
-.k-red{--bg:var(--red);--fg:#fffaf0;--acc:var(--ink);--sh:var(--gold)}
-.k-orange{--bg:var(--orange);--fg:var(--ink);--acc:var(--surface);--sh:var(--ink)}
-.k-ink{--bg:var(--ink);--fg:#f6edd6;--acc:var(--red);--sh:var(--gold)}
-.k-teal{--bg:var(--teal);--fg:#fffaf0;--acc:var(--ink);--sh:var(--orange)}
-.k-violet{--bg:var(--violet);--fg:#fffaf0;--acc:var(--pinkhot);--sh:var(--gold)}
-.k-paper{--bg:var(--paper);--fg:var(--ink);--acc:var(--gold);--sh:var(--red)}
-.ch.dk{background:var(--bg);color:var(--fg)}
-.dk .tk{color:var(--fg)}
-.nav{background:#0d0b09;border-right:4px solid var(--gold)}
-.nav b{color:var(--gold);text-shadow:3px 3px 0 var(--red)}
-.nav a.t.on{box-shadow:inset 4px 0 0 var(--gold);background:#231d16;color:#fff}
-.mbar{background:#0d0b09;border-bottom:3px solid var(--gold)}
-/* intro */
-.intro{background:radial-gradient(circle at 75% 45%,#3a1e12 0,#17130f 60%);color:var(--paper);overflow:hidden;position:relative}
-.intro h1{font-size:clamp(64px,10vw,150px);color:var(--gold);text-shadow:6px 6px 0 var(--red),12px 12px 0 var(--green);margin-bottom:22px}
-.intro .sub{color:#f6edd6}
-.intro .kpi{border-top:4px solid var(--gold)}
-.intro .kpi:nth-child(2){border-color:var(--red)}.intro .kpi:nth-child(3){border-color:var(--green)}
-.intro .kpi b{color:#fffaf0}
-#hero{width:100%;height:auto;max-height:84vh}
-@keyframes thump{0%,100%{transform:scale(1)}12%{transform:scale(1.07)}}
-.cone{transform-box:fill-box;transform-origin:center;animation:thump .79s infinite}
-.cone.b{animation-delay:.395s}
-@keyframes wave{from{opacity:.9;transform:scale(.6)}to{opacity:0;transform:scale(1.35)}}
-.wv{transform-box:fill-box;transform-origin:left center;animation:wave 1.58s infinite linear}
-.wv:nth-child(2){animation-delay:.53s}.wv:nth-child(3){animation-delay:1.05s}
-/* passi dello scrollytelling */
-.step>div{border-width:3px;box-shadow:7px 7px 0 var(--sh)}
-.step.on>div{background:var(--gold)}
-.chip{background:var(--surface)}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--gold)}
-.closer{margin:40px 0 0;padding:28px;border:3px solid var(--ink);background:var(--red);color:#fffaf0;box-shadow:9px 9px 0 var(--ink);transform:rotate(-1deg);max-width:760px}
-.closer p{font:400 clamp(24px,3vw,38px)/1.15 'Alfa Slab One',serif;margin:0 0 10px}
-.closer small{font:13px 'IBM Plex Mono',monospace}
-.src a{color:inherit}
-.datanote{font-size:15px}.datanote li{margin-bottom:6px}
-@media (prefers-reduced-motion:reduce){.cone,.wv{animation:none}}
-</style>
-<link rel="stylesheet" href="../comune/frequenze.css">
-<script src="../comune/frequenze.js" defer></script>
+<link rel="stylesheet" href="https://mmviti.github.io/frequenze-design-system/storie/ska-reggae.css">
+<link rel="stylesheet" href="https://mmviti.github.io/frequenze-design-system/base/v1/frequenze.css">
+<script src="https://mmviti.github.io/frequenze-design-system/base/v1/frequenze.js" defer></script>
 </head>
 <body data-fq-root="../">
 <div class="mbar"><button id="mnu" aria-expanded="false" aria-controls="nav">☰ Scaletta</button><span>Riddim</span></div>
@@ -204,7 +33,7 @@ h1,h2,h3{font-family:'Alfa Slab One',Rockwell,serif}
 <div class="tip" id="tip" role="tooltip"></div>
 <main>
 
-<section class="intro" id="c01" data-t="Intro">
+<section class="intro" id="riddim" data-vecchio="c01" data-t="Intro">
  <div>
   <p class="tk" style="color:#d3c7ab">Traccia 01 · Kingston, Giamaica, 1959–1984</p>
   <h1>Riddim</h1>
@@ -220,7 +49,7 @@ h1,h2,h3{font-family:'Alfa Slab One',Rockwell,serif}
 </section>
 
 <div class="band" aria-hidden="true"></div>
-<section class="ch k-gold" id="c02" data-t="La radice comune">
+<section class="ch k-gold" id="la-radice-comune" data-vecchio="c02" data-t="La radice comune">
  <div class="chh"><p class="tk">Traccia 02 · Skatalites, Wailers, Maytals, Upsetters, Black Uhuru, Culture</p><h2>La radice comune</h2>
  <p class="kick">Dalla stessa manciata di studi di Kingston escono quasi tutte le formazioni: i Wailers si dividono in tre carriere soliste nel 1973–74.</p>
  <p class="lede">Ogni barra è un musicista in una formazione, dall'anno d'ingresso a quello d'uscita. Scegli una persona o un anno; il filtro «solo chi cambia gruppo» lascia accese le persone presenti in più formazioni.</p></div>
@@ -236,7 +65,7 @@ h1,h2,h3{font-family:'Alfa Slab One',Rockwell,serif}
 </section>
 
 <div class="band" aria-hidden="true"></div>
-<section class="ch k-green" id="c03" data-t="Sound system e studi">
+<section class="ch k-green" id="sound-system-e-studi" data-vecchio="c03" data-t="Sound system e studi">
  <div class="chh"><p class="tk">Traccia 03 · Coxsone Dodd, Duke Reid, Leslie Kong, King Tubby, Lee Perry</p><h2>Sound system e studi</h2>
  <p class="kick">Downbeat nel 1954, Studio One nel 1963, il Black Ark nel 1973: la mappa del suono di Kingston si sposta da downtown verso uptown.</p></div>
  <div class="scrolly">
@@ -249,7 +78,7 @@ h1,h2,h3{font-family:'Alfa Slab One',Rockwell,serif}
 </section>
 
 <div class="band" aria-hidden="true"></div>
-<section class="ch k-red" id="c04" data-t="Lo ska">
+<section class="ch k-red" id="lo-ska" data-vecchio="c04" data-t="Lo ska">
  <div class="chh"><p class="tk">Traccia 04 · Skatalites, Prince Buster, Millie Small, 1959–1966</p><h2>Lo ska</h2>
  <p class="kick">My Boy Lollipop arriva al n. 2 a Londra e a New York nel 1964; gli Skatalites durano quindici mesi.</p>
  <p class="lede">Le prime incisioni ska escono nella seconda metà del 1959; l'indipendenza arriva nel 1962. Gli Skatalites suonano dal maggio 1964 all'agosto 1965: Don Drummond viene arrestato il primo giorno del 1965.</p></div>
@@ -263,7 +92,7 @@ h1,h2,h3{font-family:'Alfa Slab One',Rockwell,serif}
 </section>
 
 <div class="band" aria-hidden="true"></div>
-<section class="ch k-orange" id="c05" data-t="Rocksteady e Leslie Kong">
+<section class="ch k-orange" id="rocksteady-e-leslie-kong" data-vecchio="c05" data-t="Rocksteady e Leslie Kong">
  <div class="chh"><p class="tk">Traccia 05 · Desmond Dekker, Toots and the Maytals, Jimmy Cliff, 1966–1972</p><h2>Rocksteady e Leslie Kong</h2>
  <p class="kick">Israelites è il primo numero uno giamaicano in Inghilterra (aprile 1969); i Maytals, con 31 numeri uno in patria, entrano in classifica UK una volta sola.</p>
  <p class="lede">Il rocksteady vive dall'estate 1966 alla primavera 1968; Do the Reggay dei Maytals (1968) dà il nome al genere successivo. Leslie Kong produce Dekker, Cliff e i Maytals fino alla morte, il 9 agosto 1971.</p></div>
@@ -274,7 +103,7 @@ h1,h2,h3{font-family:'Alfa Slab One',Rockwell,serif}
 </section>
 
 <div class="band" aria-hidden="true"></div>
-<section class="ch k-ink" id="c06" data-t="The Wailers">
+<section class="ch k-ink" id="the-wailers" data-vecchio="c06" data-t="The Wailers">
  <div class="chh"><p class="tk">Traccia 06 · Bob Marley & the Wailers, Island Records, 1963–1983</p><h2>The Wailers</h2>
  <p class="kick">Catch a Fire non entra nella classifica UK; Exodus ci resta 65 settimane; Legend, dopo la morte di Marley, 1.261.</p></div>
  <div class="cf"><h3>Più in alto a Londra che a New York</h3><p class="sub2">ALBUM · picco UK e USA (scala logaritmica, 1 in alto) · 1973–1984</p>
@@ -286,7 +115,7 @@ h1,h2,h3{font-family:'Alfa Slab One',Rockwell,serif}
 </section>
 
 <div class="band" aria-hidden="true"></div>
-<section class="ch k-teal" id="c07" data-t="Dopo i Wailers">
+<section class="ch k-teal" id="dopo-i-wailers" data-vecchio="c07" data-t="Dopo i Wailers">
  <div class="chh"><p class="tk">Traccia 07 · Peter Tosh, Bunny Wailer, Lee «Scratch» Perry, 1973–1987</p><h2>Dopo i Wailers</h2>
  <p class="kick">Legalize It di Peter Tosh, n. 199 negli Stati Uniti nel 1976, è disco di platino RIAA nel 1999; gli album di Bunny Wailer non entrano in classifica.</p></div>
  <div class="cf"><h3>Due solisti, due strade</h3><p class="sub2">ALBUM · anno di uscita e picco Billboard 200 · 1976–1987</p>
@@ -297,7 +126,7 @@ h1,h2,h3{font-family:'Alfa Slab One',Rockwell,serif}
 </section>
 
 <div class="band" aria-hidden="true"></div>
-<section class="ch k-green" id="c08" data-t="Roots">
+<section class="ch k-green" id="roots-reggae" data-vecchio="c08" data-t="Roots">
  <div class="chh"><p class="tk">Traccia 08 · Burning Spear, Culture, Black Uhuru, 1973–1984</p><h2>Roots</h2>
  <p class="kick">Two Sevens Clash dei Culture resta una settimana nella classifica UK; Anthem dei Black Uhuru vince il primo Grammy del reggae.</p></div>
  <div class="cf"><h3>Il roots vende poco e conta molto</h3><p class="sub2">ALBUM · uscite per anno, con il picco UK quando c'è · 1973–1984</p>
@@ -308,7 +137,7 @@ h1,h2,h3{font-family:'Alfa Slab One',Rockwell,serif}
 </section>
 
 <div class="band" aria-hidden="true"></div>
-<section class="ch k-violet" id="c09" data-t="Confronto">
+<section class="ch k-violet" id="confronto" data-vecchio="c09" data-t="Confronto">
  <div class="chh"><p class="tk">Traccia 09 · tutti gli artisti, 1964–1984</p><h2>Confronto</h2>
  <p class="kick">Il reggae arriva più in alto nel Regno Unito che negli Stati Uniti: lo scarto si chiude solo con Legend.</p></div>
  <div class="cf"><h3>Legend è fuori scala</h3><p class="sub2">ALBUM · anno × picco (scala log) · area ∝ certificazioni RIAA (USA) o BPI (UK)</p>
@@ -320,7 +149,7 @@ h1,h2,h3{font-family:'Alfa Slab One',Rockwell,serif}
 </section>
 
 <div class="band" aria-hidden="true"></div>
-<section class="ch k-paper" id="c10" data-t="Kingston 1976–1980">
+<section class="ch k-paper" id="kingston-1976-1980" data-vecchio="c10" data-t="Kingston 1976–1980">
  <div class="chh"><p class="tk">Traccia 10 · Manley, Seaga, Smile Jamaica, One Love Peace Concert</p><h2>Kingston 1976–1980</h2>
  <p class="kick">Lo stato d'emergenza (19/6/1976), l'attentato a Marley (3/12/1976) e la pace del National Stadium (22/4/1978) non fermano la curva: 889 omicidi nel 1980.</p></div>
  <div class="cf"><h3>L'anno delle elezioni, il più violento</h3><p class="sub2">OMICIDI IN GIAMAICA · per anno · 1970–1990</p>
@@ -331,7 +160,7 @@ h1,h2,h3{font-family:'Alfa Slab One',Rockwell,serif}
 </section>
 
 <div class="band" aria-hidden="true"></div>
-<section class="ch k-ink" id="c11" data-t="Le perdite">
+<section class="ch k-ink" id="le-perdite" data-vecchio="c11" data-t="Le perdite">
  <div class="chh"><p class="tk">Traccia 11 · da Don Drummond (1969) a Jimmy Cliff (2025)</p><h2>Le perdite</h2>
  <p class="kick">Tra il 1983 e il 1999 Prince Far I, Hugh Mundell, Carlton Barrett, Peter Tosh, King Tubby e Junior Braithwaite vengono uccisi a colpi d'arma da fuoco.</p></div>
  <div class="cf"><h3>Gli spari si concentrano in sedici anni</h3><p class="sub2">MORTI DEI MUSICISTI · per anno e causa · 1969–2025</p>
@@ -343,7 +172,7 @@ h1,h2,h3{font-family:'Alfa Slab One',Rockwell,serif}
 </section>
 
 <div class="band" aria-hidden="true"></div>
-<section class="ch k-gold" id="c12" data-t="Quello che resta">
+<section class="ch k-gold" id="quello-che-resta" data-vecchio="c12" data-t="Quello che resta">
  <div class="chh"><p class="tk">Traccia 12 · Legend, i numeri uno, la parola «reggae»</p><h2>Quello che resta</h2>
  <p class="kick">Legend (1984): n. 1 nel Regno Unito, 18 dischi di platino RIAA, 965 settimane nella Billboard 200.</p></div>
  <div class="cf"><h3>Una raccolta più longeva di tutti gli album insieme</h3><p class="sub2">SETTIMANE NELLA CLASSIFICA UK DEGLI ALBUM · Bob Marley & the Wailers · 1975–1986</p>

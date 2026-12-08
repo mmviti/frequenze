@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>706 Union · Il rock and roll di Memphis · Frequenze</title>
+<meta name="description" content="Il rock and roll di Memphis attorno alla Sun Records, 1951–1963, raccontato con i dati: Rocket 88, Elvis Presley, Johnny Cash, Carl Perkins, Jerry Lee Lewis e Roy Orbison.">
+<link rel="canonical" href="https://mmviti.github.io/frequenze/rock-and-roll/">
+<meta property="og:site_name" content="Frequenze">
+<meta property="og:locale" content="it_IT">
+<meta property="og:type" content="article">
+<meta property="og:title" content="706 Union · Il rock and roll di Memphis">
+<meta property="og:description" content="Il rock and roll di Memphis attorno alla Sun Records, 1951–1963, raccontato con i dati: Rocket 88, Elvis Presley, Johnny Cash, Carl Perkins, Jerry Lee Lewis e Roy Orbison.">
+<meta property="og:url" content="https://mmviti.github.io/frequenze/rock-and-roll/">
+<meta property="og:image" content="https://mmviti.github.io/frequenze/og/rock-and-roll.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"706 Union: il rock and roll di Memphis raccontato con i dati","inLanguage":"it","url":"https://mmviti.github.io/frequenze/rock-and-roll/","isPartOf":{"@type":"WebSite","name":"Frequenze","url":"https://mmviti.github.io/frequenze/"},"about":["Rock and roll","Rockabilly","Memphis","Sun Records","Sam Phillips","Elvis Presley","Johnny Cash","Carl Perkins","Jerry Lee Lewis","Roy Orbison"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=IBM+Plex+Mono:wght@400;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://mmviti.github.io/frequenze-design-system/base/v1/frequenze.css">
+<script src="https://mmviti.github.io/frequenze-design-system/base/v1/frequenze.js" defer></script>
+<script src="../comune/vendor/d3-7.9.0.min.js" defer></script>
+<script src="../comune/vendor/plot-0.6.19.umd.min.js" defer></script>
+<script src="../comune/vendor/scrollama-3.2.0.min.js" defer></script>
+<link rel="stylesheet" href="https://mmviti.github.io/frequenze-design-system/pelli/rock-and-roll.css">
+<link rel="stylesheet" href="https://mmviti.github.io/frequenze-design-system/storie/rock-and-roll.css">
+</head>
+<body class="fq" data-pelle="rock-and-roll" data-fq-root="../">
+<div class="mbar"><button id="mnu" aria-expanded="false" aria-controls="nav">☰ Scaletta</button><span>706 Union</span></div>
+<nav class="nav" id="nav" aria-label="Scaletta">
+ <a class="back" href="../">← Atlante</a>
+ <b>706 Union</b>
+</nav>
+<main>
+
+<section class="intro" id="706-union" data-t="706 Union">
+ <div>
+  <p class="tk">Lato A · Memphis, 1951–1963</p>
+  <h1>706<br>Union</h1>
+  <p class="sub">Uno studio da una stanza, un'etichetta gialla e cinque ragazzi del Sud: il rock and roll di Memphis raccontato con i dati.</p>
+  <p class="lede">Al 706 di Union Avenue Sam Phillips apre il Memphis Recording Service il 3 gennaio 1950. Lì nel 1951 incide Rocket 88 e nel 1954 That's All Right di Elvis Presley. In cinque anni passano dalla Sun Johnny Cash, Carl Perkins, Jerry Lee Lewis e Roy Orbison; nel novembre 1955 Phillips vende il contratto di Presley alla RCA Victor per 40.000 dollari.</p>
+  <div class="kpis">
+   <div class="kpi"><b>40.000 $</b><span>il prezzo del contratto di Presley, venduto alla RCA Victor il 21/11/1955</span></div>
+   <div class="kpi"><b id="k2">–</b><span>singoli di Presley sull'etichetta Sun, da luglio 1954 ad agosto 1955</span></div>
+   <div class="kpi"><b id="k3">–</b><span>n. 1 nel Regno Unito per Presley, Lewis e Orbison tra il 1957 e il 1961</span></div>
+  </div>
+  <p class="hint">Scorri o usa la scaletta. L'audio parte solo se lo accendi, e il disco gira.</p>
+ </div>
+ <div class="art" id="art" aria-hidden="true"></div>
+</section>
+
+<section class="ch" id="la-radice-comune" data-t="La radice comune">
+ <div class="chh">
+  <p class="tk">Lato A · Kings of Rhythm, Blue Moon Boys, Tennessee Two, Perkins Brothers, Teen Kings</p>
+  <h2>La radice comune</h2>
+  <p class="kick">Cinque gruppi, quasi tutti trii e quartetti: W.S. Holland suona la batteria in Blue Suede Shoes con Carl Perkins e dal 1960 resta con Johnny Cash fino al 2003.</p>
+  <p class="lede">Le band della Sun sono piccole: Presley con Scotty Moore e Bill Black, Cash con Luther Perkins e Marshall Grant, Carl Perkins con i fratelli Jay e Clayton. Il pianoforte di Jerry Lee Lewis si sente anche nei dischi degli altri, come Matchbox di Perkins (dicembre 1956).</p>
+ </div>
+ <figure class="cf rv" id="f-tree">
+  <h3>Una sola batteria passa da un gruppo all'altro: quella di W.S. Holland</h3>
+  <p class="sub2">Una riga per musicista, raggruppate per gruppo · anni di permanenza · 1950–1970, oltre il 1970 la barra si ferma al bordo</p>
+  <div class="ctrl">
+   <label class="vh" for="selP">Musicista</label><select id="selP"></select>
+   <button class="chip" id="onlyX" aria-pressed="false">Solo chi cambia gruppo</button>
+   <button class="riproduci" id="treePlay" aria-pressed="false">▶ Scorri gli anni</button>
+   <label class="mono" style="font-size:13px">Anno <input type="range" id="yr" min="1950" max="1971" value="1971" style="vertical-align:middle"> <b id="yrv">tutti</b></label>
+  </div>
+  <div class="lg" id="treeLg"></div>
+  <div class="scr"><div id="tree" aria-label="Formazioni dei gruppi della Sun dal 1950 al 1970"></div></div>
+  <div class="card" id="treeCard">Tocca una barra o scegli un musicista dal menu: vedi il suo percorso.</div>
+  <p class="cap">Fonti: Wikipedia, <a href="https://en.wikipedia.org/wiki/Elvis_Presley">Elvis Presley</a>, <a href="https://en.wikipedia.org/wiki/Scotty_Moore">Scotty Moore</a>, <a href="https://en.wikipedia.org/wiki/Bill_Black">Bill Black</a>, <a href="https://en.wikipedia.org/wiki/D._J._Fontana">D.J. Fontana</a>, <a href="https://en.wikipedia.org/wiki/The_Tennessee_Three">The Tennessee Three</a>, <a href="https://en.wikipedia.org/wiki/Carl_Perkins">Carl Perkins</a>, <a href="https://en.wikipedia.org/wiki/Roy_Orbison">Roy Orbison</a>, <a href="https://en.wikipedia.org/wiki/Rocket_88">Rocket 88</a>. Barre tratteggiate: anni dedotti. Scotty Moore lascia Presley nel settembre 1957 per la sua pagina, dopo la sessione di dicembre per quella di Presley.</p>
+ </figure>
+</section>
+
+<section class="ch dk scuro" id="706-union-avenue" data-t="706 Union Avenue">
+ <div class="chh">
+  <p class="tk">Lato A · Memphis Recording Service, WHBQ, Overton Park Shell, Graceland, 1950–1959</p>
+  <h2>706 Union Avenue</h2>
+  <p class="kick">Sam Phillips apre il Memphis Recording Service il 3 gennaio 1950; quattro anni e mezzo dopo, in quella stanza, Presley registra That's All Right.</p>
+  <p class="lede">Prima di Presley lo studio registra il blues del Delta: Rocket 88 di Jackie Brenston e dei Kings of Rhythm di Ike Turner (marzo 1951) e Bear Cat di Rufus Thomas, primo successo della Sun (1953). Il 5 luglio 1954 Presley, Moore e Black incidono That's All Right; tre giorni dopo Dewey Phillips la manda in onda su WHBQ, il 30 luglio Presley suona all'Overton Park Shell.</p>
+ </div>
+ <div class="scrolly">
+  <div class="steps" id="mSteps"></div>
+  <div class="fig"><figure class="cf">
+   <h3 id="mT">Uno studio, una radio, un palco</h3>
+   <p class="sub2">Mappa schematica di Memphis · 1950–1959 · il punto che pulsa è quello del passo</p>
+   <div class="lg"><span><i style="background:var(--sun)"></i>luogo</span><span><i style="background:var(--spot)"></i>luogo del passo</span><span>– – percorso dallo studio</span></div>
+   <div class="scr"><svg id="mMap" viewBox="0 0 600 470" role="img" aria-label="Mappa schematica di Memphis con Sun Studio, WHBQ, Overton Park Shell, 639 Madison Avenue e Graceland"></svg></div>
+   <p class="cap">Fonti: Wikipedia, <a href="https://en.wikipedia.org/wiki/Sun_Studio">Sun Studio</a>, <a href="https://en.wikipedia.org/wiki/Graceland">Graceland</a> e <a href="https://en.wikipedia.org/wiki/Overton_Park">Overton Park</a> (coordinate), <a href="https://en.wikipedia.org/wiki/Dewey_Phillips">Dewey Phillips</a>, <a href="https://scottymoore.net/Chisca.html">scottymoore.net</a> (Hotel Chisca). WHBQ e 639 Madison Avenue in posizione approssimata.</p>
+  </figure></div>
+ </div>
+</section>
+
+<section class="ch" id="elvis-alla-sun" data-t="Elvis alla Sun">
+ <div class="chh">
+  <p class="tk">Lato A · Elvis Presley, Scotty Moore, Bill Black, Sun 209–223, 1953–1955</p>
+  <h2>Elvis alla Sun</h2>
+  <p class="kick">Cinque singoli in tredici mesi: l'ultimo, I Forgot to Remember to Forget, è il primo n. 1 country di Presley.</p>
+  <p class="lede">Sun 209 esce il 19 luglio 1954. Nessuno dei primi tre singoli entra nelle classifiche nazionali; Baby Let's Play House arriva al n. 5 country nel 1955 e Sun 223 al n. 1. Dieci sessioni in tutto, dalle due incisioni pagate di tasca propria nel 1953 e nel 1954 all'ultima del 20 novembre 1955. Il giorno dopo la Sun vende il contratto alla RCA Victor.</p>
+ </div>
+ <figure class="cf rv" id="f-sun">
+  <h3>Dal primo acetato al n. 1 country in due anni</h3>
+  <p class="sub2">Sessioni (●), singoli Sun (◆ pieno se in classifica country) e tappe (▲) · agosto 1953 – novembre 1955</p>
+  <div class="ctrl" id="sunCtl"></div>
+  <div class="lg"><span>● sessione</span><span>◆ singolo · n. country</span><span>▲ radio, palco, contratto</span><span><i class="dash"></i>data dedotta o fuori classifica</span></div>
+  <div class="scr"><div id="sun" aria-label="Linea del tempo di Elvis Presley alla Sun"></div></div>
+  <div class="card" id="sunCard">Tocca un punto della linea per i dettagli.</div>
+  <p class="cap">Fonti: Wikipedia, <a href="https://en.wikipedia.org/wiki/Elvis_Presley%27s_Sun_recordings">Elvis Presley's Sun recordings</a> (date, sessioni e cataloghi), <a href="https://en.wikipedia.org/wiki/Elvis_Presley_singles_discography">Elvis Presley singles discography</a> (picchi country Billboard), <a href="https://en.wikipedia.org/wiki/Elvis_Presley">Elvis Presley</a>. La data della prima trasmissione su WHBQ è dedotta («tre giorni dopo la sessione»).</p>
+ </figure>
+</section>
+
+<section class="ch dk scuro" id="il-re-in-due-classifiche" data-t="Il re in due classifiche">
+ <div class="chh">
+  <p class="tk">Lato A · Elvis Presley, RCA Victor, Heartbreak Hotel, Hound Dog, servizio militare, 1956–1960</p>
+  <h2>Il re in due classifiche</h2>
+  <p class="kick">Heartbreak Hotel è n. 1 negli Stati Uniti per sette settimane e si ferma al n. 2 nel Regno Unito: Presley arriva primo a Londra solo nel 1957, con All Shook Up.</p>
+  <p class="lede">Dal 1956 al 1960 quasi ogni singolo RCA di Presley entra nei primi cinque negli Stati Uniti. Nei due anni sotto le armi, dal 24 marzo 1958 al 5 marzo 1960, i singoli continuano a uscire: nel Regno Unito One Night e A Fool Such as I vanno al n. 1.</p>
+ </div>
+ <figure class="cf rv" id="f-dumb">
+  <h3>Negli USA quasi sempre primo; nel Regno Unito il n. 1 arriva dal 1957</h3>
+  <p class="sub2">Picco di ogni singolo negli USA (○) e nel Regno Unito (●) · scala logaritmica · 1956–1960 · fascia = servizio militare</p>
+  <div class="ctrl" id="dumbCtl"><button class="riproduci" id="dumbPlay" aria-pressed="false">▶ Riproduci in ordine di uscita</button></div>
+  <div class="lg"><span><i style="background:#fff"></i>Billboard (USA)</span><span><i style="background:var(--elvis)"></i>Official Charts (UK)</span><span><i class="dash"></i>non in classifica in uno dei due paesi</span></div>
+  <div class="scr"><div id="dumb" aria-label="Picchi dei singoli di Presley negli USA e nel Regno Unito"></div></div>
+  <div class="card" id="dumbCard">Passa su un singolo per vedere i due picchi; toccalo per le note.</div>
+  <p class="cap">Fonti: <a href="https://en.wikipedia.org/wiki/Elvis_Presley_singles_discography">Elvis Presley singles discography</a> e pagine delle canzoni (Wikipedia; prima dell'agosto 1958 Billboard aveva più classifiche pop e la discografia non dice quale usa), <a href="https://www.officialcharts.com/artist/13107/elvis-presley/">Official Charts</a> per picchi e settimane nel Regno Unito.</p>
+ </figure>
+</section>
+
+<section class="ch" id="johnny-cash" data-t="Johnny Cash">
+ <div class="tg">
+  <div class="chh tg-testo">
+   <p class="tk">Lato B · Johnny Cash and the Tennessee Two, Sun e Columbia, 1955–1958</p>
+   <h2>Johnny Cash</h2>
+   <p class="kick">Quattro n. 1 country con la Sun in tre anni, ma nella classifica pop Cash non va oltre il n. 11.</p>
+   <p class="lede">Cry! Cry! Cry! esce il 21 giugno 1955 e arriva al n. 14 country. I Walk the Line, registrata il 2 aprile 1956, è il primo n. 1 country di Cash e il suo primo successo pop: n. 17 o n. 19, le fonti non concordano. Nell'autunno 1958 esce All Over Again, il primo singolo con la Columbia.</p>
+  </div>
+  <figure class="cf rv" id="f-cash">
+   <h3>Primo nel country, a metà classifica nel pop</h3>
+   <p class="sub2">Picco country (a sinistra) e pop (a destra) di ogni singolo · barra più lunga = posizione migliore · 1955–1958</p>
+   <div class="ctrl" id="cashCtl"></div>
+   <div class="lg"><span><i style="background:var(--cash)"></i>Sun</span><span><i style="background:#c9d6ec"></i>Columbia</span><span>— non in classifica</span></div>
+   <div class="scr"><div id="cash" aria-label="Picchi country e pop dei singoli di Johnny Cash"></div></div>
+   <p class="cap">Fonti: <a href="https://en.wikipedia.org/wiki/Johnny_Cash_singles_discography">Johnny Cash singles discography</a>, <a href="https://en.wikipedia.org/wiki/I_Walk_the_Line">I Walk the Line</a>, <a href="https://en.wikipedia.org/wiki/All_Over_Again_(Johnny_Cash_song)">All Over Again</a> (Wikipedia). L'etichetta dei singoli del 1958 è dedotta dalla data del primo singolo Columbia. Nessun singolo di Cash entra nella classifica UK prima del 1965 (<a href="https://officialcharts.com/artist/_/Johnny%20Cash">Official Charts</a>).</p>
+  </figure>
+ </div>
+</section>
+
+<section class="ch dk scuro" id="carl-perkins" data-t="Carl Perkins">
+ <div class="tg">
+  <div class="chh tg-testo">
+   <p class="tk">Lato B · Carl Perkins, Blue Suede Shoes, Delaware, 1955–1958</p>
+   <h2>Carl Perkins</h2>
+   <p class="kick">Blue Suede Shoes esce il 1° gennaio 1956: n. 2 pop, n. 1 country, n. 3 R&amp;B. Il 22 marzo un incidente in Delaware ferma Perkins nel momento più alto.</p>
+   <p class="lede">Carl si frattura tre vertebre del collo, il fratello Jay il collo; muore l'autista del pick-up, Thomas Phillips. Intanto Presley incide la sua versione: n. 20 negli USA, n. 9 nel Regno Unito, dove quella di Perkins si ferma al n. 10. Jay muore di un tumore al cervello nell'ottobre 1958.</p>
+  </div>
+  <figure class="cf rv" id="f-bss">
+   <h3>Due Blue Suede Shoes: Perkins vince in America, Presley a Londra</h3>
+   <p class="sub2">Picco nelle tre classifiche · scala logaritmica · 1956 · più in alto è meglio</p>
+   <div class="lg"><span><i style="background:var(--perkins)"></i>Carl Perkins (Sun 234)</span><span><i style="background:var(--elvis)"></i>Elvis Presley (RCA Victor)</span></div>
+   <div class="scr"><div id="bss" aria-label="Confronto delle due versioni di Blue Suede Shoes"></div></div>
+   <p class="cap">Fonti: <a href="https://en.wikipedia.org/wiki/Carl_Perkins">Carl Perkins</a> e <a href="https://en.wikipedia.org/wiki/Blue_Suede_Shoes">Blue Suede Shoes</a> (Wikipedia: country n. 1 per la prima pagina, n. 2 per la seconda), <a href="https://officialcharts.com/songs/carl-perkins-blue-suede-shoes">Official Charts</a> (Perkins n. 10, 8 settimane; Presley n. 9, 10 settimane).</p>
+  </figure>
+ </div>
+</section>
+
+<section class="ch" id="jerry-lee-lewis" data-t="Jerry Lee Lewis">
+ <div class="chh">
+  <p class="tk">Lato B · Jerry Lee Lewis, Whole Lotta Shakin', Great Balls of Fire, Londra, 1956–1963</p>
+  <h2>Jerry Lee Lewis</h2>
+  <p class="kick">Tre singoli nei primi dieci in un anno, poi Londra, 22 maggio 1958: dopo lo scandalo nessun singolo Sun di Lewis torna nei primi 20 americani.</p>
+  <p class="lede">Whole Lotta Shakin' Goin' On (n. 3 pop, n. 1 country e R&amp;B) e Great Balls of Fire (n. 2 pop, n. 1 nel Regno Unito) fanno di Lewis il pianista più famoso della Sun. All'arrivo a Heathrow per un tour di 27 date si scopre che la moglie Myra Gale Brown, sua cugina, ha 13 anni: dopo tre concerti fischiati il resto viene annullato. Lewis resta alla Sun fino al 1963.</p>
+ </div>
+ <figure class="cf rv" id="f-lewis">
+  <h3>Prima di Londra tre volte nei primi dieci, dopo mai più</h3>
+  <p class="sub2">Picco di ogni singolo Sun · scala logaritmica · 1957–1962 · in basso i singoli fuori classifica</p>
+  <div class="ctrl" id="lewisCtl"></div>
+  <div class="lg"><span><i style="background:var(--lewis)"></i>Billboard pop</span><span><i style="background:#f0b9d2"></i>Regno Unito</span><span>│ arrivo a Londra, 22/5/1958</span></div>
+  <div class="scr"><div id="lewis" aria-label="Picchi dei singoli di Jerry Lee Lewis prima e dopo il 1958"></div></div>
+  <p class="cap">Fonti: <a href="https://en.wikipedia.org/wiki/Jerry_Lee_Lewis_discography">Jerry Lee Lewis discography</a> (Wikipedia), <a href="https://officialcharts.com/artist/5182/jerry-lee-lewis">Official Charts</a>, <a href="https://www.history.com/this-day-in-history/may-22/jerry-lee-lewis-drops-a-bombshell-in-london">History.com</a> per il tour britannico.</p>
+ </figure>
+</section>
+
+<section class="ch dk scuro" id="il-quartetto-da-un-milione" data-t="Il quartetto da un milione">
+ <div class="tg">
+  <div class="chh tg-testo">
+   <p class="tk">Lato B · Million Dollar Quartet, 4 dicembre 1956</p>
+   <h2>Il quartetto da un milione</h2>
+   <p class="kick">Un pomeriggio di dicembre del 1956 Presley passa alla Sun durante una sessione di Perkins: con Lewis al piano nasce il Million Dollar Quartet, pubblicato solo 25 anni dopo.</p>
+   <p class="lede">Il giorno dopo il Memphis Press-Scimitar titola «Million Dollar Quartet» con la foto di Presley al piano, Lewis, Perkins e Cash. Quanto sia rimasto Cash è discusso: per la sua autobiografia è il primo ad arrivare e l'ultimo ad andarsene, per Guralnick si ferma poco, e la sua voce non si sente nei nastri. I nastri escono in Europa nel 1981 e negli Stati Uniti nel 1990.</p>
+  </div>
+  <figure class="cf rv" id="f-mdq">
+   <h3>Quattro nomi sulla foto, tre voci sul nastro</h3>
+   <p class="sub2">Chi c'era il 4/12/1956 · etichetta del momento · tocca un nome</p>
+   <div class="lg"><span><i style="background:var(--sun)"></i>sotto contratto Sun</span><span><i style="background:#fff"></i>già alla RCA Victor</span><span><i class="dash"></i>presenza discussa</span></div>
+   <div class="scr"><svg id="mdq" viewBox="0 0 600 500" role="img" aria-label="Chi partecipò al Million Dollar Quartet"></svg></div>
+   <div class="card" id="mdqCard">Tocca un nome.</div>
+   <p class="cap">Fonte: <a href="https://en.wikipedia.org/wiki/Million_Dollar_Quartet">Million Dollar Quartet</a> (Wikipedia), che cita Cash, Peter Guralnick e Colin Escott.</p>
+  </figure>
+ </div>
+</section>
+
+<section class="ch" id="dopo-il-sole" data-t="Dopo il sole">
+ <div class="chh">
+  <p class="tk">Lato B · durata alla Sun, morti dei musicisti e della scena, 1951–2022</p>
+  <h2>Dopo il sole</h2>
+  <p class="kick">Nessuna delle cinque stelle resta alla Sun più di sette anni: Presley ci resta sedici mesi. Bill Black muore a 39 anni, Luther Perkins a 40 in un incendio.</p>
+  <p class="lede">Presley se ne va nel 1955, Cash e Perkins nel 1958, Lewis nel 1963. La Sun pubblica l'ultimo disco nel 1968 e Phillips la vende a Shelby Singleton nel 1969. Le morti hanno data e causa dalla fonte; per Presley il medico legale dichiara un arresto cardiaco, mentre le analisi successive indicano i farmaci.</p>
+ </div>
+ <figure class="cf rv" id="f-life">
+  <h3>Sedici mesi per Presley, sette anni per Lewis</h3>
+  <p class="sub2">Dal primo disco all'uscita dalla Sun (barra) e dopo (linea) · croci = morti, colore = causa · 1950–2025</p>
+  <div class="ctrl" id="lifeCtl"></div>
+  <div class="lg" id="lifeLg"></div>
+  <div class="scr"><div id="life" aria-label="Durata alla Sun e morti dei musicisti"></div></div>
+  <div class="card" id="lifeCard">Tocca una croce per data, luogo e causa.</div>
+  <p class="cap">Fonti: pagine Wikipedia dei musicisti; <a href="https://rolandnote.com/people/timeline/Jay+Perkins">Rolandnote</a> per Jay e Clayton Perkins (da confermare); <a href="https://www.pbs.org/newshour/arts/great-balls-of-fire-singer-jerry-lee-lewis-dies-at-87">PBS</a> per Jerry Lee Lewis. «Causa non resa pubblica» dove la fonte non la indica.</p>
+ </figure>
+</section>
+
+<section class="ch dk scuro" id="quello-che-resta" data-t="Quello che resta">
+ <div class="chh">
+  <p class="tk">Lato B · confronto finale tra gli artisti, certificazioni RIAA</p>
+  <h2>Quello che resta</h2>
+  <p class="kick">Don't Be Cruel e Hound Dog, 4× Platino ciascuno: il disco più certificato del periodo è di Presley, appena uscito dalla Sun.</p>
+  <p class="lede">Ogni bolla è un singolo: anno di uscita, picco nella classifica pop Billboard e area proporzionale alla certificazione RIAA. Sotto, una scheda per artista con tutti i singoli del periodo.</p>
+ </div>
+ <figure class="cf rv" id="f-bub">
+  <h3>Le certificazioni sono quasi tutte di Presley</h3>
+  <p class="sub2">Anno × picco pop Billboard (scala logaritmica) · area ∝ certificazione RIAA (Oro = 1, Platino = 2, n× Platino = 2n) · 1954–1961</p>
+  <div class="ctrl" id="bubCtl"></div>
+  <div class="lg" id="bubLg"></div>
+  <div class="scr"><div id="bub" aria-label="Singoli per anno e picco, area proporzionale alle certificazioni"></div></div>
+  <p class="cap">Fonti: discografie Wikipedia di <a href="https://en.wikipedia.org/wiki/Elvis_Presley_singles_discography">Presley</a>, <a href="https://en.wikipedia.org/wiki/Johnny_Cash_singles_discography">Cash</a> e <a href="https://en.wikipedia.org/wiki/Jerry_Lee_Lewis_discography">Lewis</a>, pagina di <a href="https://en.wikipedia.org/wiki/Carl_Perkins">Perkins</a>; certificazioni come riportate lì (riaa.com non è stato consultato direttamente).</p>
+ </figure>
+ <div id="sm"></div>
+ <p class="close">Il 31 luglio 2003 il 706 di Union Avenue diventa <b>National Historic Landmark</b>, il giorno dopo la morte di Sam Phillips.</p>
+ <p class="cap">Fonti: <a href="https://en.wikipedia.org/wiki/Sun_Studio">Sun Studio</a>, <a href="https://en.wikipedia.org/wiki/Sam_Phillips">Sam Phillips</a> (Wikipedia). L'elenco completo delle fonti di 706 Union è nella pagina <a href="../fonti/#706-union">Fonti</a>, nel footer.</p>
+</section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded',async()=>{
+/* i dati vengono dal repo frequenze-dati (tabelle verificate, pubblicate in v1): qui c'è solo la composizione */
+const DATI='https://mmviti.github.io/frequenze-dati/v1/rock-and-roll/storia.json';
+let dati;
+try{const r=await fetch(DATI);if(!r.ok)throw new Error(r.status);dati=await r.json()}
+catch(err){console.error(err);document.querySelectorAll('.scr').forEach(s=>{s.innerHTML='<p class="cap">I dati non si sono caricati: ricarica la pagina.</p>'});return}
+/* se una libreria non si carica, i grafici mostrano un avviso invece di lasciare la pagina rotta */
+try{(()=>{
+const D=dati;
+const {el,$,$$,hov,yf,fmtD}=FQ;
+const tx=(p,x,y,t,a={})=>{a=Object.assign({},a);if(a.fill){a.style=(a.style?a.style+';':'')+'fill:'+a.fill;delete a.fill}return FQ.tx(p,x,y,t,a)};
+const ART=['elvis','cash','perkins','lewis','orbison'];
+const BN={elvis:'Elvis Presley',cash:'Johnny Cash',perkins:'Carl Perkins',lewis:'Jerry Lee Lewis',orbison:'Roy Orbison',brenston:'Kings of Rhythm',thomas:'Rufus Thomas',justis:'Bill Justis'};
+const GR={brenston:'Kings of Rhythm',elvis:'Blue Moon Boys',cash:'Tennessee Two e Three',perkins:'Perkins Brothers',lewis:'Jerry Lee Lewis',orbison:'Teen Kings'};
+const CS=getComputedStyle(document.body),cv=n=>CS.getPropertyValue('--'+n).trim();
+const C=Object.fromEntries([...ART,'brenston','other','sun','spot','ink','paper'].map(b=>[b,cv(b)]));
+const cb=b=>C[b]||C.other;
+function chips(box,items,onPick,first=0){items.forEach(([n,v],i)=>{const b=document.createElement('button');b.className='chip';b.innerHTML=n;b.setAttribute('aria-pressed',i===first);b.onclick=()=>{[...box.querySelectorAll('.chip')].forEach(c=>c.setAttribute('aria-pressed',c===b));onPick(v)};box.appendChild(b)})}
+const sInfo=s=>`<b>${s.a}</b>${s.b?' / '+s.b:''} · ${BN[s.band]||s.band}<br>${fmtD(s.uscita)}${s.etichetta?' · '+s.etichetta:''}<br>Pop ${s.picco_us?'n. '+s.picco_us:'—'} · country ${s.picco_country?'n. '+s.picco_country:'—'} · R&amp;B ${s.picco_rnb?'n. '+s.picco_rnb:'—'} · UK ${s.picco_uk?'n. '+s.picco_uk+(s.sett_uk?' ('+s.sett_uk+' sett.)':''):'—'}${s.cert?'<br>'+s.cert:''}${s.nota?'<br>'+s.nota:''}${s.discordanza?'<br><i>Fonti in disaccordo: '+s.discordanza+'</i>':''}${s.verifica?'<br><i>Da verificare: '+s.verifica+'</i>':''}`;
+
+/* scaletta e audio */
+FQ.scaletta();const nav=$('#nav');
+const snd=document.createElement('button');snd.className='snd';snd.textContent='♪ Audio: spento';nav.appendChild(snd);
+/* audio: giro di basso a 12 battute in Mi con eco slap-back (120 ms), 160 bpm */
+let ac=null,tm=null;snd.onclick=()=>{if(tm){clearInterval(tm);tm=null;snd.textContent='♪ Audio: spento';document.body.classList.remove('playing');return}
+ ac=ac||new AudioContext();const out=ac.createGain();out.gain.value=.09;const dl=ac.createDelay();dl.delayTime.value=.12;const fb=ac.createGain();fb.gain.value=.35;out.connect(ac.destination);out.connect(dl);dl.connect(fb).connect(ac.destination);
+ const bars=[82.41,82.41,82.41,82.41,110,110,82.41,82.41,123.47,110,82.41,123.47],pat=[1,1.26,1.5,1.68];let i=0;
+ const hit=()=>{const f=bars[Math.floor(i/4)%12]*pat[i%4],t=ac.currentTime;const o=ac.createOscillator();o.type='triangle';o.frequency.value=f;const e=ac.createGain();e.gain.setValueAtTime(1,t);e.gain.exponentialRampToValueAtTime(.01,t+.25);o.connect(e).connect(out);o.start(t);o.stop(t+.3);i++};
+ hit();tm=setInterval(hit,375);snd.textContent='♪ Audio: acceso (160 bpm)';document.body.classList.add('playing')};
+
+/* KPI */
+$('#k2').textContent=D.singoli.filter(s=>s.band==='elvis'&&/^Sun/.test(s.etichetta||'')).length;
+$('#k3').textContent=D.singoli.filter(s=>s.picco_uk===1&&s.uscita<'1962').length;
+/* ingresso dei grafici */
+const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target)}}),{rootMargin:'0px 0px -15% 0px'});$$('.cf.rv').forEach(f=>rvIO.observe(f));
+
+/* intro: un 78 giri giallo che gira quando l'audio è acceso */
+(function(){const s=el('svg',{viewBox:'0 0 560 560'},$('#art'));const df=el('defs',{},s);
+ const rg=el('radialGradient',{id:'vin'},df);[[0,'#2b231c'],[.6,'#120e0b'],[1,'#2b231c']].forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},rg));
+ const d=el('g',{class:'disc'},s);el('circle',{cx:280,cy:280,r:270,fill:'url(#vin)',stroke:'#000','stroke-width':3},d);
+ for(let r=262;r>130;r-=5)el('circle',{cx:280,cy:280,r,fill:'none',stroke:r%15?'#2e261f':'#3a3027','stroke-width':1},d);
+ el('path',{d:'M110 170 A200 200 0 0 1 300 82',fill:'none',stroke:'#fff','stroke-opacity':.18,'stroke-width':10,'stroke-linecap':'round'},d);
+ el('circle',{cx:280,cy:280,r:118,fill:C.sun,stroke:'#1d1712','stroke-width':3},d);
+ for(let k=0;k<16;k++){const a=k*Math.PI/8;el('line',{x1:280+40*Math.cos(a),y1:280+40*Math.sin(a),x2:280+108*Math.cos(a),y2:280+108*Math.sin(a),stroke:'#c98f00','stroke-width':k%2?3:6,'stroke-linecap':'round'},d)}
+ el('circle',{cx:280,cy:280,r:36,fill:C.sun,stroke:'#1d1712','stroke-width':2},d);
+ const tp=el('path',{id:'arc',d:'M200 280 A80 80 0 0 1 360 280',fill:'none'},df);const t=el('text',{style:'font:400 22px Alfa Slab One,serif;fill:#1d1712;letter-spacing:.06em'},d);const tpth=el('textPath',{href:'#arc','startOffset':'50%','text-anchor':'middle'},t);tpth.textContent='706 UNION';
+ tx(d,280,345,'MEMPHIS · 1954',{'text-anchor':'middle',style:'font:600 13px IBM Plex Mono,monospace;fill:#1d1712;letter-spacing:.18em'});
+ tx(d,280,368,'78 GIRI',{'text-anchor':'middle',style:'font:600 11px IBM Plex Mono,monospace;fill:#1d1712;letter-spacing:.3em'});
+ el('circle',{cx:280,cy:280,r:7,fill:'#1d1712'},d);
+})();
+
+/* ---------- grafici con Observable Plot ---------- */
+const Pl=window.Plot;
+if(!Pl)throw new Error('Plot non caricato');
+const W=900,base=o=>Object.assign({width:W,style:{background:'transparent',color:'currentColor',fontFamily:'IBM Plex Mono, monospace',fontSize:'11px',overflow:'visible'}},o);
+const yy2=y=>"'"+String(y).slice(2);
+function put(id,fig){const old=document.getElementById(id);fig.id=id;/* ridisegni: niente animazione d'ingresso ripetuta */if(old.tagName.toLowerCase()==='svg')fig.style.animation='none';fig.setAttribute('role','img');if(old.getAttribute('aria-label'))fig.setAttribute('aria-label',old.getAttribute('aria-label'));old.replaceWith(fig);return fig}
+/* Plot legge ariaLabel come canale per elemento: per ritrovare i segni uso la classe del gruppo */
+function nodes(fig,label){return [...fig.querySelectorAll(`g.m-${label} > *`)]}
+function dash(fig,label,data,fn){nodes(fig,label).forEach((n,i)=>{const v=data[i]&&fn(data[i]);if(v&&v!=='none')n.setAttribute('stroke-dasharray',v)})}
+/* tooltip, tocco ed evidenziazione: componente Segni dei grafici del design system */
+function bind(fig,label,data,html,click,enter){FQ.segni(fig,'m-'+label,data,{html,tocco:click,entra:enter})}
+const TXT=(data,o)=>{const fn=['dx','dy','textAnchor'].filter(k=>typeof o[k]==='function');if(!fn.length)return Pl.text(data,o);return data.map(d=>{const q=Object.assign({},o);fn.forEach(k=>q[k]=o[k](d));return Pl.text([d],q)})};
+const dt=s=>{const [y,m,g]=String(s).split('-').map(Number);return new Date(y,(m||7)-1,g||(m?15:1))};
+const short=(t,n=18)=>t.length>n?t.slice(0,n-1)+'…':t;
+const halo={stroke:'var(--halo)',strokeWidth:4,fill:'currentColor'};
+
+/* La radice comune: formazioni, con riproduzione degli anni */
+(function(){
+ const order=['brenston','elvis','cash','perkins','lewis','orbison'];const rows=[],keys=[];
+ order.forEach(b=>{keys.push(b+'|#');const seen=new Set();D.membri.filter(m=>m.band===b).forEach(m=>{const k=b+'|'+m.persona;if(!seen.has(k)){seen.add(k);keys.push(k)}rows.push(Object.assign({k,a1:Math.min(m.a,1970)+1},m))})});
+ const people=[...new Set(D.membri.map(m=>m.persona))].sort();const cnt={};D.membri.forEach(m=>(cnt[m.persona]=cnt[m.persona]||new Set()).add(m.band));const crossers=new Set(people.filter(p=>cnt[p].size>1));
+ $('#treeLg').innerHTML=order.map(b=>`<span><i style="background:${cb(b)}"></i>${GR[b]}</span>`).join('')+'<span><i class="dash"></i>anni dedotti</span>';
+ const s=$('#selP');s.innerHTML='<option value="">— tutti i musicisti —</option>'+people.map(p=>`<option>${p.replace(/"/g,'&quot;')}</option>`).join('');
+ let cur='',onlyX=false,yr=null;const on=m=>(cur?m.persona===cur:onlyX?crossers.has(m.persona):true)&&(!yr||(m.da<=yr&&m.a>=yr));
+ function draw(){
+  const vis=yr?rows.filter(m=>m.da<=yr&&m.a>=yr):[];
+  const fig=Pl.plot(base({height:keys.length*14+50,marginLeft:200,marginTop:26,
+   x:{domain:[1950,1971],label:null,tickFormat:yy2,ticks:d3.range(1950,1972,2),grid:true,axis:'top'},
+   y:{domain:keys,label:null,tickFormat:k=>{const [b,p]=k.split('|');return p==='#'?'▌'+GR[b].toUpperCase():p},tickSize:0},
+   marks:[Pl.rect([0],{x1:1954.5,x2:1958.5,fill:C.sun,fillOpacity:.13}),
+    TXT(['gli anni della Sun'],{x:1956.5,frameAnchor:'bottom',dy:14,text:d=>d,fill:'currentColor',opacity:.6}),
+    Pl.barX(rows,{x1:'da',x2:'a1',y:'k',fill:d=>cb(d.band),fillOpacity:d=>on(d)?1:.12,stroke:d=>d.verifica?C.ink:'none',strokeDasharray:'2 2',insetTop:2,insetBottom:2,rx:3,className:'m-barre'}),
+    yr?Pl.ruleX([yr+.5],{stroke:C.spot,strokeWidth:2}):null,
+    yr?TXT([yr],{x:d=>d+.5,frameAnchor:'top',dy:-12,text:d=>d+' · '+vis.length+' in formazione',fill:C.spot,fontWeight:600,textAnchor:'start',dx:4}):null]}));
+  const f=put('tree',fig);
+  bind(f,'barre',rows,m=>`<b>${m.persona}</b><br>${GR[m.band]} · ${m.ruolo} · ${m.da}–${m.a}${m.nota?'<br>'+m.nota:''}${m.verifica?'<br><i>Da verificare: '+m.verifica+'</i>':''}`,m=>{cur=cur===m.persona?'':m.persona;s.value=cur;draw()});
+  if(cur){const list=D.membri.filter(m=>m.persona===cur).sort((a,b)=>a.da-b.da);$('#treeCard').innerHTML=`<b>${cur}</b> · `+list.map(m=>`${GR[m.band]} ${m.da}–${m.a} (${m.ruolo})`).join(' → ')}
+  else if(onlyX)$('#treeCard').innerHTML=`<b>${[...crossers].join(', ')}</b>: dalla band di Carl Perkins (dal 1953, batteria in Blue Suede Shoes) ai Tennessee Three di Johnny Cash (dal 1960).`;
+  else if(yr)$('#treeCard').innerHTML=`<b>${yr}</b> · in formazione: `+[...new Set(vis.map(m=>m.persona))].join(', ');
+  else $('#treeCard').textContent='Tocca una barra o scegli un musicista dal menu: vedi il suo percorso.'}
+ draw();s.onchange=()=>{cur=s.value;draw()};
+ $('#onlyX').onclick=e=>{onlyX=!onlyX;e.target.setAttribute('aria-pressed',onlyX);draw()};
+ const range=$('#yr');const setY=v=>{yr=v>1970?null:v;range.value=v;$('#yrv').textContent=yr||'tutti';draw()};range.oninput=e=>setY(+e.target.value);
+ let pt=null;$('#treePlay').onclick=e=>{const b=e.currentTarget;if(pt){clearInterval(pt);pt=null;b.setAttribute('aria-pressed',false);b.textContent='▶ Scorri gli anni';return}
+  b.setAttribute('aria-pressed',true);b.textContent='❚❚ Pausa';let v=1950;setY(v);pt=setInterval(()=>{v++;if(v>1970){clearInterval(pt);pt=null;b.setAttribute('aria-pressed',false);b.textContent='▶ Scorri gli anni';setY(1971);return}setY(v)},650)};
+})();
+
+/* 706 Union Avenue: mappa disegnata a mano + Scrollama */
+(function(){
+ const svg=$('#mMap'),lo0=-90.08,lo1=-89.975,la0=35.035,la1=35.158,X=lo=>30+(lo-lo0)/(lo1-lo0)*540,Y=la=>445-(la-la0)/(la1-la0)*410;
+ const df=el('defs',{},svg);const pat=el('pattern',{id:'blk',width:14,height:14,patternUnits:'userSpaceOnUse'},df);el('rect',{width:14,height:14,fill:'#271f19'},pat);el('rect',{x:1,y:1,width:12,height:12,fill:'#2f261f'},pat);
+ el('rect',{x:0,y:0,width:600,height:470,fill:'url(#blk)'},svg);
+ /* il fiume e i viali, disegnati come su una pianta turistica */
+ el('path',{d:`M${X(-90.072)},0 C${X(-90.062)},120 ${X(-90.082)},250 ${X(-90.07)},330 S${X(-90.09)},440 ${X(-90.085)},470 L0,470 L0,0Z`,fill:'#3b5770'},svg);
+ tx(svg,X(-90.076),300,'MISSISSIPPI',{fill:'#9fc0dc',style:'font:600 11px IBM Plex Mono,monospace;letter-spacing:.3em',transform:`rotate(-80 ${X(-90.076)} 300)`});
+ const road=(d,w=5)=>el('path',{d,fill:'none',stroke:'#5a4a3a','stroke-width':w,'stroke-linecap':'round'},svg);
+ road(`M${X(-90.06)},${Y(35.1392)} L${X(-89.975)},${Y(35.1392)}`,6);tx(svg,X(-90.02),Y(35.1392)+16,'Union Ave',{fill:'#cbbfa6',style:'font-size:10px'});
+ road(`M${X(-90.053)},${Y(35.16)} L${X(-90.053)},${Y(35.10)} L${X(-90.035)},${Y(35.07)} L${X(-90.0229)},${Y(35.03)}`,5);tx(svg,X(-90.03),Y(35.075),'Hwy 51 / Elvis Presley Blvd',{fill:'#cbbfa6',style:'font-size:10px',transform:`rotate(62 ${X(-90.03)} ${Y(35.075)})`});
+ el('ellipse',{cx:X(-89.992),cy:Y(35.147),rx:34,ry:16,fill:'#2f5a3a',opacity:.8},svg);tx(svg,X(-89.992),Y(35.147)-22,'Overton Park',{'text-anchor':'middle',fill:'#9fd0a8',style:'font-size:10px'});
+ const ids=['sun','madison','whbq','shell','graceland'],P={};const route=el('path',{fill:'none',stroke:C.sun,'stroke-width':2.5,class:'marchia',opacity:0},svg);
+ const off={sun:[16,-10,'start'],madison:[-14,-14,'end'],whbq:[-14,18,'end'],shell:[-10,22,'end'],graceland:[16,4,'start']};
+ D.luoghi.filter(l=>ids.includes(l.id)).forEach(p=>{const g=el('g',{},svg),cx=X(p.lon),cy=Y(p.lat);const ring=el('circle',{cx,cy,r:10,fill:'none',stroke:C.spot,'stroke-width':3,opacity:0},g);
+  const c=el('circle',{cx,cy,r:9,fill:C.sun,stroke:'#1d1712','stroke-width':2,class:'hit'},g);const o=off[p.id];
+  tx(g,cx+o[0],cy+o[1],p.nome.replace(' (oggi Levitt Shell)','').replace('Memphis Recording Service / ','').replace('Sam C. Phillips Recording Studio','639 Madison Ave.').replace(', Chisca Hotel',' · Hotel Chisca'),{class:'halo','text-anchor':o[2],style:'font-weight:600;stroke:#271f19;fill:#f3ead7'});
+  P[p.id]={c,ring,cx,cy};hov(c,`<b>${p.nome}</b>${p.indirizzo?'<br>'+p.indirizzo:''}${p.nota?'<br>'+p.nota:''}`)});
+ const ev=d=>D.eventi.find(e=>e.data===d);
+ const steps=[['1950-01-03','sun','706 Union Avenue'],['1951-03-03','sun','Rocket 88'],['1953','sun','Bear Cat, primo successo Sun'],['1953-08-15','sun','Il primo acetato di Presley'],['1954-07-05','sun',"That's All Right"],['1954-07-08','whbq','Su WHBQ, tre giorni dopo'],['1954-07-30','shell',"All'Overton Park Shell"],['1956-12-04','sun','Il quartetto da un milione'],['1957-03-19','graceland','Graceland, 102.500 dollari'],['1959','madison','639 Madison Avenue']];
+ const box=$('#mSteps');steps.forEach(([d,l,t])=>{const e=ev(d);if(!e)return;const s=document.createElement('div');s.className='step';s.dataset.l=l;s.dataset.t=t;s.innerHTML=`<div><small>${fmtD(d)}</small><p>${e.evento}</p></div>`;box.appendChild(s)});
+ function show(i){const st=$$('#mSteps .step');st.forEach((s,j)=>s.classList.toggle('on',j===i));const s=st[i];if(!s)return;$('#mT').textContent=s.dataset.t;const l=s.dataset.l;
+  for(const k in P){const on=k===l;P[k].c.setAttribute('r',on?13:9);P[k].c.setAttribute('fill',on?C.spot:C.sun);P[k].ring.setAttribute('opacity',on?1:0);P[k].ring.classList.toggle('pulse',on)}
+  const a=P.sun,b=P[l];if(l!=='sun'){route.setAttribute('d',`M${a.cx},${a.cy} Q${(a.cx+b.cx)/2},${Math.min(a.cy,b.cy)-60} ${b.cx},${b.cy}`);route.setAttribute('opacity',1)}else route.setAttribute('opacity',0)}
+ if(window.scrollama)scrollama().setup({step:'#mSteps .step',offset:.55}).onStepEnter(r=>show(r.index));else show(0);show(0);
+})();
+
+/* Elvis alla Sun: linea del tempo su tre corsie */
+(function(){
+ const lane={registrazione:'Sessioni',uscita:'Singoli Sun',altro:'Radio, palco, contratti'};
+ const ev=D.eventi.filter(e=>e.band==='elvis'&&e.data>='1953'&&e.data<'1956'&&e.tipo!=='uscita').map(e=>Object.assign({d:dt(e.data),L:e.tipo==='registrazione'?lane.registrazione:lane.altro},e));
+ const ss=D.singoli.filter(s=>s.band==='elvis'&&/^Sun/.test(s.etichetta||'')).map(s=>Object.assign({d:dt(s.uscita),L:lane.uscita,lab:s.etichetta.replace('Sun ','Sun '),cty:s.picco_country?'country n. '+s.picco_country:'fuori classifica'},s));
+ let focus=null;
+ function draw(){const op=d=>!focus||focus(d)?1:.15;
+  const fig=Pl.plot(base({height:330,marginLeft:180,marginRight:30,marginTop:36,marginBottom:36,
+   x:{type:'time',domain:[new Date(1953,6,1),new Date(1955,11,31)],label:null,grid:true,ticks:'3 months',tickFormat:d=>d.getMonth()===0?String(d.getFullYear()):['','','','apr','','','lug','','','ott','',''][d.getMonth()]},
+   y:{domain:[lane.registrazione,lane.uscita,lane.altro],label:null,tickSize:0},
+   marks:[Pl.ruleY(Object.values(lane),{stroke:'currentColor',strokeOpacity:.18,strokeWidth:8}),
+    Pl.ruleX([new Date(1955,10,21)],{stroke:C.spot,strokeWidth:2}),
+    TXT(['RCA Victor, 40.000 $ →'],{x:new Date(1955,10,21),frameAnchor:'top',dy:-20,text:d=>d,textAnchor:'end',dx:-4,fill:C.spot,fontWeight:600}),
+    Pl.dot(ev.filter(e=>e.L===lane.registrazione),{x:'d',y:'L',r:7,fill:C.elvis,stroke:C.ink,opacity:op,className:'m-sess'}),
+    Pl.dot(ev.filter(e=>e.L===lane.altro),{x:'d',y:'L',r:9,symbol:'triangle',fill:C.sun,stroke:C.ink,strokeWidth:1.5,opacity:op,className:'m-altro'}),
+    Pl.dot(ss,{x:'d',y:'L',r:12,symbol:'diamond2',fill:d=>d.picco_country?C.elvis:'var(--surface)',stroke:C.ink,strokeWidth:2,opacity:op,className:'m-sing'}),
+    TXT(ss.map((s,i)=>Object.assign({up:i%2===1},s)),{x:'d',y:'L',text:'lab',dy:d=>d.up?-36:26,fontWeight:600,...halo,opacity:op}),
+    TXT(ss.map((s,i)=>Object.assign({up:i%2===1},s)),{x:'d',y:'L',text:'cty',dy:d=>d.up?-23:39,...halo,opacity:op})]}));
+  const f=put('sun',fig);const card=x=>$('#sunCard').innerHTML=x;
+  const sess=ev.filter(e=>e.L===lane.registrazione),alt=ev.filter(e=>e.L===lane.altro);
+  bind(f,'sess',sess,e=>`<b>${fmtD(e.data)}</b><br>${e.evento}`,e=>card(`<b>${fmtD(e.data)}</b> · ${e.evento} · <a href="${e.fonte}">fonte</a>`));
+  bind(f,'altro',alt,e=>`<b>${fmtD(e.data)}</b><br>${e.evento}`,e=>card(`<b>${fmtD(e.data)}</b> · ${e.evento}${e.verifica?' · <i>'+e.verifica+'</i>':''} · <a href="${e.fonte}">fonte</a>`));
+  dash(f,'altro',alt,e=>e.verifica?'3 2':'none');dash(f,'sing',ss,s=>s.picco_country?'none':'4 3');
+  bind(f,'sing',ss,sInfo,s=>card(sInfo(s)))}
+ draw();
+ chips($('#sunCtl'),[['Tutto',null],['Solo le sessioni',d=>d.tipo==='registrazione'],['Solo i singoli',d=>!!d.etichetta],['Radio, palco e contratti',d=>d.L==='Radio, palco, contratti']],v=>{focus=v;draw()});
+})();
+
+/* Il re in due classifiche: manubri USA–UK, con riproduzione nel tempo */
+(function(){
+ /* etichette dirette: posizione scelta a mano per non toccare punti e altre scritte, con un filo verso il punto */
+ const LS={'Heartbreak Hotel':{ly:33,la:'start',lx:-4,ldy:10,lt:'Heartbreak Hotel'},"Don't Be Cruel":{ly:70,la:'start',lx:-4,ldy:10,lt:"Don't Be Cruel / Hound Dog"},'All Shook Up':{ly:2.6,la:'start',lx:6},'One Night':{ly:6,ldy:10},"It's Now or Never":{ly:5,ldy:10}};
+ const LB=data=>data.filter(d=>d.v&&LS[d.a]).map(d=>Object.assign({lt:d.a},LS[d.a],{d:d.d,us:d.us,uk:d.uk,ly:Math.max(LS[d.a].ly,Math.max(d.us,d.uk))}));
+ const ss=D.singoli.filter(s=>s.band==='elvis'&&!/^Sun/.test(s.etichetta||'')&&s.uscita<'1961').map(s=>Object.assign({d:dt(s.uscita),us:s.picco_us||150,uk:s.picco_uk||150},s)).sort((a,b)=>a.d-b.d);
+ /* singoli con solo l'anno: li distribuisco nell'anno per non sovrapporli, segnalando la data incerta */
+ const byY={};ss.forEach(s=>{if(String(s.uscita).length===4){(byY[s.uscita]=byY[s.uscita]||[]).push(s)}});Object.entries(byY).forEach(([y,a])=>a.forEach((s,i)=>{s.d=new Date(+y,Math.round((i+1)*12/(a.length+1))-1,15);s.incerta=true}));
+ let upto=ss.length,period=null;
+ function draw(){const vis=(s,i)=>i<upto&&(!period||period(s));
+  const data=ss.map((s,i)=>Object.assign({v:vis(s,i)},s));
+  const fig=Pl.plot(base({height:400,marginLeft:56,marginTop:20,marginBottom:34,
+   x:{type:'time',domain:[new Date(1956,0,1),new Date(1961,0,31)],label:null,grid:false},
+   y:{type:'log',domain:[1,150],reverse:true,label:null,ticks:[1,2,3,5,10,20,50,100],tickFormat:v=>'n. '+v,grid:true},
+   marks:[Pl.rect([0],{x1:new Date(1958,2,24),x2:new Date(1960,2,5),y1:1,y2:150,fill:C.sun,fillOpacity:.12}),
+    TXT(['servizio militare'],{x:new Date(1959,2,15),y:120,text:d=>d,fill:C.sun,fontWeight:600}),
+    Pl.ruleY([150],{stroke:'currentColor',strokeDasharray:'3 3',strokeOpacity:.5}),
+    Pl.link(data,{x1:'d',x2:'d',y1:'us',y2:'uk',stroke:'currentColor',strokeOpacity:d=>d.v?.7:.06,strokeWidth:2,className:'m-link'}),
+    Pl.dot(data,{x:'d',y:'us',r:7,fill:'#fff',stroke:C.ink,strokeWidth:1.5,opacity:d=>d.v?1:.08,className:'m-us'}),
+    Pl.dot(data,{x:'d',y:'uk',r:7,fill:C.elvis,stroke:'#fff',strokeWidth:1.5,opacity:d=>d.v?1:.08,className:'m-uk'}),
+    Pl.link(LB(data),{x1:'d',x2:'d',y1:d=>Math.max(d.us,d.uk),y2:d=>d.ly,stroke:'currentColor',strokeOpacity:.45,strokeDasharray:'2 3'}),
+    TXT(LB(data),{x:'d',y:'ly',text:'lt',dx:d=>d.lx||0,dy:d=>d.ldy||0,textAnchor:d=>d.la||'middle',...halo,fontWeight:600})]}));
+  const f=put('dumb',fig);dash(f,'link',data,d=>d.picco_us&&d.picco_uk?'none':'4 3');
+  const h=s=>sInfo(s)+(s.incerta?'<br><i>Solo l\'anno: posizione nel tempo indicativa.</i>':'');
+  bind(f,'us',data,h,s=>$('#dumbCard').innerHTML=h(s),s=>s&&($('#dumbCard').innerHTML=`<b>${s.a}</b> · USA ${s.picco_us?'n. '+s.picco_us:'—'} · UK ${s.picco_uk?'n. '+s.picco_uk:'—'}`));
+  bind(f,'uk',data,h,s=>$('#dumbCard').innerHTML=h(s),s=>s&&($('#dumbCard').innerHTML=`<b>${s.a}</b> · USA ${s.picco_us?'n. '+s.picco_us:'—'} · UK ${s.picco_uk?'n. '+s.picco_uk:'—'}`))}
+ draw();
+ const ctl=$('#dumbCtl');const army=s=>s.d>=new Date(1958,2,24)&&s.d<new Date(1960,2,5);
+ chips(ctl,[['Tutti',null],['Prima della leva',s=>s.d<new Date(1958,2,24)],['Durante la leva',army],['Dopo il congedo',s=>s.d>=new Date(1960,2,5)]],v=>{period=v;upto=ss.length;draw()});
+ let pt=null;$('#dumbPlay').onclick=e=>{const b=e.currentTarget;if(pt){clearInterval(pt);pt=null;b.setAttribute('aria-pressed',false);b.textContent='▶ Riproduci in ordine di uscita';upto=ss.length;draw();return}
+  b.setAttribute('aria-pressed',true);b.textContent='❚❚ Ferma';period=null;ctl.querySelectorAll('.chip').forEach((c,i)=>c.setAttribute('aria-pressed',i===0));upto=0;draw();pt=setInterval(()=>{upto++;draw();const s=ss[upto-1];if(s)$('#dumbCard').innerHTML=`<b>${fmtD(s.uscita)} · ${s.a}</b> · USA ${s.picco_us?'n. '+s.picco_us:'—'} · UK ${s.picco_uk?'n. '+s.picco_uk:'—'}`;if(upto>=ss.length){clearInterval(pt);pt=null;b.setAttribute('aria-pressed',false);b.textContent='▶ Riproduci in ordine di uscita'}},700)};
+})();
+
+/* Johnny Cash: barre a farfalla country | pop */
+(function(){
+ const ss0=D.singoli.filter(s=>s.band==='cash').map((s,i)=>Object.assign({i,col:/Columbia/.test(s.etichetta||''),t:s.a+' ('+String(s.uscita).slice(0,4)+')'},s));
+ const sc=v=>v?101-v:0;let sort='data';
+ function draw(){const ss=[...ss0].sort(sort==='country'?(a,b)=>(a.picco_country||999)-(b.picco_country||999):(a,b)=>a.i-b.i);
+  const rows=ss.flatMap(s=>[{s,k:'country',v:s.picco_country,x:-sc(s.picco_country)},{s,k:'pop',v:s.picco_us,x:sc(s.picco_us)}]);
+  const fill=r=>r.s.col?'#c9d6ec':C.cash;
+  /* ogni brano: titolo sopra, barre sotto; country a sinistra, pop a destra */
+  const T=ss.map(s=>s.t+' · '+(s.col?'Columbia':'Sun'));
+  const fig=Pl.plot(base({width:620,height:ss.length*46+50,marginLeft:14,marginRight:14,marginTop:34,marginBottom:6,
+   x:{domain:[-118,118],label:null,ticks:[-100,-50,50,100],tickFormat:v=>'n. '+(101-Math.abs(v)),grid:true,axis:'top'},
+   y:{domain:ss.map(s=>s.t),label:null,axis:null,paddingInner:0},
+   marks:[Pl.barX(rows.filter(r=>r.v),{x:'x',y:d=>d.s.t,fill,stroke:C.ink,strokeWidth:1,insetTop:21,insetBottom:6,className:'m-barre'}),
+    Pl.ruleX([0],{stroke:'currentColor',strokeWidth:2}),
+    TXT(rows.filter(r=>r.v),{x:'x',y:d=>d.s.t,dy:7,text:d=>'n. '+d.v,dx:d=>d.x<0?-5:5,textAnchor:d=>d.x<0?'end':'start',...halo,fontWeight:600}),
+    TXT(rows.filter(r=>!r.v),{x:d=>d.k==='pop'?4:-4,y:d=>d.s.t,dy:7,text:()=>'non entra',textAnchor:d=>d.k==='pop'?'start':'end',opacity:.7}),
+    Pl.text(ss,{x:0,y:'t',dy:-10,text:(d,i)=>T[ss.indexOf(d)],fontWeight:600,...halo}),
+    TXT(['◀ COUNTRY','POP ▶'],{x:d=>d==='POP ▶'?6:-6,frameAnchor:'top',dy:-28,text:d=>d,textAnchor:d=>d==='POP ▶'?'start':'end',fontWeight:600})]}));
+  const f=put('cash',fig);bind(f,'barre',rows.filter(r=>r.v),r=>sInfo(r.s))}
+ draw();chips($('#cashCtl'),[['In ordine di uscita','data'],['Dal miglior country','country']],v=>{sort=v;draw()});
+})();
+
+/* Carl Perkins: pendenze delle due versioni */
+(function(){
+ const p=D.singoli.find(s=>s.band==='perkins'&&s.a==='Blue Suede Shoes'),e=D.singoli.find(s=>s.band==='elvis'&&s.a==='Blue Suede Shoes');
+ const cols=[['Billboard pop','picco_us'],['Billboard country','picco_country'],['Regno Unito','picco_uk']];
+ const pts=[];[[p,'perkins'],[e,'elvis']].forEach(([s,b])=>cols.forEach(([n,k])=>{if(s[k])pts.push({b,n,v:s[k],s})}));
+ /* in UK sono al n. 9 e al n. 10: scosto di lato le due serie per non sovrapporle */
+ let hi=null;
+ function draw(){const op=d=>!hi||hi===d.b?1:.2;
+  const fig=Pl.plot(base({width:560,height:380,marginLeft:50,marginRight:40,marginTop:30,marginBottom:40,
+   x:{domain:cols.map(c=>c[0]),label:null,padding:.3,axis:'bottom'},
+   y:{type:'log',domain:[1,30],reverse:true,label:null,ticks:[1,2,3,5,10,20],tickFormat:v=>'n. '+v,grid:true},
+   marks:[Pl.line(pts.filter(d=>d.b==='perkins'),{x:'n',y:'v',dx:-8,stroke:cb('perkins'),strokeWidth:4,opacity:op,marker:'none'}),Pl.line(pts.filter(d=>d.b==='elvis'),{x:'n',y:'v',dx:8,stroke:d=>cb(d.b),strokeWidth:4,opacity:op,marker:'none'}),
+    Pl.dot(pts,{x:'n',y:'v',dx:-8,filter:d=>d.b==='perkins',r:13,fill:d=>cb(d.b),stroke:'#fff',strokeWidth:2,opacity:op,className:'m-pt'}),Pl.dot(pts,{x:'n',y:'v',dx:8,filter:d=>d.b==='elvis',r:13,fill:d=>cb(d.b),stroke:'#fff',strokeWidth:2,opacity:op,className:'m-pt'}),
+    TXT(pts,{x:'n',y:'v',text:d=>d.v,dx:d=>d.b==='elvis'?8:-8,fill:'#fff',fontWeight:600,fontSize:11,opacity:op}),
+    TXT([{n:'Billboard country',v:22,t:'Presley: non entra'}],{x:'n',y:'v',text:'t',fill:'currentColor',opacity:.7})]}));
+  const f=put('bss',fig);bind(f,'pt',pts,d=>`<b>${BN[d.b]}</b> · ${d.n}: n. ${d.v}`+(d.s.discordanza?'<br><i>'+d.s.discordanza+'</i>':''),null,d=>{const b=d?d.b:null;/* evidenzio sul posto, senza ridisegnare */
+   nodes(f,'pt').forEach((n,i)=>n.style.opacity=!b||pts[i].b===b?1:.2);
+   [...f.querySelectorAll('g[aria-label="line"] > path')].forEach((n,i)=>n.style.opacity=!b||['perkins','elvis'][i]===b?1:.2);
+   [...f.querySelectorAll('g[aria-label="text"] > text')].forEach((n,i)=>{if(pts[i])n.style.opacity=!b||pts[i].b===b?1:.2})})}
+ draw();
+})();
+
+/* Jerry Lee Lewis: prima e dopo Londra */
+(function(){
+ const ss=D.singoli.filter(s=>s.band==='lewis'&&s.uscita>='1957').map(s=>Object.assign({d:dt(s.uscita),us:s.picco_us||150,uk:s.picco_uk||150},s)).sort((a,b)=>a.d-b.d);
+ let show={us:true,uk:true};
+ function draw(){const L=new Date(1958,4,22);
+  const fig=Pl.plot(base({height:380,marginLeft:56,marginTop:30,marginBottom:34,marginRight:20,
+   x:{type:'time',domain:[new Date(1957,0,1),new Date(1963,0,1)],label:null},
+   y:{type:'log',domain:[1,150],reverse:true,label:null,ticks:[1,2,3,5,10,20,50,100],tickFormat:v=>'n. '+v,grid:true},
+   marks:[Pl.rect([0],{x1:L,x2:new Date(1963,0,1),y1:1,y2:150,fill:C.lewis,fillOpacity:.07}),
+    Pl.rect([0],{x1:new Date(1957,0,1),x2:L,y1:1,y2:10,fill:C.sun,fillOpacity:.18}),
+    TXT(['primi dieci'],{x:new Date(1957,1,1),y:9,text:d=>d,textAnchor:'start',fill:'currentColor',opacity:.6}),
+    Pl.ruleX([L],{stroke:C.spot,strokeWidth:2.5}),TXT(['22/5/1958 · Heathrow'],{x:L,frameAnchor:'top',dy:-18,text:d=>d,textAnchor:'start',dx:4,fill:C.spot,fontWeight:600}),
+    Pl.ruleY([150],{stroke:'currentColor',strokeDasharray:'3 3',strokeOpacity:.5}),TXT(['fuori classifica'],{x:new Date(1962,11,1),y:150,dy:-8,text:d=>d,textAnchor:'end',opacity:.6}),
+    show.uk?Pl.line(ss,{x:'d',y:'uk',stroke:'#f0b9d2',strokeWidth:2,curve:'linear'}):null,
+    show.us?Pl.line(ss,{x:'d',y:'us',stroke:C.lewis,strokeWidth:3,curve:'linear'}):null,
+    show.uk?Pl.dot(ss,{x:'d',y:'uk',r:d=>d.picco_uk?6:3,fill:'#f0b9d2',stroke:C.ink,className:'m-uk'}):null,
+    show.us?Pl.dot(ss,{x:'d',y:'us',r:d=>d.picco_us?7:3,fill:C.lewis,stroke:C.ink,className:'m-us'}):null,
+    TXT(ss.filter(s=>s.picco_us&&s.picco_us<=10),{x:'d',y:'us',text:d=>d.a.replace(' Going On',''),dx:10,textAnchor:'start',...halo,fontWeight:600})]}));
+  const f=put('lewis',fig);if(show.us)bind(f,'us',ss,sInfo);if(show.uk)bind(f,'uk',ss,sInfo)}
+ draw();chips($('#lewisCtl'),[['USA e Regno Unito',{us:true,uk:true}],['Solo Billboard',{us:true,uk:false}],['Solo Regno Unito',{us:false,uk:true}]],v=>{show=v;draw()});
+})();
+
+/* Il quartetto da un milione: la foto ridisegnata come schema */
+(function(){
+ const svg=$('#mdq');const P=[['Elvis Presley','elvis',110,300,'RCA Victor',false,'Arriva nel primo pomeriggio con Marilyn Evans e se ne va prima della fine. È già alla RCA Victor da un anno.'],['Carl Perkins','perkins',230,345,'Sun',false,'Sta registrando; con lui Jay e Clayton Perkins e W.S. Holland nei primi brani, Charles Underwood alla chitarra ritmica.'],['Jerry Lee Lewis','lewis',370,345,'Sun',false,'Al pianoforte (un Wurlitzer Spinet) per la sessione di Perkins e per quasi tutta la jam.'],['Johnny Cash','cash',490,300,'Sun',true,'Per la sua autobiografia è il primo ad arrivare e l\'ultimo ad andarsene; per Guralnick si ferma poco; per Escott forse arriva solo alla fine. La sua voce non si sente nei nastri.']];
+ el('rect',{x:30,y:30,width:540,height:440,fill:'none',stroke:'currentColor','stroke-opacity':.3,'stroke-width':2,'stroke-dasharray':'2 6'},svg);
+ tx(svg,300,64,'SUN RECORD COMPANY · 706 UNION AVENUE',{'text-anchor':'middle',style:'font:600 12px IBM Plex Mono,monospace;letter-spacing:.14em;fill:currentColor'});
+ tx(svg,300,84,'martedì 4 dicembre 1956',{'text-anchor':'middle',style:'font-size:12px;fill:currentColor;opacity:.7'});
+ const pg=el('g',{},svg);el('rect',{x:220,y:130,width:160,height:90,rx:6,fill:'#1d1712',stroke:C.sun,'stroke-width':2},pg);for(let k=0;k<14;k++)el('rect',{x:230+k*10.5,y:190,width:8,height:24,fill:k%2?'#f3ead7':'#ddd2bb'},pg);tx(pg,300,160,'pianoforte',{'text-anchor':'middle',fill:C.sun,style:'font-size:11px'});
+ P.forEach(([n,b,cx,cy,lab,disp,t],i)=>{const g=el('g',{class:'hit pop',style:`animation-delay:${.15*i}s`},svg);
+  el('line',{x1:cx,y1:cy,x2:300,y2:220,stroke:'currentColor','stroke-opacity':.5,'stroke-width':2,class:disp?'marchia':''},g);
+  el('circle',{cx,cy,r:36,fill:lab==='Sun'?C.sun:'#fff',stroke:cb(b),'stroke-width':7},g);
+  tx(g,cx,cy+5,n.split(' ').map(w=>w[0]).join(''),{'text-anchor':'middle',style:'font:400 20px Alfa Slab One,serif;fill:#1d1712'});
+  tx(g,cx,cy+56,n,{'text-anchor':'middle',style:'font-weight:600;fill:currentColor'});tx(g,cx,cy+72,lab+(disp?' · presenza discussa':''),{'text-anchor':'middle',style:'fill:currentColor;opacity:.7'});
+  hov(g,`<b>${n}</b><br>${t}`);g.addEventListener('click',()=>$('#mdqCard').innerHTML=`<b>${n}</b> · ${t}`)});
+ ['al banco Jack Clement · in sala Bob Johnson (Press-Scimitar),','Leo Sora (UPI) e George Pierce (foto)'].forEach((t,k)=>tx(svg,300,442+k*15,t,{'text-anchor':'middle',style:'font-size:10.5px;fill:currentColor;opacity:.8'}));
+})();
+
+/* Dopo il sole: anni alla Sun e croci delle perdite */
+(function(){
+ const CAT={'cuore':'#d9532b','tumore':'#8a6cc4','incidente':'#3f9a63','overdose':'#c8427f','suicidio':'#1d1712','ictus':'#5b82c4','malattia':'#b08a3e','vecchiaia/complicazioni':'#a39886','non resa pubblica':'#ffffff'};
+ const rows=[['brenston','Kings of Rhythm',1951.17,1951.6],['elvis','Elvis Presley',1954.55,1955.9],['cash','Johnny Cash',1955.47,1958.7],['perkins','Carl Perkins',1955.21,1958.5],['orbison','Roy Orbison',1956.35,1958.5],['lewis','Jerry Lee Lewis',1956.9,1963.5],['scena','Sam Phillips e la scena',1950,1969]].map(([b,n,s,e])=>({b,n,s,e}));
+ const deaths=D.morti.map(m=>Object.assign({n:(rows.find(r=>r.b===(m.band||'scena'))||rows[6]).n,x:yf(m.data)},m));
+ $('#lifeLg').innerHTML=Object.entries(CAT).map(([k,c])=>`<span><i style="background:${c}"></i>${k}</span>`).join('')+'<span>▮ anni alla Sun</span>';
+ let cat=null;
+ function draw(){const op=d=>!cat||d.categoria===cat?1:.12;
+  /* croci sovrapposte nello stesso anno: le alzo una sull'altra */
+  const st={};deaths.forEach(d=>{const k=d.n+Math.round(d.x/2.5);st[k]=(st[k]||0)+1;d.dy=-(st[k]-1)*13});
+  const fig=Pl.plot(base({height:rows.length*52+60,marginLeft:200,marginRight:20,marginTop:24,
+   x:{domain:[1950,2026],label:null,ticks:d3.range(1950,2030,10),tickFormat:d=>String(d),grid:true},
+   y:{domain:rows.map(r=>r.n),label:null,tickSize:0,padding:.4},
+   marks:[Pl.ruleY(rows,{x1:'e',x2:2026,y:'n',stroke:'currentColor',strokeOpacity:.35,strokeWidth:2}),
+    Pl.barX(rows,{x1:'s',x2:d=>Math.max(d.e,d.s+.4),y:'n',fill:d=>d.b==='scena'?C.sun:cb(d.b),stroke:C.ink,rx:3,className:'m-sun'}),
+    TXT(rows.filter(r=>r.b!=='scena'),{x:'e',y:'n',text:d=>{const m=Math.round((d.e-d.s)*12);return m<24?m+' mesi':Math.round(m/12)+' anni'},x:'s',dy:-23,textAnchor:'start',...halo,fontWeight:600}),
+    deaths.map(d=>Pl.dot([d],{x:'x',y:'n',dy:d.dy,symbol:'times',r:7,stroke:C.ink,strokeWidth:6,opacity:op(d)})),
+    deaths.map(d=>Pl.dot([d],{x:'x',y:'n',dy:d.dy,symbol:'times',r:7,stroke:CAT[d.categoria]||'#a39886',strokeWidth:3.5,opacity:op(d),className:'m-morte'}))]}));
+  const f=put('life',fig);
+  const ns=nodes(f,'morte');ns.forEach((n,i)=>{const d=deaths[i];n.classList.add('hit');hov(n,`<b>${d.persona}</b><br>${fmtD(d.data)} · ${d.causa}`);n.addEventListener('click',()=>$('#lifeCard').innerHTML=`<b>${d.persona}</b> · ${fmtD(d.data)}${d.luogo?' · '+d.luogo:''} · ${d.causa}${d.nota?' · '+d.nota:''}${d.discordanza?'<br><i>Fonti in disaccordo: '+d.discordanza+'</i>':''}${d.verifica?'<br><i>Da verificare: '+d.verifica+'</i>':''} · <a href="${d.fonte}">fonte</a>`)});
+  /* nodi raccolti in più gruppi: rilego ogni gruppo al suo dato */
+  [...f.querySelectorAll('g.m-morte')].forEach((g,i)=>{const d=deaths[i];if(!d)return;g.querySelectorAll('*').forEach(n=>{n.classList.add('hit');hov(n,`<b>${d.persona}</b><br>${fmtD(d.data)} · ${d.causa}`);n.addEventListener('click',()=>$('#lifeCard').innerHTML=`<b>${d.persona}</b> · ${fmtD(d.data)}${d.luogo?' · '+d.luogo:''} · ${d.causa}${d.nota?' · '+d.nota:''}${d.discordanza?'<br><i>Fonti in disaccordo: '+d.discordanza+'</i>':''}${d.verifica?'<br><i>Da verificare: '+d.verifica+'</i>':''} · <a href="${d.fonte}">fonte</a>`)})})}
+ draw();
+ chips($('#lifeCtl'),[['Tutte le cause',null],...[...new Set(D.morti.map(m=>m.categoria))].map(c=>[`<i style="display:inline-block;width:10px;height:10px;background:${CAT[c]};border:1px solid currentColor;margin-right:6px"></i>${c}`,c])],v=>{cat=v;draw()});
+})();
+
+/* Quello che resta: bolle e schede per artista */
+const certN=c=>{if(!c)return 0;const m=String(c).match(/RIAA:?\s*(?:(\d+)×\s*)?(Platino|Oro)/);if(!m)return 0;return m[2]==='Oro'?1:2*(+m[1]||1)};
+(function(){
+ const ss=D.singoli.filter(s=>ART.includes(s.band)&&s.picco_us&&s.uscita<'1962').map(s=>Object.assign({d:dt(String(s.uscita).length===4?s.uscita+'-07':s.uscita),n:certN(s.cert)},s)).sort((a,b)=>b.n-a.n);
+ /* singoli con solo l'anno: distribuiti nell'anno per non sovrapporli (posizione indicativa, detta nel tooltip) */
+ const byY={};ss.forEach(s=>{if(String(s.uscita).length===4)(byY[s.band+s.uscita]=byY[s.band+s.uscita]||[]).push(s)});Object.values(byY).forEach(a=>{a.sort((x,y)=>D.singoli.indexOf(x)-D.singoli.indexOf(y));a.forEach((s,i)=>{s.d=new Date(+s.uscita,Math.round((i+1)*12/(a.length+1))-1,15);s.incerta=true})});
+ const sInfoB=s=>sInfo(s)+(s.incerta?'<br><i>Solo l\'anno: posizione nel tempo indicativa.</i>':'');
+ $('#bubLg').innerHTML=ART.map(b=>`<span><i style="background:${cb(b)}"></i>${BN[b]}</span>`).join('')+'<span>○ senza certificazione nella fonte</span>';
+ let who=null,hover=null;
+ function draw(){const op=d=>(!who||d.band===who)&&(!hover||hover===d)?1:.15;
+  const LV={'Heartbreak Hotel':-36,"Don't Be Cruel":-60,'Jailhouse Rock':-36,'Are You Lonesome Tonight?':-36};const big=ss.filter(d=>d.band==='elvis'&&LV[d.a]);const fig=Pl.plot(base({height:470,marginLeft:56,marginTop:70,marginBottom:34,
+   x:{type:'time',domain:[new Date(1955,6,1),new Date(1962,0,1)],label:null},
+   y:{type:'log',domain:[1,100],reverse:true,label:null,ticks:[1,2,3,5,10,20,50,100],tickFormat:v=>'n. '+v,grid:true},
+   r:{type:'sqrt',domain:[0,8],range:[5,30]},
+   marks:[Pl.dot(ss,{x:'d',y:'picco_us',r:d=>d.n||0.0001,fill:d=>d.n?cb(d.band):'none',fillOpacity:.72,stroke:d=>d.n?'#fff':cb(d.band),strokeWidth:d=>d.n?1.2:2.5,opacity:op,className:'m-b'}),
+        TXT(ss.filter(d=>big.includes(d)||d.a==='Blue Suede Shoes'&&d.band==='perkins'||d.a==='Great Balls of Fire'||d.a==='I Walk the Line'||d.a==='Only the Lonely'),{x:'d',y:'picco_us',text:d=>d.a==="Don't Be Cruel"?"Don't Be Cruel / Hound Dog":d.a,dy:d=>big.includes(d)?LV[d.a]:(d.a==='Blue Suede Shoes'?20:0),dx:d=>big.includes(d)||d.a==='Blue Suede Shoes'?0:(d.a==='Great Balls of Fire'||d.a==='I Walk the Line'?-10:10),textAnchor:d=>big.includes(d)||d.a==='Blue Suede Shoes'?'middle':(d.a==='Great Balls of Fire'||d.a==='I Walk the Line'?'end':'start'),...halo,fontWeight:600,opacity:op})]}));
+  const f=put('bub',fig);bind(f,'b',ss,sInfoB,null,d=>{if((d||null)!==hover){hover=d;}})}
+ draw();
+ chips($('#bubCtl'),[['Tutti',null],...ART.map(b=>[BN[b],b])],v=>{who=v;draw()});
+ const box=$('#sm');ART.forEach(b=>{const al=D.singoli.filter(s=>s.band===b&&s.uscita<'1962').map(s=>Object.assign({d:dt(String(s.uscita).length===4?s.uscita+'-07':s.uscita)},s));if(!al.length)return;
+  const fig=document.createElement('figure');fig.className='cf';fig.innerHTML=`<h3 style="font-size:20px">${BN[b]}</h3><p class="sub2">${al.length} singoli · pop ○ · country ◆ · UK ● · in basso = fuori classifica</p><div class="s"></div>`;box.appendChild(fig);
+  const pts=[];al.forEach(s=>[['pop','picco_us'],['country','picco_country'],['UK','picco_uk']].forEach(([k,f])=>pts.push({s,k,v:s[f]||150})));
+  const p=Pl.plot(base({width:280,height:170,marginLeft:40,marginRight:10,marginTop:10,marginBottom:22,
+   x:{type:'time',domain:[new Date(1954,6,1),new Date(1962,0,1)],label:null,ticks:3,tickFormat:d=>"'"+String(d.getFullYear()).slice(2)},
+   y:{type:'log',domain:[1,150],reverse:true,label:null,ticks:[1,10,100],tickFormat:v=>v,grid:true},
+   marks:[Pl.dot(pts,{x:d=>d.s.d,y:'v',symbol:d=>d.k==='country'?'diamond2':'circle',r:d=>d.v<150?4:1.5,fill:d=>d.v>=150?'currentColor':d.k==='pop'?'#fff':d.k==='UK'?cb(b):C.sun,stroke:C.ink,strokeWidth:.8,className:'m-p'})]}));
+  fig.querySelector('.s').replaceWith(p);bind(p,'p',pts,d=>sInfo(d.s))});
+})();
+
+})()}catch(err){console.error(err);document.querySelectorAll('.scr').forEach(s=>{if(!s.querySelector('svg'))s.innerHTML='<p class="cap">Il grafico non si è caricato: ricarica la pagina.</p>'})}
+});
+</script>
+</body>
+</html>

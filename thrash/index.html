@@ -20,85 +20,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&family=Metal+Mania&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../comune/frequenze.css">
-<script src="../comune/frequenze.js" defer></script>
+<link rel="stylesheet" href="https://mmviti.github.io/frequenze-design-system/base/v1/frequenze.css">
+<script src="https://mmviti.github.io/frequenze-design-system/base/v1/frequenze.js" defer></script>
 <script src="../comune/vendor/d3-7.9.0.min.js" defer></script>
 <script src="../comune/vendor/plot-0.6.19.umd.min.js" defer></script>
 <script src="../comune/vendor/scrollama-3.2.0.min.js" defer></script>
-<style>
-/* VOICE: storia con i dati, diretta e veloce come un riff, mai macabra.
-   IDEA: il giubbotto di jeans con le toppe e la fanzine fotocopiata della Bay Area 1983–1988. Ogni capitolo è una traccia.
-   COLOUR: nero inchiostro #111010, carta osso #ece6da, spot rosso #ff2a1a (su chiaro #b3120a); un colore per band.
-   TYPE: titoli Metal Mania (cenno alla fanzine di Ron Quintana, da validare), testo Archivo, dati IBM Plex Mono (filo comune di Frequenze). */
-body.fq{color-scheme:light;--halo:var(--surface);--ink:#111010;--paper:#ece6da;--surface:#f7f3ea;--grey:#5a544c;--hair:#cfc6b6;--chrome:#d9d1c1;--spot:#ff2a1a;--spotD:#b3120a;
---fq-title:'Metal Mania',sans-serif;--fq-text:'Archivo',system-ui,sans-serif;
---metallica:#3f6fff;--exodus:#ff8a00;--testament:#a766ff;--deathangel:#00a89a;--possessed:#ff4fa3;--violence:#e8c400;--forbidden:#4fbf3a;--heathen:#b0875a;--sadus:#7d8fa6;--megadeth:#d23c3c;--slayer:#9a9a9a;--other:#8b8478}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body.fq{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--fq-text);overflow-x:clip}
-a{color:inherit}
-h1,h2,h3{font-family:var(--fq-title);font-weight:400;letter-spacing:.01em;line-height:1.05}
-.fq .nav b{color:var(--paper)}
-.hint{font:13px 'IBM Plex Mono',monospace;color:#c4bcae}
-/* intro */
-.intro{min-height:100vh;background:var(--ink);color:var(--paper);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4vw;align-items:center;padding:8vh 5vw}
-.intro h1{font-size:clamp(52px,8vw,124px);margin:0 0 14px;color:var(--paper);text-shadow:3px 3px 0 var(--spot)}
-.intro .sub{font-size:clamp(19px,2vw,26px);line-height:1.35;margin:0 0 18px;color:#ddd6ca;max-width:32ch}
-.intro .art{display:grid;place-items:center}
-.intro .art svg{width:100%;max-width:520px;height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
-.kpi{border-top:2px solid var(--chrome);padding-top:8px}
-.kpi b{font:800 clamp(24px,2.8vw,38px)/1.05 var(--fq-text);display:block;color:var(--spot)}
-.kpi span{display:block;font:12px/1.4 'IBM Plex Mono',monospace;color:#c4bcae}
-/* capitoli */
-.ch{padding:clamp(48px,8vw,110px) 5vw;border-top:1px solid var(--hair);position:relative}
-.ch.dk{background:var(--ink);color:var(--paper);border-top-color:#2a2622}
-.tk{display:inline-block;font:13px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px;border:1.5px dashed currentColor;outline:3px solid var(--ink);outline-offset:-6px;padding:6px 12px;background:var(--surface);color:var(--grey)}
-.dk .tk,.intro .tk{background:#1b1918;color:#c4bcae;outline-color:#3f3a35}
-.chh{max-width:820px;margin-bottom:28px}
-.chh h2{font-size:clamp(34px,4.6vw,64px);margin:0 0 18px;position:relative;display:inline-block}
-.chh h2::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:4px;background:var(--spotD);transform:skewX(-20deg)}
-.dk .chh h2::after{background:var(--spot)}
-.kick{font-size:clamp(19px,1.9vw,24px);line-height:1.32;margin:0 0 14px;max-width:46ch;font-weight:600}
-.lede{max-width:66ch;margin:0 0 .8em}
-.lede a{text-decoration-color:var(--spot);text-underline-offset:3px}
-/* grafici su fondo scuro */
-.dk .cf{background:#1b1918;color:var(--paper);border-color:#3f3a35}
-.dk .sub2,.dk .lg,.dk .cap{color:#bdb5a8}
-.dk .lg i{border-color:var(--paper)}
-.dk .chip{background:#1b1918;color:var(--paper);border-color:var(--paper)}
-.dk .chip[aria-pressed=true]{background:var(--paper);color:var(--ink)}
-.dk select{color:var(--paper)}.dk select option{color:#111}
-.dk .card{background:#24201d;color:var(--paper);border-color:#3f3a35}
-.fq .dk svg text{fill:var(--paper)}
-.fq .dk svg .halo{stroke:#1b1918}
-.fq .dk svg .ax text{fill:#a59d90}.fq .dk svg .ax line{stroke:#2f2b27}
-
-select{border:1.5px solid currentColor;background:transparent;color:inherit;padding:7px 8px;min-height:38px;font:14px 'IBM Plex Mono',monospace}
-.dk .step>div{background:#1b1918;color:var(--paper);border-color:#3f3a35}
-.dk .step.on>div{border-color:var(--spot)}
-.step small{display:block;font:12px 'IBM Plex Mono',monospace;color:#bdb5a8;margin-bottom:4px}
-.step p{margin:0}
-.steps{padding-bottom:30vh}
-.fig .cf{flex:1;display:flex;flex-direction:column;margin:0}
-.fig .scr{flex:1;display:flex;align-items:center}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-/* texture: grana da fotocopia */
-body.fq::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.08;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.patch{transform-box:fill-box;transform-origin:center;animation:sew .6s cubic-bezier(.2,1.4,.4,1) both}
-@keyframes sew{from{transform:scale(.3) rotate(-25deg);opacity:0}}
-.cf .scr svg{transition:opacity .7s ease,transform .7s ease}
-.cf.rv.in .scr svg{animation:rise .7s ease-out}@keyframes rise{from{opacity:0;transform:translateY(18px)}}
-.close{font:400 clamp(28px,4vw,54px)/1.1 var(--fq-title);max-width:26ch;margin:34px 0 8px}
-.close b{color:var(--spot);font-weight:400}
-.ospite{font-size:14px;border-left:4px solid var(--spot);padding:4px 0 4px 12px;max-width:66ch}
-@media (max-width:900px){.intro{grid-template-columns:1fr}.kpis{grid-template-columns:1fr}.fq .fig .cf{padding:10px 12px}}
-@media (prefers-reduced-motion:reduce){.patch{animation:none}.cf.rv.in .scr svg{animation:none}}
-#sm{grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr))!important}#sm svg{width:100%;height:auto;display:block}#sm .cf{min-width:0}
-.dk{--halo:#1b1918}
-.dk .cf{--surface:#1b1918}
-.fq svg[class^="plot"] text{fill:inherit}
-</style>
+<link rel="stylesheet" href="https://mmviti.github.io/frequenze-design-system/storie/thrash.css">
 </head>
 <body class="fq" data-fq-root="../">
 <div class="mbar"><button id="mnu" aria-expanded="false" aria-controls="nav">☰ Scaletta</button><span>Corde stoppate</span></div>
@@ -108,7 +35,7 @@ body.fq::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:60;
 </nav>
 <main>
 
-<section class="intro" id="c01" data-t="Corde stoppate">
+<section class="intro" id="corde-stoppate" data-vecchio="c01" data-t="Corde stoppate">
  <div>
   <p class="tk">Track 01 · Il thrash della Bay Area, 1979–1992</p>
   <h1>Corde stoppate</h1>
@@ -124,7 +51,7 @@ body.fq::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:60;
  <div class="art" id="art" aria-hidden="true"></div>
 </section>
 
-<section class="ch" id="c02" data-t="La radice comune">
+<section class="ch" id="la-radice-comune" data-vecchio="c02" data-t="La radice comune">
  <div class="chh"><p class="tk">Track 02 · Formazioni 1979–2026</p>
   <h2>La radice comune</h2>
   <p class="kick">Kirk Hammett dagli Exodus ai Metallica, Dave Mustaine dai Metallica ai Megadeth, Zetro Souza dai Testament agli Exodus, Paul Bostaph dai Forbidden agli Slayer: la scena si scambia i musicisti.</p>
@@ -142,7 +69,7 @@ body.fq::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:60;
  </figure>
 </section>
 
-<section class="ch dk" id="c03" data-t="Metallica, El Cerrito">
+<section class="ch dk" id="metallica-el-cerrito" data-vecchio="c03" data-t="Metallica, El Cerrito">
  <div class="chh"><p class="tk">Track 03 · Metallica · El Cerrito, 1983–1991</p>
   <h2>Metallica, El Cerrito</h2>
   <p class="kick">Da Kill 'Em All, che entra nella Billboard 200 solo nel 1986 al n. 155, al Black Album: n. 1 negli Stati Uniti per quattro settimane e 107 settimane nella classifica britannica.</p>
@@ -157,7 +84,7 @@ body.fq::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:60;
  </figure>
 </section>
 
-<section class="ch" id="c04" data-t="Exodus, Richmond">
+<section class="ch" id="exodus-richmond" data-vecchio="c04" data-t="Exodus, Richmond">
  <div class="chh"><p class="tk">Track 04 · Exodus · Richmond, 1979–1993</p>
   <h2>Exodus, Richmond</h2>
   <p class="kick">La band più vecchia della scena perde il chitarrista nel 1983 e il cantante nel 1986: Bonded by Blood esce con due anni di ritardo e senza entrare in classifica.</p>
@@ -171,7 +98,7 @@ body.fq::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:60;
  </figure>
 </section>
 
-<section class="ch dk" id="c05" data-t="Testament, Berkeley">
+<section class="ch dk" id="testament-berkeley" data-vecchio="c05" data-t="Testament, Berkeley">
  <div class="chh"><p class="tk">Track 05 · Testament · Berkeley, 1983–1992</p>
   <h2>Testament, Berkeley</h2>
   <p class="kick">Practice What You Preach vende 450.000 copie e The Ritual 485.000: nessuno dei due arriva al disco d'oro.</p>
@@ -184,7 +111,7 @@ body.fq::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:60;
  </figure>
 </section>
 
-<section class="ch" id="c05b" data-t="Megadeth e Slayer, da Los Angeles">
+<section class="ch" id="megadeth-e-slayer-da-los-angeles" data-vecchio="c05b" data-t="Megadeth e Slayer, da Los Angeles">
  <div class="chh"><p class="tk">Track · Gli ospiti · Los Angeles, 1981–1992</p>
   <h2>Megadeth e Slayer, da Los Angeles</h2>
   <p class="kick">Non sono della Bay Area, ma senza di loro la storia non si racconta: Mustaine esce dai Metallica e fonda i Megadeth, gli Slayer dividono palchi e tour con gli Exodus.</p>
@@ -201,7 +128,7 @@ body.fq::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:60;
  </figure>
 </section>
 
-<section class="ch" id="c06" data-t="Death Angel, San Francisco">
+<section class="ch" id="death-angel-san-francisco" data-vecchio="c06" data-t="Death Angel, San Francisco">
  <div class="chh"><p class="tk">Track 06 · Death Angel · San Francisco, 1982–1991</p>
   <h2>Death Angel, San Francisco</h2>
   <p class="kick">Un batterista di 14 anni sul primo album: dal demo prodotto da Kirk Hammett alla Geffen, poi l'incidente del 1990 in Arizona.</p>
@@ -215,7 +142,7 @@ body.fq::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:60;
  </figure>
 </section>
 
-<section class="ch dk" id="c07" data-t="Possessed, Vio-lence, Forbidden">
+<section class="ch dk" id="possessed-vio-lence-forbidden" data-vecchio="c07" data-t="Possessed, Vio-lence, Forbidden">
  <div class="chh"><p class="tk">Track 07 · La seconda ondata · 1982–1997</p>
   <h2>Possessed, Vio-lence, Forbidden</h2>
   <p class="kick">Seven Churches registrato da due sedicenni, la tiratura di Oppressing the Masses distrutta, Robb Flynn che passa dai Forbidden Evil ai Vio-lence: nessuno dei tre entra nella classifica britannica.</p>
@@ -230,7 +157,7 @@ body.fq::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:60;
  </figure>
 </section>
 
-<section class="ch" id="c08" data-t="Confronto">
+<section class="ch" id="chi-arriva-piu-in-alto" data-vecchio="c08" data-t="Confronto">
  <div class="chh"><p class="tk">Track 08 · Quattro band in classifica · 1983–1992</p>
   <h2>Chi arriva più in alto</h2>
   <p class="kick" id="bubK">Sui 31 album ed EP delle nove band della Bay Area fra il 1983 e il 1992, solo 15 entrano nella Billboard 200 e solo i Metallica superano il n. 20.</p>
@@ -244,7 +171,7 @@ body.fq::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:60;
  </figure>
 </section>
 
-<section class="ch dk" id="c09" data-t="La scena">
+<section class="ch dk" id="la-scena" data-vecchio="c09" data-t="La scena">
  <div class="chh"><p class="tk">Track 09 · Locali, studi, etichette · 1981–1991</p>
   <h2>La scena</h2>
   <p class="kick">The Stone, Old Waldorf, Mabuhay Gardens e il 435 di Broadway a San Francisco, il Ruthie's Inn a Berkeley, il Prairie Sun a Cotati: dove il thrash della Bay Area suona e registra.</p>
@@ -273,7 +200,7 @@ body.fq::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:60;
  </figure>
 </section>
 
-<section class="ch" id="c10" data-t="Le perdite">
+<section class="ch" id="le-perdite" data-vecchio="c10" data-t="Le perdite">
  <div class="chh"><p class="tk">Track 10 · Le perdite · 1983–2025</p>
   <h2>Le perdite</h2>
   <p class="kick">Barry Fisk nel 1983, Cliff Burton nel 1986, Evan McCaskey nel 1989: tre dei quindici musicisti morti fra il 1983 e il 2025 se ne vanno prima della fine degli anni '80. Burton e McCaskey hanno 24 anni.</p>
@@ -289,7 +216,7 @@ body.fq::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:60;
    </figure>
 </section>
 
-<section class="ch dk" id="c11" data-t="Quello che resta">
+<section class="ch dk" id="quello-che-resta" data-vecchio="c11" data-t="Quello che resta">
  <div class="chh"><p class="tk">Track 11 · Dopo il 1992</p>
   <h2>Quello che resta</h2>
   <p class="kick">Exodus e Vio-lence si sciolgono nel 1993, i Forbidden nel 1997; l'11 agosto 2001 il Thrash of the Titans li rimette sullo stesso palco.</p>
