@@ -10,6 +10,8 @@ Un atlante dei generi musicali: sintonizzi un decennio, scegli una città ed ent
 - `/thrash/` Corde stoppate, il thrash metal della Bay Area (1979–1992)
 - `/rock-and-roll/` 706 Union, il rock and roll di Memphis (1951–1963)
 
+I dati verificati, con lo stesso schema per tutti i generi, stanno in [`dati/`](dati/LEGGIMI.md).
+
 Parti comuni (footer, scaletta, cornice dei grafici, tooltip, helper SVG) nel [design system](https://mmviti.github.io/frequenze-design-system/) (`base/v1/`): vedi `comune/LEGGIMI.md`. Le librerie esterne (d3, Observable Plot, Scrollama) sono copiate in `/comune/vendor/` con le loro licenze, così le pagine non dipendono da un CDN.
 
 Pagine statiche, nessuna build: si pubblicano con GitHub Pages dal branch principale.
