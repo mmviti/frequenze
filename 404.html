@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frequenza non trovata · Frequenze</title>
+<meta name="description" content="Questa pagina non trasmette. Gira la manopola e sintonizzati su una delle storie di Frequenze.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;800&family=IBM+Plex+Mono:wght@400;600&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://mmviti.github.io/frequenze-design-system/base/v1/frequenze.css">
+<link rel="stylesheet" href="https://mmviti.github.io/frequenze-design-system/base/v1/pagine/sintonia.css">
+<script src="https://mmviti.github.io/frequenze-design-system/base/v1/frequenze.js" defer></script>
+<script src="https://mmviti.github.io/frequenze-design-system/base/v1/pagine/sintonia.js" defer></script>
+</head>
+<body class="fq-sin" data-fq-root="/frequenze/" style="margin:0">
+<canvas class="fq-sin-rumore" aria-hidden="true"></canvas><div class="fq-sin-vel"></div>
+<div class="fq-sin-top"><a class="back" href="/frequenze/">← Atlante</a><a class="logo" href="/frequenze/">Frequenze</a></div>
+<main class="fq-sin-corpo">
+ <p class="fq-sin-kick"><i></i>Errore 404 · segnale assente</p>
+ <h1>Frequenza<span>non trovata</span></h1>
+ <p class="fq-sin-testo">Su questo indirizzo non trasmette nessuno: forse la pagina ha cambiato frequenza, forse non è mai andata in onda. Gira la manopola: nell'etere ci sono storie vere.</p>
+ <div class="fq-sin-radio" id="radio"></div>
+</main>
+<script>
+addEventListener('DOMContentLoaded',()=>FQ.sintonia(document.getElementById('radio'),{
+ rumore:document.querySelector('.fq-sin-rumore'),inizio:96.6,
+ stazioni:[
+  {f:88.9,citta:'Seattle',nome:'Rumore di fondo',genere:'Il grunge di Seattle, 1984–2002',href:'/frequenze/grunge/',c:'#d9603f'},
+  {f:91.7,citta:'New York · Londra',nome:'Fuori registro',genere:'Il punk tra New York e Londra, 1974–1979',href:'/frequenze/punk/',c:'#e5007e'},
+  {f:94.3,citta:'Kingston',nome:'Riddim',genere:'Ska e reggae a Kingston, 1959–1984',href:'/frequenze/ska-reggae/',c:'#e3c34a'},
+  {f:98.8,citta:'Memphis',nome:'706 Union',genere:'Il rock and roll di Memphis, 1951–1963',href:'/frequenze/rock-and-roll/',c:'#ffb347'},
+  {f:102.5,citta:'Bay Area',nome:'Corde stoppate',genere:'Il thrash della Bay Area, 1979–1992',href:'/frequenze/thrash/',c:'#ff2a1a'},
+  {f:105.9,citta:'California',nome:'Sette corde',genere:'Il nu metal, 1993–2003',href:'/frequenze/nu-metal/',c:'#a8ff3e'}
+ ]}));
+</script>
+</body>
+</html>
