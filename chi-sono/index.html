@@ -22,6 +22,8 @@
 <link rel="stylesheet" href="https://mmviti.github.io/frequenze-design-system/base/v1/pagine/testo.css">
 <link rel="stylesheet" href="https://mmviti.github.io/frequenze-design-system/base/v1/frequenze.css">
 <script src="https://mmviti.github.io/frequenze-design-system/base/v1/frequenze.js" defer></script>
+<link rel="stylesheet" href="https://mmviti.github.io/frequenze-design-system/base/v1/pagine/cerchi.css">
+<script src="https://mmviti.github.io/frequenze-design-system/base/v1/pagine/cerchi.js" defer></script>
 </head>
 <body data-fq-root="../">
 <div class="top"><a class="back" href="../">← Atlante</a><span class="menu"><a href="../fonti/">Fonti</a><a href="../risorse/">Risorse</a><a class="logo" href="../">Frequenze</a></span></div>
@@ -29,13 +31,7 @@
  <article>
   <div class="hero"><div><h1>Chi sono</h1>
   <p class="kick">Marco Viti</p></div><img class="me" src="marco.png" width="64" height="64" alt="Ritratto di Marco Viti, pixelato nei colori di Frequenze"></div>
-  <svg class="venn" viewBox="0 0 420 230" role="img" aria-label="Tre cerchi che si sovrappongono: data visualization, musica, condivisione; al centro Frequenze">
-   <circle cx="150" cy="92" r="78" fill="#ffb347" fill-opacity=".16" stroke="#ffb347" stroke-width="1.5"/>
-   <circle cx="270" cy="92" r="78" fill="#d9603f" fill-opacity=".16" stroke="#d9603f" stroke-width="1.5"/>
-   <circle cx="210" cy="150" r="78" fill="#9fb7d9" fill-opacity=".16" stroke="#9fb7d9" stroke-width="1.5"/>
-   <text x="112" y="62" text-anchor="middle">DATA VIZ</text><text x="308" y="62" text-anchor="middle">MUSICA</text><text x="210" y="212" text-anchor="middle">CONDIVISIONE</text>
-   <text x="210" y="118" text-anchor="middle" class="forte">FREQUENZE</text>
-  </svg>
+  <div class="fq-cerchi" id="cerchi"></div>
   <p>Ciao, sono <b>Marco Viti</b>. Frequenze è un progetto personale, nato dove si incrociano tre cose che amo: <span class="amp">la data visualization</span>, <span class="amp">la musica</span> e <span class="amp">la voglia di condividere</span> quello che scopro.</p>
   <p>Mi piace capire le cose guardandole: una classifica che sale, una formazione che cambia, una città che per qualche anno diventa il centro del mondo. Ogni genere musicale ha una storia fatta di persone, luoghi e numeri, e qui provo a raccontarla mettendo insieme tutte e tre.</p>
   <p>Ogni storia di Frequenze usa solo dati verificati, con le fonti sempre citate. Le illustrazioni sono disegnate nel codice, senza foto, copertine o testi di canzoni. Lo faccio nel tempo libero, per passione, e non ci sono pubblicità.</p>
@@ -51,5 +47,10 @@
   <p class="note">Frequenze è un progetto indipendente e senza scopo di lucro. Il caffè è facoltativo, le storie restano gratis.</p>
  </aside>
 </main>
+<script>
+addEventListener('DOMContentLoaded',()=>FQ.cerchi(document.getElementById('cerchi'),{
+ voci:[{nome:'Data viz',colore:'#ffb347'},{nome:'Musica',colore:'#d9603f'},{nome:'Condivisione',colore:'#9fb7d9'}],
+ centro:'Frequenze'}));
+</script>
 </body>
 </html>
