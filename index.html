@@ -64,24 +64,13 @@ h1 small{display:block;font:400 13px/1.4 'IBM Plex Mono',monospace;letter-spacin
 .go[aria-disabled=true]{background:none;border:1px dashed var(--dim);color:var(--dim);cursor:default}
 .x{position:absolute;top:6px;right:8px;background:none;border:0;font-size:22px;min-width:36px;min-height:36px;color:var(--dim)}
 .hint{position:absolute;left:var(--px);bottom:10px;font:12px 'IBM Plex Mono',monospace;color:var(--dim);max-width:46ch}
-/* manopola */
-.dial{padding:10px var(--px) 26px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
-.freq{font:800 44px/1 'Big Shoulders Display',sans-serif;color:var(--amber);text-shadow:0 0 18px rgba(255,179,71,.45);min-width:3.4em}
-.freq small{display:block;font:400 11px 'IBM Plex Mono',monospace;color:var(--dim);text-shadow:none;letter-spacing:.08em}
-.scale{position:relative;height:66px;background:linear-gradient(#1c1915,#14120f);border:1px solid var(--line);border-radius:4px;touch-action:none;cursor:ew-resize;overflow:hidden}
-.scale .ticks{position:absolute;inset:0}
-.scale .lab{position:absolute;bottom:8px;transform:translateX(-50%);font:600 13px 'IBM Plex Mono',monospace;color:var(--dim);background:none;border:0;padding:4px 6px}
-.scale .lab.on{color:var(--cream)}
-.scale .lab b{display:block;font:400 9px 'IBM Plex Mono',monospace;color:var(--amber);text-align:center;letter-spacing:.06em;min-height:11px}
-.needle{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#ff5a36;box-shadow:0 0 12px #ff5a36;transition:left .35s cubic-bezier(.3,1.3,.5,1)}
-.scale.drag .needle{transition:none}
-.scale:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+/* asse dei decenni: componente .fq-asse del design system (base/v1/atlante.css) */
+.dial{padding:10px var(--px) 32px}
 @media (max-width:760px){
  header{padding:14px 16px 4px;flex-wrap:wrap;align-items:flex-start}header .hbtns{flex-wrap:wrap;justify-content:flex-start;margin-top:0}.snd,.pal-btn{font-size:12px;padding:6px 9px;min-height:36px}h1 small{display:none}header .lead{font-size:14px;margin-top:8px}
  .card{left:12px;right:12px;width:auto;top:auto;bottom:8px}
  .hint{display:none}
- .dial{padding:8px 12px 16px;gap:12px}.freq{font-size:32px;min-width:2.6em}
- .scale .lab{font-size:11px;padding:4px 2px}
+ .dial{padding:8px 12px 30px}
 }
 
 .hbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:max(0px,calc(clamp(34px,4.6vw,64px)*.45 - 20px))}
@@ -93,7 +82,7 @@ h1 small{display:block;font:400 13px/1.4 'IBM Plex Mono',monospace;letter-spacin
 .pal h2{margin:0;font:800 clamp(40px,6vw,80px)/.9 'Big Shoulders Display',sans-serif;text-transform:uppercase}
 .pal .lead{max-width:62ch;font-size:17px;margin:14px 0 8px;color:#d9d1bf}
 .pal .leg{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 26px;font:12px 'IBM Plex Mono',monospace;color:var(--dim)}
-.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 12px}
 .col h3{margin:0 0 10px;font:800 34px/1 'Big Shoulders Display',sans-serif;color:var(--amber);border-bottom:1px solid var(--line);padding-bottom:6px}
 .col h3 small{display:block;font:400 11px 'IBM Plex Mono',monospace;color:var(--dim);letter-spacing:.06em}
 .st-card{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);padding:10px 11px;margin:0 0 8px;font-family:'IBM Plex Mono',monospace}
@@ -105,7 +94,7 @@ h1 small{display:block;font:400 13px/1.4 'IBM Plex Mono',monospace;letter-spacin
 .hbtns>*{white-space:nowrap}.card{z-index:3}
 .vt{position:absolute;top:6px;left:var(--px);z-index:4}
 .globo{display:none;position:absolute;inset:0}.app.gv .globo{display:block}.app.gv #map,.app.gv .static,.app.gv .hint{display:none}
-.tl{display:none;position:absolute;inset:48px 0 0;overflow:auto;padding:4px var(--px) 24px}.app.tlv .tl{display:block}.app.tlv #map,.app.tlv .hint,.app.tlv .static{display:none}.app.tlv .dial{display:none}
+.tl{display:none;position:absolute;inset:48px 0 0;overflow:auto;padding:4px var(--px) 24px}.app.tlv .tl{display:block}.app.tlv #map,.app.tlv .hint,.app.tlv .static{display:none}
 .tl-in{position:relative}
 .tl-row{display:grid;grid-template-columns:220px 1fr;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:0;text-align:left;font-family:'IBM Plex Mono',monospace;min-height:40px;transition:opacity .15s}
 .tl-row:hover .tl-n b,.tl-row:focus-visible .tl-n b{color:var(--amber)}.tl-row:focus-visible{outline:1px solid var(--amber)}.tl-row.dim{opacity:.25}
@@ -115,11 +104,12 @@ h1 small{display:block;font:400 13px/1.4 'IBM Plex Mono',monospace;letter-spacin
 .tl-b.live{background:var(--c)}.tl-b.wip{border:1px solid #9fb7d9;background:repeating-linear-gradient(135deg,rgba(159,183,217,.45) 0 3px,transparent 3px 7px)}.tl-b.todo{border:1px solid var(--dim)}
 .tl-ax{display:grid;grid-template-columns:220px 1fr;position:sticky;top:-4px;background:var(--bg);z-index:2;border-bottom:1px solid var(--dim)}.tl-ax div{position:relative;height:30px}.tl-ax i{position:absolute;bottom:6px;font:800 20px/1 'Big Shoulders Display',sans-serif;font-style:normal;color:var(--amber);transform:translateX(-1px)}
 .tl-cur{position:absolute;top:0;bottom:0;width:1px;background:var(--amber);pointer-events:none;opacity:0;z-index:1}.tl-cur b{position:sticky;top:34px;display:inline-block;margin-left:5px;font:600 12px 'IBM Plex Mono',monospace;color:var(--bg);background:var(--amber);padding:1px 5px}.tl.cur .tl-cur{opacity:1}
+.tl-t::before{content:"";position:absolute;top:0;bottom:0;left:var(--dl,0);width:var(--dw,0);background:rgba(255,179,71,.07);pointer-events:none}.tl-ax i.on{color:var(--amber)}
 .tl-note{font:12px 'IBM Plex Mono',monospace;color:var(--dim);margin:12px 0 0}
 @media (max-width:640px){.vt{left:16px}.tl{padding:4px 16px 24px}.tl-row,.tl-ax{grid-template-columns:118px 1fr}.tl-n b{font-size:15px}.tl-ax i{font-size:15px}.tl-ax i:nth-child(even){display:none}.tl-n em{display:none}.tl-n u{display:block}}
 @media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.grid{grid-template-columns:1fr}.pal{padding:20px 16px 50px}}
-@media (prefers-reduced-motion:reduce){.pin .ring{animation:none;opacity:.5}.needle{transition:none}}
+@media (prefers-reduced-motion:reduce){.pin .ring{animation:none;opacity:.5}}
 
 /* respiro della mappa */
 #map .sweep{fill:none;stroke:var(--amber);stroke-opacity:.32;stroke-width:2.3;stroke-linecap:round}
@@ -156,10 +146,7 @@ h1 small{display:block;font:400 13px/1.4 'IBM Plex Mono',monospace;letter-spacin
  <div class="card" id="card" role="dialog" aria-live="polite"></div>
  <p class="hint" id="hint">Gira la manopola per cambiare decennio: si accendono le città dove nasce un genere. Tocca una città per entrare nella sua storia.</p>
 </div>
-<div class="dial">
- <div class="freq" id="freq">’90<small>DECENNIO</small></div>
- <div class="scale" id="scale" tabindex="0" role="slider" aria-label="Decennio" aria-valuemin="1950" aria-valuemax="2000" aria-valuenow="1990"><div class="ticks" id="ticks"></div><div class="needle" id="needle"></div></div>
-</div>
+<div class="dial" id="asse"></div>
 <a class="fq-home-giu" href="#come-funziona" aria-label="Scorri: come funziona">↓ come funziona</a>
 </div>
 <main class="fq-home">
@@ -211,7 +198,7 @@ h1 small{display:block;font:400 13px/1.4 'IBM Plex Mono',monospace;letter-spacin
 <script>
 const $=s=>document.querySelector(s);
 const P={"Memphis":[269.4,188.9],"Liverpool":[493,132.2],"SanFrancisco":[189.7,180.6],"Kingston":[294.1,243.2],"RioDeJaneiro":[385.3,372.3],"NewYork":[314.8,171.3],"London":[499.7,138],"Lagos":[509.2,279.5],"Dusseldorf":[516,138.8],"Detroit":[293.7,166.3],"Chicago":[281.8,167.7],"Manchester":[494.8,132],"BayArea":[190.1,180.5],"LosAngeles":[196,192.4],"Seattle":[204.2,149.9],"Bristol":[493.9,138.1],"Oslo":[524,113.1],"Bakersfield":[195.5,188.2],"Atlanta":[282.8,193.3],"Tokyo":[857,187.2],"Kinshasa":[541.5,314],"Berlin":[531.5,134.9]};
-const DEC=[1950,1960,1970,1980,1990,2000];
+const DEC=[1950,1960,1970,1980,1990,2000,2010,2020];
 /* status: live = storia pubblicata, wip = in lavorazione, todo = da raccontare */
 const G=[
  {id:'grunge',city:'Seattle',at:'Seattle',dec:[1980,1990],name:'Grunge',c:'#d9603f',st:'live',title:'Rumore di fondo',url:'grunge/',txt:'Sei band, 45 musicisti, una città sotto la pioggia: Nirvana, Pearl Jam, Soundgarden, Alice in Chains, Mudhoney e Mother Love Bone, dal 1984 al 2002.',y:[1984,2002]},
@@ -234,9 +221,10 @@ const G=[
  {id:'gangsta',city:'Los Angeles',at:'LosAngeles',dec:[1980,1990],name:'Hip hop West Coast',st:'wip',y:[1984,2000]},
  {id:'triphop',city:'Bristol',at:'Bristol',dec:[1990],name:'Trip hop',st:'todo',y:[1982,1998]},
  {id:'blackmetal',city:'Oslo',at:'Oslo',dec:[1990],name:'Black metal',st:'todo',y:[1987,1996]},
- {id:'berlin',city:'Berlino',at:'Berlin',dec:[1990],name:'Techno berlinese',st:'todo',y:[1989,2024]},
- {id:'trap',city:'Atlanta',at:'Atlanta',dec:[2000],name:'Trap',st:'wip',y:[2001,2010]},
- {id:'grime',city:'Londra',at:'London',dec:[2000],name:'Grime',st:'todo',y:[2002,2016]}];
+ {id:'berlin',city:'Berlino',at:'Berlin',dec:[1990,2000,2010,2020],name:'Techno berlinese',st:'todo',y:[1989,2024]},
+ {id:'trap',city:'Atlanta',at:'Atlanta',dec:[2000,2010],name:'Trap',st:'wip',y:[2001,2010]},
+ {id:'grime',city:'Londra',at:'London',dec:[2000,2010],name:'Grime',st:'todo',y:[2002,2016]},
+ {id:'britrock',city:'Londra',at:'London',dec:[2000,2010],name:'Britrock',st:'wip',y:[1995,2012]}];
 /* posizione etichetta per evitare sovrapposizioni: [dx,dy,anchor] */
 const OFF={Seattle:[-10,-4,'end'],Bakersfield:[-12,2,'end'],LosAngeles:[10,16,'start'],SanFrancisco:[-10,-6,'end'],BayArea:[-10,-6,'end'],Memphis:[10,8,'start'],Chicago:[-10,-6,'end'],Detroit:[10,-8,'start'],NewYork:[10,6,'start'],Atlanta:[10,10,'start'],Kingston:[10,6,'start'],RioDeJaneiro:[10,6,'start'],Liverpool:[-10,-6,'end'],Manchester:[-10,-8,'end'],London:[-10,14,'end'],Bristol:[-10,14,'end'],Dusseldorf:[10,12,'start'],Berlin:[4,17,'middle'],Oslo:[10,-4,'start'],Lagos:[10,6,'start']};
 const ST={live:'storia online',wip:'in lavorazione',todo:'da raccontare'};
@@ -263,20 +251,14 @@ function card(at){sel=at;pins();const list=G.filter(v=>v.at===at),cur=list.find(
  const go=k.querySelector('a.go');if(go)go.onclick=()=>{zoomTo(at)}}
 function zoomTo(at){const [x,y]=P[at],sv=$('#map');let t0=null;const from=$('#map').getAttribute('viewBox').split(' ').map(Number),to=[x-60,y-26,120,52];
  const f=t=>{t0=t0||t;const p=Math.min(1,(t-t0)/700),e=p*p*(3-2*p),v=from.map((a,i)=>a+(to[i]-a)*e);sv.setAttribute('viewBox',v.join(' '));if(p<1)requestAnimationFrame(f);else setTimeout(()=>sv.setAttribute('viewBox',from.join(' ')),900)};requestAnimationFrame(f)}
-/* manopola */
-const sc=$('#scale'),nd=$('#needle'),tk=$('#ticks');
-const pos=d=>8+(DEC.indexOf(d)/(DEC.length-1))*84;
-tk.innerHTML=Array.from({length:61},(_,i)=>'<i style="position:absolute;left:'+(8+i*84/60)+'%;top:0;width:1px;height:'+(i%10?10:20)+'px;background:'+(i%10?'#3a362e':'#8d8574')+'"></i>').join('')+
- DEC.map(d=>{const live=G.filter(v=>v.dec.includes(d)&&v.st!=='todo').length;return '<button class="lab" data-d="'+d+'" style="left:'+pos(d)+'%">’'+String(d).slice(2)+'<b>'+(live?'●'.repeat(live):'')+'</b></button>'}).join('');
-function setDec(d,silent){if(d===dec&&!silent)return;dec=d;nd.style.left=pos(d)+'%';$('#freq').innerHTML='’'+String(d).slice(2)+'<small>DECENNIO</small>';sc.setAttribute('aria-valuenow',d);sc.setAttribute('aria-valuetext','anni '+d);
- tk.querySelectorAll('.lab').forEach(b=>b.classList.toggle('on',+b.dataset.d===d));
- $('#static').classList.add('on');noise();setTimeout(()=>$('#static').classList.remove('on'),260);
+/* asse dei decenni: componente FQ.asse del design system (base/v1/atlante.js) */
+let AX=null;
+const seg=d=>G.filter(v=>v.id!=='punkuk'&&v.dec.includes(d)).map(v=>({st:v.st,c:v.c,nome:v.name,peso:v.y?(Math.min(v.y[1],d+9)-Math.max(v.y[0],d)+1)/10:1}));
+function setDec(d,silent){if(d===dec&&!silent)return;dec=d;if(AX)AX.imposta(d,1);
+ tlDec();
+ if(!silent){$('#static').classList.add('on');noise();setTimeout(()=>$('#static').classList.remove('on'),260)}
  if(sel&&!G.some(v=>v.at===sel&&v.dec.includes(d))){$('#card').classList.remove('on');sel=null}pins();globo();if(sel)card(sel)}
-const fromX=cx=>{const r=sc.getBoundingClientRect(),p=((cx-r.left)/r.width*100-8)/84;return DEC[Math.max(0,Math.min(DEC.length-1,Math.round(p*(DEC.length-1))))]};
-sc.addEventListener('pointerdown',e=>{sc.setPointerCapture(e.pointerId);sc.classList.add('drag');const r=sc.getBoundingClientRect();nd.style.left=((e.clientX-r.left)/r.width*100)+'%';setDec(fromX(e.clientX))});
-sc.addEventListener('pointermove',e=>{if(!sc.classList.contains('drag'))return;const r=sc.getBoundingClientRect();nd.style.left=Math.max(2,Math.min(98,(e.clientX-r.left)/r.width*100))+'%';const d=fromX(e.clientX);if(d!==dec){dec=-1;setDec(d,1)}});
-const end=()=>{sc.classList.remove('drag');nd.style.left=pos(dec)+'%'};sc.addEventListener('pointerup',end);sc.addEventListener('pointercancel',end);
-sc.addEventListener('keydown',e=>{const i=DEC.indexOf(dec);if(e.key==='ArrowRight'||e.key==='ArrowUp'){setDec(DEC[Math.min(DEC.length-1,i+1)]);e.preventDefault()}if(e.key==='ArrowLeft'||e.key==='ArrowDown'){setDec(DEC[Math.max(0,i-1)]);e.preventDefault()}});
+addEventListener('DOMContentLoaded',()=>{if(window.FQ&&FQ.asse)AX=FQ.asse($('#asse'),{da:DEC[0],a:DEC[DEC.length-1],valore:dec,segnali:seg,cambia:d=>setDec(d)})});
 $('#pins').addEventListener('click',e=>{const g=e.target.closest('.pin');if(g&&!g.classList.contains('off'))card(g.dataset.at)});
 $('#pins').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('.pin');if(g){card(g.dataset.at);e.preventDefault()}}});
 /* fruscio: rumore filtrato quando si cambia stazione */
@@ -296,10 +278,11 @@ $('#grid').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;const 
 const T0=1950,T1=2030,tx=y=>((y-T0)/(T1-T0)*100).toFixed(2)+'%';
 const TL=G.filter(v=>v.id!=='punkuk').slice().sort((a,b)=>a.y[0]-b.y[0]||a.y[1]-b.y[1]);
 const tlCity=v=>v.id==='punkny'?'New York e Londra':v.city;
-$('#tl').innerHTML='<div class="tl-in"><div class="tl-ax" aria-hidden="true"><span></span><div>'+[1950,1960,1970,1980,1990,2000,2010,2020].map(d=>'<i style="left:'+tx(d)+'">’'+String(d).slice(2)+'</i>').join('')+'</div></div><div class="tl-cur" id="tlcur"><b id="tlyr"></b></div>'+
+$('#tl').innerHTML='<div class="tl-in"><div class="tl-ax" aria-hidden="true"><span></span><div>'+[1950,1960,1970,1980,1990,2000,2010,2020].map(d=>'<i data-d="'+d+'" style="left:'+tx(d)+'">’'+String(d).slice(2)+'</i>').join('')+'</div></div><div class="tl-cur" id="tlcur"><b id="tlyr"></b></div>'+
  TL.map(v=>{const yr=v.y[0]+'–'+v.y[1];return '<button class="tl-row" data-id="'+v.id+'" style="--c:'+(v.c||'var(--cream)')+'" aria-label="'+v.name+', '+tlCity(v)+', '+yr+', '+ST[v.st]+'"><span class="tl-n"><b>'+v.name+'</b><span>'+tlCity(v)+'<em> · </em><u>'+yr+'</u></span></span><span class="tl-t"><span class="tl-b '+v.st+'" style="left:'+tx(v.y[0])+';width:calc('+tx(v.y[1]+1)+' - '+tx(v.y[0])+')"></span></span></button>'}).join('')+
  '</div><p class="tl-note">Passa sopra la linea temporale per vedere quali generi suonavano nello stesso anno. Pieno: storia online · righe: in lavorazione · vuoto: da raccontare.</p>';
 const tl=$('#tl'),cur=$('#tlcur');
+function tlDec(){if(!tl)return;tl.style.setProperty('--dl',tx(dec));tl.style.setProperty('--dw','calc('+tx(dec+10)+' - '+tx(dec)+')');tl.querySelectorAll('.tl-ax i').forEach(i=>i.classList.toggle('on',+i.dataset.d===dec))}
 tl.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const t=tl.querySelector('.tl-t').getBoundingClientRect(),inn=tl.querySelector('.tl-in').getBoundingClientRect();
  if(e.clientX<t.left||e.clientX>t.right){tl.classList.remove('cur');tl.querySelectorAll('.tl-row').forEach(r=>r.classList.remove('dim'));return}
  const yr=Math.floor(T0+(e.clientX-t.left)/t.width*(T1-T0));tl.classList.add('cur');cur.style.left=(e.clientX-inn.left)+'px';$('#tlyr').textContent=yr;
