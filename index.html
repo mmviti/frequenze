@@ -23,10 +23,10 @@
 /* IDEA: una vecchia radio a onde corte: la mappa è il pannello, il decennio si sintonizza con la manopola; dove c'è segnale, c'è una storia. */
 :root{--px:48px;--bg:#0f0e0c;--panel:#171512;--cream:#efe6d2;--dim:#8d8574;--amber:#ffb347;--glow:#ffcf7a;--line:#2b2822}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--cream);font:16px/1.5 'Fraunces',Georgia,serif;overflow:hidden}
+html,body{margin:0;background:var(--bg);color:var(--cream);font:16px/1.5 'Fraunces',Georgia,serif;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer}
 .mono{font-family:'IBM Plex Mono',monospace}
-.app{display:grid;grid-template-rows:auto 1fr auto;height:100vh;height:100dvh}
+.app{display:grid;grid-template-rows:auto 1fr auto;height:calc(100vh - 40px);height:calc(100dvh - 40px);position:relative}
 header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:40px var(--px) 10px}
 h1{margin:0;font:800 clamp(34px,4.6vw,64px)/.9 'Big Shoulders Display',sans-serif;letter-spacing:.01em;text-transform:uppercase}
 header .lead{margin:12px 0 0;max-width:68ch;font:400 15px/1.5 'Fraunces',Georgia,serif;color:var(--cream);opacity:.85}
@@ -132,13 +132,12 @@ h1 small{display:block;font:400 13px/1.4 'IBM Plex Mono',monospace;letter-spacin
 @media (max-width:640px){:root{--px:16px}header .pal-btn{font-size:16px;padding:5px 10px 4px}}
 .logo{display:block;height:clamp(44px,6vw,84px);width:auto}
 </style>
-<style>.app{height:calc(100dvh - 46px)!important}</style>
 <link rel="stylesheet" href="https://mmviti.github.io/frequenze-design-system/base/v1/frequenze.css">
 <script src="https://mmviti.github.io/frequenze-design-system/base/v1/frequenze.js" defer></script>
 <link rel="stylesheet" href="https://mmviti.github.io/frequenze-design-system/base/v1/atlante.css">
 <script src="https://mmviti.github.io/frequenze-design-system/base/v1/atlante.js" defer></script>
 </head>
-<body data-fq-root="" data-fq-foot="fixed">
+<body data-fq-root="" >
 <div class="app">
 <header>
  <div class="intro"><h1><img class="logo" src="comune/logo/frequenze-logo-negativo.svg" alt="Frequenze" width="300" height="70"><small>un atlante dei generi musicali · sintonizza un decennio, scegli una città</small></h1><p class="lead">Ogni genere musicale nasce in un posto e in un momento precisi. Frequenze è un atlante che li mette sulla mappa e racconta ognuno con una storia a scorrimento fatta di dati verificati e grafici interattivi. Gira la manopola su un decennio, scegli una città e sintonizzati.</p></div>
@@ -161,7 +160,45 @@ h1 small{display:block;font:400 13px/1.4 'IBM Plex Mono',monospace;letter-spacin
  <div class="freq" id="freq">’90<small>DECENNIO</small></div>
  <div class="scale" id="scale" tabindex="0" role="slider" aria-label="Decennio" aria-valuemin="1950" aria-valuemax="2000" aria-valuenow="1990"><div class="ticks" id="ticks"></div><div class="needle" id="needle"></div></div>
 </div>
+<a class="fq-home-giu" href="#come-funziona" aria-label="Scorri: come funziona">↓ come funziona</a>
 </div>
+<main class="fq-home">
+<section class="fq-home-band" id="come-funziona" aria-labelledby="cf-t">
+ <p class="occhiello">Come funziona</p>
+ <h2 id="cf-t">Ogni genere è una stazione</h2>
+ <p class="lead">Ogni genere musicale nasce in un posto e in un momento precisi. Frequenze li mette sulla mappa e racconta ognuno con una storia a scorrimento: dati verificati, grafici interattivi e illustrazioni disegnate nel codice. Alcune stazioni trasmettono già, altre sono in preparazione, altre ancora aspettano la loro storia.</p>
+ <ol class="fq-home-steps">
+  <li><b>Sintonizza</b>Gira la manopola su un decennio: si accendono le città dove in quegli anni nasceva un genere.</li>
+  <li><b>Scegli</b>Tocca una città sulla mappa, oppure una copertina qui sotto.</li>
+  <li><b>Leggi</b>Una storia in capitoli, come i brani di un disco, e per ognuno un grafico che dice una cosa sola.</li>
+  <li><b>Verifica</b>Ogni dato ha la sua fonte, elencata nella pagina <a href="fonti/" style="color:#ffb347">Fonti</a>.</li>
+ </ol>
+</section>
+<section class="fq-home-band" aria-labelledby="nw-t">
+ <p class="occhiello" id="nw-t">Ultima storia in onda</p>
+ <a class="fq-home-novita" href="bossa-nova/"><div class="art" id="onde" style="--spot:#ff8a5c"></div><div><p class="occhiello" style="color:#8d8574">Bossa nova · Rio de Janeiro · 1956–1967</p><p class="tit">Desafinado</p><p class="lead" style="margin:0">Jobim, João Gilberto, Vinicius de Moraes, Nara Leão, le parcerias, Copacabana e Ipanema, le classifiche americane e i Grammy, in 12 tracce.</p><span class="fq-home-vai">Leggi la storia →</span></div></a>
+</section>
+<section class="fq-home-band" id="generi" aria-labelledby="gn-t">
+ <div class="fq-home-head"><div><p class="occhiello">Il palinsesto</p><h2 id="gn-t">In onda</h2></div>
+  <button type="button" class="fq-home-tutti" id="all">Tutti i generi · <span id="alln"></span> →</button></div>
+ <div class="fq-copertine" id="gcs"></div>
+ <div class="fq-home-head" style="margin:56px 0 20px"><h3 class="fq-home-h3">In arrivo</h3>
+  <div class="fq-home-frecce"><button type="button" id="sp" aria-label="Indietro">←</button><button type="button" id="sn" aria-label="Avanti">→</button></div></div>
+ <div class="fq-scaffale" id="shelf" tabindex="0" aria-label="Generi in arrivo"></div>
+ <p class="fq-home-more">Hai un genere da suggerire o una correzione? <a href="chi-sono/">Scrivimi</a>.</p>
+</section>
+<section class="fq-home-band" aria-labelledby="cn-t">
+ <p class="occhiello">Il metodo</p>
+ <h2 id="cn-t">Come nasce una storia</h2>
+ <ol class="fq-home-steps q">
+  <li><b>Il perimetro</b>Una città, un periodo, le band che contano. Per esempio il grunge di Seattle dal 1984 al 2002.</li>
+  <li><b>I dati</b>Formazioni, album, classifiche, certificazioni, concerti e luoghi. Quando due fonti non sono d'accordo, la discordanza viene segnalata.</li>
+  <li><b>Il racconto</b>Una scaletta di capitoli, come i brani di un disco, ognuno con il suo grafico.</li>
+  <li><b>La pagina</b>Una grafica ispirata all'estetica del genere. Niente foto, copertine o testi di canzoni.</li>
+ </ol>
+ <p class="lead" style="font-size:16px">Nessuna pubblicità e nessun abbonamento: le storie sono gratis. Frequenze è un progetto personale e indipendente, fatto nel tempo libero. <a href="il-progetto/" style="color:#ffb347">Il progetto</a> · <a href="chi-sono/" style="color:#ffb347">Chi sono</a></p>
+</section>
+</main>
 <section class="pal" id="pal" aria-label="Palinsesto" aria-hidden="true">
  <div class="in">
   <button class="close" id="palx">× torna alla mappa</button>
@@ -283,6 +320,24 @@ addEventListener('DOMContentLoaded',()=>{if(!window.FQ||!FQ.viste)return;
  FQ.viste($('#vt'),view)});
 const fit=()=>$('#map').setAttribute('viewBox',innerWidth<760?'100 95 470 300':'0 40 1000 440');fit();addEventListener('resize',fit);
 setDec(1990,1);
+</script>
+<script>
+/* Home: copertine dei generi in onda e in arrivo, dai dati dell'atlante (componenti del design system) */
+addEventListener('DOMContentLoaded',()=>{
+ const seen=new Set(),L=G.filter(g=>{const k=g.url||g.id;if(seen.has(k))return false;seen.add(k);return true}).map(g=>g.id==='punkny'?{...g,city:'New York · Londra'}:g);
+ /* in onda: dalla più recente (ordine di uscita da confermare con i dati) */
+ const ORD=['bossa','rnr','thrash','ska','punkny','numetal','merseybeat','grunge'];
+ const live=L.filter(g=>g.st==='live').sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id));
+ const next=L.filter(g=>g.st!=='live').sort((a,b)=>(a.st===b.st?0:a.st==='wip'?-1:1)||a.y[0]-b.y[0]);
+ const box=document.getElementById('gcs'),shelf=document.getElementById('shelf');
+ document.getElementById('alln').textContent=L.length;
+ shelf.innerHTML=next.map(g=>FQ.copertina(g)).join('');
+ const fit=()=>{const n=getComputedStyle(box).gridTemplateColumns.split(' ').length||4;const k=Math.min(live.length,box.dataset.n?+box.dataset.n:0);if(k===Math.min(live.length,n*2)&&box.children.length)return;box.dataset.n=Math.min(live.length,n*2);box.innerHTML=live.slice(0,+box.dataset.n).map(g=>FQ.copertina(g)).join('')};
+ box.innerHTML=live.map(g=>FQ.copertina(g)).join('');const gro=new ResizeObserver(fit);gro.observe(box);
+ FQ.scaffale(shelf,{indietro:document.getElementById('sp'),avanti:document.getElementById('sn')});
+ FQ.onde(document.getElementById('onde'));
+ document.getElementById('all').onclick=()=>document.getElementById('palb').click();
+});
 </script>
 </body>
 </html>
