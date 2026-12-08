@@ -102,12 +102,8 @@ h1 small{display:block;font:400 13px/1.4 'IBM Plex Mono',monospace;letter-spacin
 .st-card i{font-style:normal}
 .pal .close{position:fixed;top:16px;right:20px;background:var(--bg);border:1px solid var(--dim);font:13px 'IBM Plex Mono',monospace;padding:8px 12px;min-height:40px}
 .hbtns>*{white-space:nowrap}.card{z-index:3}
-.vt{position:absolute;top:6px;left:var(--px);z-index:4;display:inline-flex;align-items:center;gap:10px;background:var(--bg);border:0;padding:6px 10px 6px 0;font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);min-height:40px;cursor:pointer}
-.vt i{position:relative;width:44px;height:22px;border-radius:11px;border:1px solid var(--dim);flex:none;transition:border-color .2s}
-.vt i::after{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber);transition:transform .25s}
-.vt[aria-checked=true] i::after{transform:translateX(22px)}
-.vt span:first-child{color:var(--cream)}.vt[aria-checked=true] span:first-child{color:var(--dim)}.vt[aria-checked=true] span:last-child{color:var(--cream)}
-.vt:hover i,.vt:focus-visible i{border-color:var(--amber)}.vt:focus-visible{outline:1px solid var(--amber);outline-offset:2px}
+.vt{position:absolute;top:6px;left:var(--px);z-index:4}
+.globo{display:none;position:absolute;inset:0}.app.gv .globo{display:block}.app.gv #map,.app.gv .static,.app.gv .hint{display:none}
 .tl{display:none;position:absolute;inset:48px 0 0;overflow:auto;padding:4px var(--px) 24px}.app.tlv .tl{display:block}.app.tlv #map,.app.tlv .hint,.app.tlv .static{display:none}.app.tlv .dial{display:none}
 .tl-in{position:relative}
 .tl-row{display:grid;grid-template-columns:220px 1fr;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:0;text-align:left;font-family:'IBM Plex Mono',monospace;min-height:40px;transition:opacity .15s}
@@ -137,6 +133,8 @@ h1 small{display:block;font:400 13px/1.4 'IBM Plex Mono',monospace;letter-spacin
 <style>.app{height:calc(100dvh - 46px)!important}</style>
 <link rel="stylesheet" href="https://mmviti.github.io/frequenze-design-system/base/v1/frequenze.css">
 <script src="https://mmviti.github.io/frequenze-design-system/base/v1/frequenze.js" defer></script>
+<link rel="stylesheet" href="https://mmviti.github.io/frequenze-design-system/base/v1/atlante.css">
+<script src="https://mmviti.github.io/frequenze-design-system/base/v1/atlante.js" defer></script>
 </head>
 <body data-fq-root="" data-fq-foot="fixed">
 <div class="app">
@@ -151,7 +149,8 @@ h1 small{display:block;font:400 13px/1.4 'IBM Plex Mono',monospace;letter-spacin
   <g id="pins"></g>
  </svg>
  <div class="static" id="static"></div>
- <button class="vt" id="vt" role="switch" aria-checked="false" aria-label="Vista linea del tempo"><span>Mappa</span><i aria-hidden="true"></i><span>Linea del tempo</span></button>
+ <div class="fq-viste vt" id="vt" role="group" aria-label="Vista"><button type="button" data-vista="mappa" aria-pressed="true">Mappa</button><button type="button" data-vista="linea" aria-pressed="false">Linea temporale</button><button type="button" data-vista="globo" aria-pressed="false">Mappamondo</button></div>
+ <div class="globo" id="globo"></div>
  <div class="tl" id="tl"></div>
  <div class="card" id="card" role="dialog" aria-live="polite"></div>
  <p class="hint" id="hint">Gira la manopola per cambiare decennio: si accendono le città dove nasce un genere. Tocca una città per entrare nella sua storia.</p>
@@ -233,7 +232,7 @@ tk.innerHTML=Array.from({length:61},(_,i)=>'<i style="position:absolute;left:'+(
 function setDec(d,silent){if(d===dec&&!silent)return;dec=d;nd.style.left=pos(d)+'%';$('#freq').innerHTML='’'+String(d).slice(2)+'<small>DECENNIO</small>';sc.setAttribute('aria-valuenow',d);sc.setAttribute('aria-valuetext','anni '+d);
  tk.querySelectorAll('.lab').forEach(b=>b.classList.toggle('on',+b.dataset.d===d));
  $('#static').classList.add('on');noise();setTimeout(()=>$('#static').classList.remove('on'),260);
- if(sel&&!G.some(v=>v.at===sel&&v.dec.includes(d))){$('#card').classList.remove('on');sel=null}pins();if(sel)card(sel)}
+ if(sel&&!G.some(v=>v.at===sel&&v.dec.includes(d))){$('#card').classList.remove('on');sel=null}pins();globo();if(sel)card(sel)}
 const fromX=cx=>{const r=sc.getBoundingClientRect(),p=((cx-r.left)/r.width*100-8)/84;return DEC[Math.max(0,Math.min(DEC.length-1,Math.round(p*(DEC.length-1))))]};
 sc.addEventListener('pointerdown',e=>{sc.setPointerCapture(e.pointerId);sc.classList.add('drag');const r=sc.getBoundingClientRect();nd.style.left=((e.clientX-r.left)/r.width*100)+'%';setDec(fromX(e.clientX))});
 sc.addEventListener('pointermove',e=>{if(!sc.classList.contains('drag'))return;const r=sc.getBoundingClientRect();nd.style.left=Math.max(2,Math.min(98,(e.clientX-r.left)/r.width*100))+'%';const d=fromX(e.clientX);if(d!==dec){dec=-1;setDec(d,1)}});
@@ -254,13 +253,13 @@ const openPal=o=>{pal.classList.toggle('on',o);pal.setAttribute('aria-hidden',!o
 palb.onclick=()=>openPal(!pal.classList.contains('on'));$('#palx').onclick=()=>openPal(false);
 addEventListener('keydown',e=>{if(e.key==='Escape')openPal(false)});
 $('#grid').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;const v=G.find(x=>x.id===b.dataset.id);openPal(false);setDec(v.dec[0]);card(v.at)};
-/* linea del tempo: vista alternativa alla mappa */
+/* linea temporale: vista alternativa alla mappa */
 const T0=1950,T1=2030,tx=y=>((y-T0)/(T1-T0)*100).toFixed(2)+'%';
 const TL=G.filter(v=>v.id!=='punkuk').slice().sort((a,b)=>a.y[0]-b.y[0]||a.y[1]-b.y[1]);
 const tlCity=v=>v.id==='punkny'?'New York e Londra':v.city;
 $('#tl').innerHTML='<div class="tl-in"><div class="tl-ax" aria-hidden="true"><span></span><div>'+[1950,1960,1970,1980,1990,2000,2010,2020].map(d=>'<i style="left:'+tx(d)+'">’'+String(d).slice(2)+'</i>').join('')+'</div></div><div class="tl-cur" id="tlcur"><b id="tlyr"></b></div>'+
  TL.map(v=>{const yr=v.y[0]+'–'+v.y[1];return '<button class="tl-row" data-id="'+v.id+'" style="--c:'+(v.c||'var(--cream)')+'" aria-label="'+v.name+', '+tlCity(v)+', '+yr+', '+ST[v.st]+'"><span class="tl-n"><b>'+v.name+'</b><span>'+tlCity(v)+'<em> · </em><u>'+yr+'</u></span></span><span class="tl-t"><span class="tl-b '+v.st+'" style="left:'+tx(v.y[0])+';width:calc('+tx(v.y[1]+1)+' - '+tx(v.y[0])+')"></span></span></button>'}).join('')+
- '</div><p class="tl-note">Passa sopra la linea del tempo per vedere quali generi suonavano nello stesso anno. Pieno: storia online · righe: in lavorazione · vuoto: da raccontare.</p>';
+ '</div><p class="tl-note">Passa sopra la linea temporale per vedere quali generi suonavano nello stesso anno. Pieno: storia online · righe: in lavorazione · vuoto: da raccontare.</p>';
 const tl=$('#tl'),cur=$('#tlcur');
 tl.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const t=tl.querySelector('.tl-t').getBoundingClientRect(),inn=tl.querySelector('.tl-in').getBoundingClientRect();
  if(e.clientX<t.left||e.clientX>t.right){tl.classList.remove('cur');tl.querySelectorAll('.tl-row').forEach(r=>r.classList.remove('dim'));return}
@@ -268,8 +267,18 @@ tl.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const t=
  tl.querySelectorAll('.tl-row').forEach(r=>{const v=G.find(x=>x.id===r.dataset.id);r.classList.toggle('dim',yr<v.y[0]||yr>v.y[1])})});
 tl.addEventListener('pointerleave',()=>{tl.classList.remove('cur');tl.querySelectorAll('.tl-row').forEach(r=>r.classList.remove('dim'))});
 tl.onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;const v=G.find(x=>x.id===b.dataset.id);setDec(v.dec[0]);card(v.at)};
-const app=$('.app'),view=t=>{app.classList.toggle('tlv',t);$('#vt').setAttribute('aria-checked',t);$('#card').classList.remove('on');sel=null;pins()};
-$('#vt').onclick=()=>view(!app.classList.contains('tlv'));
+/* mappamondo: terza vista, componente FQ.globo del design system (base/v1/atlante.js) */
+const LL={Memphis:[-90.05,35.15],Liverpool:[-2.98,53.41],SanFrancisco:[-122.42,37.77],Kingston:[-76.79,18.01],RioDeJaneiro:[-43.2,-22.91],NewYork:[-74,40.71],London:[-0.13,51.51],Lagos:[3.38,6.52],Dusseldorf:[6.77,51.23],Detroit:[-83.05,42.33],Chicago:[-87.63,41.88],Manchester:[-2.24,53.48],BayArea:[-122.27,37.8],LosAngeles:[-118.24,34.05],Seattle:[-122.33,47.61],Bristol:[-2.59,51.45],Oslo:[10.75,59.91],Bakersfield:[-119.02,35.37],Atlanta:[-84.39,33.75],Tokyo:[139.69,35.69],Kinshasa:[15.27,-4.44],Berlin:[13.4,52.52]};
+let GL=null;
+function globo(){if(!GL)return;const byAt={};G.forEach(x=>(byAt[x.at]=byAt[x.at]||[]).push(x));const on=[];
+ GL.stazioni(Object.entries(byAt).map(([at,list])=>{const act=list.filter(v=>v.dec.includes(dec)),best=act.find(v=>v.st==='live')||act.find(v=>v.st==='wip')||act[0]||list[0];if(act.length)on.push(LL[at]);
+  return {id:at,lon:LL[at][0],lat:LL[at][1],on:act.length>0,nome:best.city,colore:act.length&&best.st!=='todo'?best.c||'#efe6d2':'#8d8574',titolo:best.city+': '+(act.length?act.map(v=>v.name).join(', '):'nessun genere in questo decennio')}}));
+ if(on.length){const m=on.reduce((a,b)=>[a[0]+b[0],a[1]+b[1]],[0,0]);GL.vai(m[0]/on.length,Math.max(-10,Math.min(45,m[1]/on.length)))}}
+const app=$('.app'),view=v=>{app.classList.toggle('tlv',v==='linea');app.classList.toggle('gv',v==='globo');$('#card').classList.remove('on');sel=null;pins();
+ if(v==='globo'&&!GL&&window.FQ&&FQ.globo){GL=FQ.globo($('#globo'),{etichetta:'Mappamondo con le città dove sono nati i generi: trascinalo o usa le frecce per girarlo',scegli:at=>card(at)});globo()}};
+addEventListener('DOMContentLoaded',()=>{if(!window.FQ||!FQ.viste)return;
+ if(!document.createElement('canvas').getContext)$('#vt [data-vista=globo]').disabled=true;
+ FQ.viste($('#vt'),view)});
 const fit=()=>$('#map').setAttribute('viewBox',innerWidth<760?'100 95 470 300':'0 40 1000 440');fit();addEventListener('resize',fit);
 setDec(1990,1);
 </script>
