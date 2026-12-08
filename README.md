@@ -8,7 +8,7 @@ Un atlante dei generi musicali: sintonizzi un decennio, scegli una città ed ent
 - `/nu-metal/` Sette corde, il nu metal da Bakersfield a Meteora (1993–2003)
 - `/ska-reggae/` Riddim, ska e reggae a Kingston (1959–1984)
 - `/thrash/` Corde stoppate, il thrash metal della Bay Area (1979–1992)
-- `/rock-and-roll/` 706 Union, il rock and roll di Memphis (1951–1963), in anteprima: non ancora collegato dall’atlante
+- `/rock-and-roll/` 706 Union, il rock and roll di Memphis (1951–1963)
 
 Parti comuni (footer, scaletta, cornice dei grafici, tooltip, helper SVG) nel [design system](https://mmviti.github.io/frequenze-design-system/) (`base/v1/`): vedi `comune/LEGGIMI.md`. Le librerie esterne (d3, Observable Plot, Scrollama) sono copiate in `/comune/vendor/` con le loro licenze, così le pagine non dipendono da un CDN.
 
