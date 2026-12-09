@@ -18,7 +18,9 @@
 <link rel="stylesheet" href="https://design.frequenze.net/base/v1/frequenze.css">
 <link rel="stylesheet" href="https://design.frequenze.net/pelli/black-metal.css">
 <link rel="stylesheet" href="https://design.frequenze.net/storie/black-metal.css">
+<link rel="stylesheet" href="https://design.frequenze.net/base/v1/famiglia.css">
 <script src="https://design.frequenze.net/base/v1/frequenze.js" defer></script>
+<script src="https://design.frequenze.net/base/v1/famiglia.js" defer></script>
 <script src="https://design.frequenze.net/base/v1/pagine/neve.js" defer></script>
 </head>
 <body class="fq" data-pelle="black-metal" data-fq-root="../">
@@ -72,15 +74,12 @@
  <div class="chh"><p class="tk">Track 02 · Le formazioni di nove band · 1984–2001</p>
   <h2>La radice comune</h2>
   <p class="kick">Hellhammer suona con Mayhem e Immortal, Samoth con Emperor, Satyricon e Gorgoroth, Faust con Emperor e Thorns: la scena è un giro di poche decine di persone.</p>
-  <p class="lede">Nove band, quarantacinque musicisti. Molti passano da un gruppo all'altro, a volte solo per una sessione in studio. Toccando un nome si vede dove ha suonato. I pallini pieni sono chi ha suonato in più di una band.</p></div>
+  <p class="lede">Nove band, quarantacinque musicisti. Molti passano da un gruppo all'altro, a volte solo per una sessione in studio. Scegli un anno o un nome per seguire i collegamenti: il pallino segna chi ha suonato in più di una band.</p></div>
  <figure class="cf entra" id="f-albero">
   <h3 id="alT">Un musicista su cinque suona in più di una band</h3>
-  <p class="sub2">Band in alto, musicisti in basso · un filo per ogni band in cui hanno suonato · sessioni comprese</p>
-  <div class="ctrl" id="alCtl"></div>
-  <p class="lg"><span><i class="dot" style="background:var(--ink)"></i>in più band</span><span><i class="dot vuoto"></i>in una sola band</span></p>
-  <div class="scr"><svg id="albero" role="img" aria-label="Albero delle formazioni delle band black metal norvegesi"></svg></div>
-  <div class="card" id="alCard">Tocca una band o un musicista, oppure scegli una band qui sopra.</div>
-  <p class="cap">Fonti: Wikipedia (pagine delle band e dei musicisti). Le formazioni degli Enslaved dopo il 1995 non sono ancora raccolte.</p>
+  <p class="sub2">Una scheda per band, in colonne per anno di nascita · un filo per chi passa da una band all'altra · sessioni comprese</p>
+  <div id="famiglia"></div>
+  <p class="cap">● = ha suonato in più band dell'albero · * sessione, ospite o concerti · Fonti: Wikipedia (pagine delle band e dei musicisti). Le formazioni degli Enslaved dopo il 1995 non sono ancora raccolte.</p>
  </figure>
 </section>
 
@@ -271,16 +270,10 @@ document.addEventListener('DOMContentLoaded',async()=>{
  /* KPI */
  $('#k1').textContent=G.length;$('#k2').textContent=T.uscite.length;$('#k3').textContent=A.incendi.elenco.length;
 
- /* 02 albero delle formazioni (componente del design system) */
- (()=>{const ids=[];T.membri.forEach(m=>{if(!ids.includes(m.persona))ids.push(m.persona)});
-  ids.sort((a,b)=>Math.min(...T.membri.filter(m=>m.persona===a).map(m=>GI[m.gruppo]))-Math.min(...T.membri.filter(m=>m.persona===b).map(m=>GI[m.gruppo])));
-  const mus=ids.map(p=>({nome:PN[p]||p,band:[...new Set(T.membri.filter(m=>m.persona===p).map(m=>GI[m.gruppo]))]}));
-  const svg=$('#albero');FQ.albero(svg,{band:G.map((g,i)=>({nome:g.nome,serie:i+1})),musicisti:mus});
-  const multi=mus.filter(m=>m.band.length>1);$('#alT').textContent=`${multi.length} musicisti su ${mus.length} suonano in più di una band`;
-  const card=$('#alCard'),ctl=$('#alCtl'),bandG=[...svg.querySelectorAll('g.hit')].slice(0,G.length);
-  chip(ctl,'Tutte',true,()=>{svg.dispatchEvent(new MouseEvent('click',{bubbles:true}));card.textContent='Tocca una band o un musicista, oppure scegli una band qui sopra.'});
-  G.forEach((g,i)=>chip(ctl,g.nome,false,()=>{bandG[i].dispatchEvent(new MouseEvent('click'));const ms=T.membri.filter(m=>m.gruppo===g.id);
-   card.innerHTML=`<b>${g.nome}</b> · ${g.citta} · dal ${g.inizio}<br>${ms.map(m=>`${PN[m.persona]} (${m.da}–${m.a||''}, ${m.ruolo})`).join(' · ')}`}))})();
+ /* 02 albero genealogico delle band (componente del design system, dallo schema comune) */
+ (()=>{const f=FQ.famiglia($('#famiglia'),FQ.famiglia.daTabelle(T),{colonne:3,aria:'Albero genealogico delle band black metal norvegesi con tutte le formazioni'});
+  const n=new Set(f.band.flatMap(b=>b.membri.map(m=>m.nome))).size;
+  $('#alT').textContent=`${f.passati.length} musicisti su ${n} suonano in più di una band`})();
 
  /* 03 Mayhem: formazioni (componente linea del design system) */
  (()=>{const ms=T.membri.filter(m=>m.gruppo==='mayhem').sort((a,b)=>a.da-b.da);
