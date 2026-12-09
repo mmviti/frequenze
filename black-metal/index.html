@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="https://mmviti.github.io/frequenze-design-system/pelli/black-metal.css">
 <link rel="stylesheet" href="https://mmviti.github.io/frequenze-design-system/storie/black-metal.css">
 <script src="https://mmviti.github.io/frequenze-design-system/base/v1/frequenze.js" defer></script>
+<script src="https://mmviti.github.io/frequenze-design-system/base/v1/pagine/neve.js" defer></script>
 </head>
 <body class="fq" data-pelle="black-metal" data-fq-root="../">
 <div class="mbar"><button id="mnu" aria-expanded="false" aria-controls="nav">☰ Scaletta</button><span>Mille inverni</span></div>
@@ -244,6 +245,7 @@
 <script>
 /* Mille inverni: i dati arrivano da frequenze-dati (tabelle comuni del genere), i componenti dal design system */
 document.addEventListener('DOMContentLoaded',async()=>{
+ FQ.neve({densita:.7,velocita:.8});
  const DATI=document.body.dataset.dati||'https://mmviti.github.io/frequenze-dati/v1/black-metal/tabelle.json';
  let raw;try{const r=await fetch(DATI);if(!r.ok)throw new Error(r.status);raw=await r.json()}
  catch(err){console.error(err);document.querySelectorAll('.scr').forEach(s=>{s.innerHTML='<p class="cap">I dati non si sono caricati: ricarica la pagina.</p>'});return}
