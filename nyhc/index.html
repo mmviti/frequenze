@@ -24,6 +24,7 @@
 <script src="https://design.frequenze.net/base/v1/servizi.js" defer></script>
 <script src="https://design.frequenze.net/base/v1/famiglia.js" defer></script>
 <script src="https://design.frequenze.net/base/v1/storia.js" defer></script>
+<script src="https://design.frequenze.net/base/v1/animazioni.js" defer></script>
 </head>
 <body class="fq storia" data-pelle="nyhc" data-fq-root="../">
 <div class="mbar"><button id="mnu" aria-expanded="false" aria-controls="nav">☰ Scaletta</button><span>Cemento e croci</span></div>
@@ -279,6 +280,8 @@ document.addEventListener('DOMContentLoaded',async()=>{
  S.perdite($('#loss'),$('#lossCard'),{da:1990,a:2022,passo:4,controlli:$('#lossCtl'),categorie:CC,legenda:{'polmonite':CC.infezione,'omicidio':CC.omicidio,'ictus':CC.ictus,'tumore':CC.tumore,'causa non indicata':CC['non nota']}});
  S.multipli($('#multi'),{da:1980,a:1992,banda:[1986.67,1990]});
  FQ.fonti(dati,{daRighe:true});
+ /* animazioni del design system (GSAP): grafici che si disegnano, capitoli che entrano, le X che battono a 180 bpm come la batteria */
+ FQ.animazioni({battito:180});
 });
 </script>
 </body>
