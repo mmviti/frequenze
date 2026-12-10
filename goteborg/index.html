@@ -24,7 +24,6 @@
 <script src="https://design.frequenze.net/base/v1/servizi.js" defer></script>
 <script src="https://design.frequenze.net/base/v1/famiglia.js" defer></script>
 <script src="https://design.frequenze.net/base/v1/storia.js" defer></script>
-<script src="https://design.frequenze.net/base/v1/animazioni.js" defer></script>
 </head>
 <body class="fq storia" data-pelle="goteborg" data-fq-root="../">
 <div class="mbar"><button id="mnu" aria-expanded="false" aria-controls="nav">☰ Scaletta</button><span>Due chitarre a nord</span></div>
@@ -275,8 +274,6 @@ document.addEventListener('DOMContentLoaded',async()=>{
  S.perdite($('#loss'),$('#lossCard'),{da:2021,a:2026,passo:1,controlli:$('#lossCtl'),categorie:CC,legenda:{'tumore':CC.tumore,'causa non indicata':CC['non nota']}});
  S.multipli($('#multi'),{da:1989,a:2006,banda:[1995.87,1996.14]});
  FQ.fonti(dati,{daRighe:true});
- /* animazioni del design system (GSAP): le due linee che aprono i capitoli battono a 100 bpm, il tempo del basso dell'audio */
- FQ.animazioni({battito:100});
 });
 </script>
 </body>
