@@ -9,7 +9,7 @@ La F del titolo dell'atlante in Big Shoulders Display 800, con tre onde radio ch
 | `frequenze-logo-negativo.svg` | Scritta completa FREQUENZE che trasmette, su nero. |
 | `frequenze-logo.svg` | Scritta completa su fondo chiaro. |
 | `favicon.svg` | Icona del browser: due onde più spesse, leggibile a 16 px. |
-| `favicon-google.svg` | Fonte delle favicon per Google: senza fondo, F nera e onde ruggine. Nei risultati Google mette l'icona dentro un cerchio bianco suo, che così diventa lo sfondo invece di un bordo. |
+| `favicon-google.svg` | Fonte delle favicon per Google: disco scuro che riempie il quadrato, angoli trasparenti, F crema che esce dal disco in basso e onde ambra. Nei risultati Google mette l'icona dentro un cerchio bianco suo: così non sporgono gli angoli del quadrato. |
 | `favicon.ico`, `favicon-48.png`, `favicon-96.png`, `favicon-192.png` | Versioni raster di `favicon-google.svg` per Google (quadrate, trasparenti, multipli di 48 px). Una copia di `favicon.ico` sta alla radice del sito. |
 | `apple-touch-icon.png` | Icona scura di 180 px, da `favicon.svg`, per la schermata Home di iPhone e iPad. |
 
