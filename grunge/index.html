@@ -337,11 +337,15 @@ const cv=$('#rain'),cx=cv.getContext('2d');let drops=[],rainK=1;
 const RAINK={t1:1,t2:.35,t3:.8,t4:.4,t5:1,t6:.4,t7:.8,t8:.4,t9:1.2,t10:.15,t11:.6};
 function rs(){cv.width=innerWidth;cv.height=innerHeight;drops=Array.from({length:Math.round(cv.width/5)},()=>({x:rnd()*cv.width,y:rnd()*cv.height,v:7+rnd()*9,l:9+rnd()*18}))}
 rs();addEventListener('resize',rs);
-function rain(){cx.clearRect(0,0,cv.width,cv.height);cx.strokeStyle='rgba(200,198,190,.5)';cx.lineWidth=1;cx.beginPath();
+/* la pioggia si ridisegna a 30 fotogrammi al secondo (passo doppio, stessa velocità): metà del lavoro, stesso aspetto */
+let rainT=0;function rain(t){requestAnimationFrame(rain);if(t-rainT<30)return;const dt=Math.min(3,(t-rainT)/16.7)||2;rainT=t;
+ cx.clearRect(0,0,cv.width,cv.height);cx.strokeStyle='rgba(200,198,190,.5)';cx.lineWidth=1;cx.beginPath();
  const n=Math.round(drops.length*Math.min(rainK,1));
- for(let i=0;i<n;i++){const d=drops[i];cx.moveTo(d.x,d.y);cx.lineTo(d.x-1.6,d.y+d.l);d.y+=d.v*(.7+rainK*.3);d.x-=.45;if(d.y>cv.height){d.y=-d.l;d.x=rnd()*cv.width}}
- cx.stroke();requestAnimationFrame(rain)}
-if(!reduce)rain();
+ for(let i=0;i<n;i++){const d=drops[i];cx.moveTo(d.x,d.y);cx.lineTo(d.x-1.6,d.y+d.l);d.y+=d.v*(.7+rainK*.3)*dt;d.x-=.45*dt;if(d.y>cv.height){d.y=-d.l;d.x=rnd()*cv.width}}
+ cx.stroke()}
+if(!reduce)requestAnimationFrame(rain);
+/* gli anelli che pulsano (.pulse) si fermano nei capitoli fuori dallo schermo: classe .ferma, regola in storie/grunge.css */
+const vivo=new IntersectionObserver(es=>{for(const e of es)e.target.classList.toggle('ferma',!e.isIntersecting)});$$('.ch').forEach(s=>vivo.observe(s));
 
 /* ===== ILLUSTRAZIONI XEROX ===== */
 const P='#e9e6df',I='#141414',R='#b5381f';
