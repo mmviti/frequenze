@@ -24,6 +24,7 @@
 <script src="https://design.frequenze.net/base/v1/servizi.js" defer></script>
 <script src="https://design.frequenze.net/base/v1/famiglia.js" defer></script>
 <script src="https://design.frequenze.net/base/v1/storia.js" defer></script>
+<script src="https://design.frequenze.net/storie/goteborg/terra.js" defer></script>
 <script src="https://design.frequenze.net/base/v1/animazioni.js" defer></script>
 </head>
 <body class="fq storia" data-pelle="goteborg" data-fq-root="../">
@@ -130,13 +131,13 @@
   <h2>Studio Fredman</h2>
   <p class="kick">Il suono di Göteborg ha un indirizzo: lo studio di Fredrik Nordström, dove passano At the Gates, In Flames e Dark Tranquillity.</p>
   <p class="lede">Nordström suona le tastiere nei Ceremonial Oath tra il 1992 e il 1993, l'anno in cui la band registra The Book of Truth nel suo studio. Lo studio, all'inizio in comproprietà con Anders Fridén, entro il 2005 si sposta a Hyssna, fuori città, e lascia la vecchia sede agli In Flames. Nel 2008 torna a Göteborg. Mikael Stanne racconta che i musicisti delle band prendevano lo stesso autobus per andare in centro: da lì nascono le amicizie della scena.</p></div>
- <div class="scrolly">
+ <div class="scrolly elenco">
   <div class="steps" id="scSteps"></div>
   <div class="fig"><figure class="cf entra">
    <h3 id="scT">Da Billdal a Hyssna</h3>
    <p class="lg"><span><i class="dot" style="background:var(--spot)"></i>luogo del passo</span><span><i class="dot" style="background:var(--other)"></i>altri luoghi</span></p>
    <div class="scr"><svg id="scMap" viewBox="0 0 600 440" role="img" aria-label="Mappa schematica di Göteborg e dintorni con i luoghi della scena"></svg></div>
-   <p class="cap">Mappa schematica senza linea di costa. Tutti i punti sono il centro della località; per la prima sede dello Studio Fredman la fonte non dà l'indirizzo.</p>
+   <p class="cap">Costa da Natural Earth, semplificata; la linea segue i passi in ordine. Tutti i punti sono il centro della località; per la prima sede dello Studio Fredman la fonte non dà l'indirizzo.</p>
   </figure></div>
  </div>
  <figure class="cf entra" id="f-studi">
@@ -251,7 +252,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
  (()=>{const ms=T.membri.filter(m=>m.gruppo==='in-flames').sort((a,b)=>(a.da||0)-(b.da||0)),morti={'carl-naslund':[2006.6,'muore nel 2024']};
   const righe=[];ms.forEach(m=>{const nome=S.PN[m.persona];if(+m.da>2006)return;let r=righe.find(x=>x.nome===nome);if(!r){r={nome,serie:2,periodi:[],eventi:morti[m.persona]?[morti[m.persona]]:[]};righe.push(r)}r.periodi.push([+m.da,Math.min(2007,+(m.a||2006)+1)])});
   FQ.linea($('#ifL'),{da:1990,a:2007,righe});$('#ifT').textContent=`${righe.length} musicisti, una formazione ferma dal 1998`})();
- S.mappa($('#scMap'),$('#scSteps'),{titolo:$('#scT'),estensione:{lon:[11.72,12.72],lat:[57.48,57.78]},
+ S.mappa($('#scMap'),$('#scSteps'),{titolo:$('#scT'),terra:FQ.terra['goteborg'],percorso:true,estensione:{lon:[11.72,12.72],lat:[57.48,57.78]},
   zoom:{citta:{lon:[11.86,12.08],lat:[57.55,57.73]}},
   citta:[['Kattegat',11.78,57.6,'tutto']],
   passi:[

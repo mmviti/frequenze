@@ -150,13 +150,13 @@
   <h2>La scena</h2>
   <p class="kick">Quattro isolati tra il CBGB e lo studio di Don Fury, un parco sull'Avenue A e uno studio in Rhode Island: i luoghi dell'hardcore di New York.</p>
   <p class="lede">L'A7 è il locale della scena dal 1981 al 1984. Al CBGB, al 315 della Bowery, gli anni Ottanta sono quelli dei matinée della domenica. Don Fury registra United Blood, Victim in Pain, i Gorilla Biscuits, i Judge e i Sick of It All. A Warren, in Rhode Island, alla Normandy Sound nascono Best Wishes, Blood, Sweat and No Tears, Bringin' It Down e Alpha Omega.</p></div>
- <div class="scrolly">
+ <div class="scrolly elenco">
   <div class="steps" id="scSteps"></div>
   <div class="fig"><figure class="cf entra">
    <h3 id="scT">Dal Lower East Side al Rhode Island</h3>
    <p class="lg"><span><i class="dot" style="background:var(--spot)"></i>luogo del passo</span><span><i class="dot" style="background:var(--other)"></i>altri luoghi</span></p>
    <div class="scr"><svg id="scMap" viewBox="0 0 600 440" role="img" aria-label="Mappa schematica di New York e dintorni con i luoghi della scena hardcore"></svg></div>
-   <p class="cap">Mappa schematica senza linea di costa. Solo il CBGB ha coordinate da fonte; gli altri punti sono il centro dell'incrocio o della località.</p>
+   <p class="cap">Mappa schematica senza linea di costa; la linea segue i passi in ordine. Solo il CBGB ha coordinate da fonte; gli altri punti sono il centro dell'incrocio o della località.</p>
   </figure></div>
  </div>
  <figure class="cf entra" id="f-studi">
@@ -257,7 +257,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
  (()=>{const yc=['youth-of-today','gorilla-biscuits','judge','sick-of-it-all'],ctl=$('#ycCtl'),f=g=>()=>S.dischi($('#ycD'),$('#ycCard'),g,anni);
   S.chip(ctl,'Tutte e quattro',true,f(yc));yc.forEach(g=>S.chip(ctl,S.GN[g],false,f([g])));f(yc)();
   const us=S.uscite.filter(u=>yc.includes(u.gruppo)),r=us.filter(u=>u.etichetta==='Revelation').length;$('#ycT').textContent=`Revelation: ${r} dischi su ${us.length}`})();
- S.mappa($('#scMap'),$('#scSteps'),{titolo:$('#scT'),estensione:{lon:[-74.25,-71.05],lat:[40.35,42.0]},
+ S.mappa($('#scMap'),$('#scSteps'),{titolo:$('#scT'),percorso:true,estensione:{lon:[-74.25,-71.05],lat:[40.35,42.0]},
   zoom:{les:{lon:[-74.003,-73.975],lat:[40.716,40.731]},citta:{lon:[-74.04,-73.74],lat:[40.68,40.80]}},
   citta:[['Manhattan',-73.97,40.78,'citta'],['Queens',-73.83,40.72,'citta'],['New York',-73.98,40.66,'tutto'],['Connecticut',-72.7,41.62,'tutto'],['Rhode Island',-71.45,41.95,'tutto'],['Bowery',-73.9935,40.7228,'les'],['Avenue A',-73.9832,40.7232,'les']],
   passi:[

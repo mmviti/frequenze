@@ -24,6 +24,7 @@
 <script src="https://design.frequenze.net/base/v1/servizi.js" defer></script>
 <script src="https://design.frequenze.net/base/v1/famiglia.js" defer></script>
 <script src="https://design.frequenze.net/base/v1/storia.js" defer></script>
+<script src="https://design.frequenze.net/storie/psichedelia-sf/terra.js" defer></script>
 <script src="https://design.frequenze.net/storie/psichedelia-sf/illustrazioni.js" defer></script>
 <script src="https://design.frequenze.net/base/v1/animazioni.js" defer></script>
 </head>
@@ -116,13 +117,13 @@
   <h2>Le sale</h2>
   <p class="kick">La scena ha pochi indirizzi: il Fillmore di Bill Graham, l'Avalon di Chet Helms, il Matrix, e un incrocio, Haight e Ashbury.</p>
   <p class="lede">Graham organizza la prima serata al Fillmore il 10 dicembre 1965, con il permesso del titolare Charles Sullivan, che viene ucciso l'estate dopo. L'Avalon tiene fino a 500 persone, il Fillmore 1.315; nel 1968 Graham si sposta nell'ex Carousel Ballroom, il Fillmore West, da 3.000 posti. Scorri per seguire i luoghi.</p></div>
- <div class="scrolly">
+ <div class="scrolly elenco">
   <div class="steps" id="scSteps"></div>
   <div class="fig"><figure class="cf entra">
    <h3 id="scT">Le sale e le strade</h3>
    <p class="lg"><span><i class="dot" style="background:var(--spot)"></i>luogo del passo</span><span><i class="dot" style="background:var(--other)"></i>altri luoghi</span></p>
    <div class="scr"><svg id="scMap" viewBox="0 0 600 440" role="img" aria-label="Mappa schematica di San Francisco e della baia con i luoghi della scena"></svg></div>
-   <p class="cap">Mappa schematica senza linea di costa. Le posizioni sono ricavate dagli indirizzi delle fonti, non da coordinate pubblicate: sono approssimate. Il Red Dog Saloon (Virginia City, Nevada) e Monterey sono fuori mappa.</p>
+   <p class="cap">Costa da Natural Earth, semplificata. I punti delle sale sono grandi in proporzione alla capienza; la linea segue i passi in ordine. Le posizioni sono ricavate dagli indirizzi delle fonti, non da coordinate pubblicate: sono approssimate. Il Red Dog Saloon (Virginia City, Nevada) e Monterey sono fuori mappa.</p>
   </figure></div>
  </div>
 </section>
@@ -242,7 +243,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
  etichette('#jaCtl','#jaD','#jaCard',['ja','greatsociety'],1966,1971,'Tutte e due');
  etichette('#bbCtl','#bbD','#bbCard',['bbhc','joplin'],1967,1971,'Band e solista');
  etichette('#altCtl','#altD','#altCard',['qms','cjf','mg','santana'],1967,1971,'Tutte e quattro');
- S.mappa($('#scMap'),$('#scSteps'),{titolo:$('#scT'),estensione:{lon:[-122.72,-121.5],lat:[37.55,38.02]},escludi:['reddog','monterey'],
+ S.mappa($('#scMap'),$('#scSteps'),{titolo:$('#scT'),terra:FQ.terra['psichedelia-sf'],percorso:true,misura:l=>l.extra&&l.extra.capienza,unita:'posti',estensione:{lon:[-122.72,-121.5],lat:[37.55,38.02]},escludi:['reddog','monterey'],
   zoom:{citta:{lon:[-122.51,-122.395],lat:[37.755,37.81]},haight:{lon:[-122.455,-122.44],lat:[37.765,37.774]}},
   citta:[['San Francisco',-122.47,37.79,'tutto'],['Golden Gate Park',-122.48,37.7705,'citta'],['Mill Valley',-122.55,37.92,'tutto'],['Tracy',-121.5,37.72,'tutto']],
   passi:[
