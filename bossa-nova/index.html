@@ -18,11 +18,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://design.frequenze.net/base/v1/frequenze.css">
 <link rel="stylesheet" href="https://design.frequenze.net/pelli/bossa-nova.css">
+<link rel="stylesheet" href="https://design.frequenze.net/base/v1/storia.css">
 <link rel="stylesheet" href="https://design.frequenze.net/storie/bossa-nova.css">
 <script src="https://design.frequenze.net/base/v1/frequenze.js" defer></script>
+<script src="https://design.frequenze.net/base/v1/servizi.js" defer></script>
+<script src="https://design.frequenze.net/base/v1/storia.js" defer></script>
+<script src="https://design.frequenze.net/base/v1/illustrazioni.js" defer></script>
+<script src="https://design.frequenze.net/storie/bossa-nova/illustrazioni.js" defer></script>
+<script src="https://design.frequenze.net/storie/bossa-nova/grafici.js" defer></script>
 <script src="https://design.frequenze.net/base/v1/animazioni.js" data-auto defer></script>
 </head>
-<body class="fq" data-pelle="bossa-nova" data-fq-root="../">
+<body class="fq storia" data-pelle="bossa-nova" data-fq-root="../">
 <div class="mbar"><button id="mnu" aria-expanded="false" aria-controls="nav">☰ Scaletta</button><span>Desafinado</span></div>
 <nav class="nav" id="nav" aria-label="Scaletta">
  <a class="back" href="../">← Atlante</a>
@@ -43,46 +49,11 @@
   </div>
   <p class="hint">Scorri o usa la scaletta. L'audio parte solo se lo accendi.</p>
  </div>
- <figure class="copertina" aria-hidden="true">
-  <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
-   <defs>
-    <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d79a"/><stop offset=".55" stop-color="#f0a064"/><stop offset="1" stop-color="#e4704c"/></linearGradient>
-    <linearGradient id="mare" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6577"/><stop offset="1" stop-color="#0d2d3a"/></linearGradient>
-    <pattern id="calcadao" width="64" height="20" patternUnits="userSpaceOnUse"><rect width="64" height="20" fill="#f6ecd8"/><path d="M0 11C8 3 24 3 32 11S56 19 64 11V20H0Z" fill="#1c1a16"/></pattern>
-    <pattern id="retino" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="3" cy="3" r="1.4" fill="#1c1a16"/></pattern>
-   </defs>
-   <rect width="400" height="330" fill="url(#cielo)"/>
-   <circle cx="262" cy="268" r="58" fill="#ffe2a8" opacity=".9"/>
-   <!-- Morro da Urca e Pão de Açúcar -->
-   <path d="M120 330C140 290 170 282 190 300C200 270 214 262 228 300L236 330Z" fill="#8a4f5c" opacity=".55"/>
-   <path d="M210 330C232 310 250 230 280 190C300 168 322 176 332 214C344 262 352 300 376 330Z" fill="#6a3b4c"/>
-   <path d="M0 330C30 316 60 312 96 322L120 330Z" fill="#6a3b4c" opacity=".7"/>
-   <rect y="328" width="400" height="92" fill="url(#mare)"/>
-   <g stroke="#ffe2a8" stroke-linecap="round" opacity=".8"><line x1="232" y1="342" x2="292" y2="342" stroke-width="3"/><line x1="244" y1="356" x2="282" y2="356" stroke-width="2.5"/><line x1="252" y1="370" x2="274" y2="370" stroke-width="2"/><line x1="258" y1="384" x2="268" y2="384" stroke-width="1.5"/></g>
-   <rect y="410" width="400" height="90" fill="url(#calcadao)"/>
-   <!-- palma -->
-   <g fill="#1c1a16"><path d="M64 470C58 400 70 330 96 262L102 264C80 330 72 400 78 470Z"/>
-    <path d="M98 262C70 236 40 238 18 256C46 244 70 248 96 268Z"/><path d="M98 262C92 228 70 210 44 208C68 220 82 238 94 266Z"/>
-    <path d="M98 262C120 230 150 226 176 236C150 236 128 246 102 268Z"/><path d="M98 262C130 252 160 266 172 290C152 272 128 268 100 268Z"/>
-    <path d="M98 262C80 268 60 288 56 312C70 292 84 280 100 270Z"/><path d="M98 262C104 238 122 222 140 214C124 230 110 246 102 266Z"/></g>
-   <!-- banquinho e violão -->
-   <g transform="translate(150 300) scale(.55)">
-    <g stroke="#1c1a16" stroke-width="7" stroke-linecap="round"><line x1="120" y1="330" x2="100" y2="392"/><line x1="280" y1="330" x2="300" y2="392"/><line x1="200" y1="334" x2="200" y2="392"/></g>
-    <rect x="96" y="318" width="208" height="16" rx="3" fill="#1c1a16"/>
-    <g transform="rotate(-28 200 230)">
-     <rect x="190" y="20" width="22" height="160" fill="#1c1a16"/><path d="M186 0h30l-2 30h-26z" fill="#1c1a16"/>
-     <path d="M215 150c32-2 52 22 48 52-3 20-16 30-12 46 5 20 30 34 26 66-4 34-40 52-82 50-44-2-76-24-76-60 0-28 22-40 26-60 4-18-14-30-10-52 5-28 40-44 80-42z" fill="#b8361a" stroke="#1c1a16" stroke-width="5"/>
-     <path d="M215 150c32-2 52 22 48 52-3 20-16 30-12 46 5 20 30 34 26 66-4 34-40 52-82 50-44-2-76-24-76-60 0-28 22-40 26-60 4-18-14-30-10-52 5-28 40-44 80-42z" fill="url(#retino)" opacity=".35"/>
-     <circle cx="201" cy="250" r="24" fill="#1c1a16"/><rect x="178" y="306" width="46" height="9" fill="#1c1a16"/>
-     <g stroke="#f6ecd8" stroke-width="1.2"><line x1="196" y1="20" x2="196" y2="310"/><line x1="201" y1="20" x2="201" y2="310"/><line x1="206" y1="20" x2="206" y2="310"/></g>
-    </g>
-   </g>
-  </svg>
-  <figcaption>copacabana, 1958</figcaption>
- </figure>
+ <figure class="illustrazione tavola-apertura" data-tavola="copertina" aria-hidden="true"><figcaption>copacabana, 1958</figcaption></figure>
 </section>
 
 <section class="ch" id="le-parcerias" data-t="Le parcerias" data-vecchio="c02">
+ <figure class="illustrazione tavola" data-tavola="violao" aria-hidden="true"></figure>
  <div class="chh"><p class="tk">Track 02 · Le coppie di autori · 1953–1970</p>
   <h2>la radice comune</h2>
   <p class="kick">Jobim con Newton Mendonça e con Vinicius, Lyra con Bôscoli e con Vinicius, Menescal con Bôscoli: la bossa nova nasce da coppie di autori, le parcerias.</p>
@@ -141,6 +112,7 @@
 </section>
 
 <section class="ch" id="nara-copacabana" data-t="Nara, Copacabana" data-vecchio="c06">
+ <figure class="illustrazione tavola" data-tavola="onde" aria-hidden="true"></figure>
  <div class="chh"><p class="tk">Track 06 · Nara Leão · Avenida Atlântica, 1957–1966</p>
   <h2>nara, copacabana</h2>
   <p class="kick">Dall'appartamento di Avenida Atlântica 2856, dove nel 1957 si riuniscono Menescal, Lyra e Bôscoli, allo show Opinião dell'11 dicembre 1964.</p>
@@ -170,6 +142,7 @@
 </section>
 
 <section class="ch" id="new-york" data-t="New York" data-vecchio="c08">
+ <figure class="illustrazione tavola" data-tavola="bondinho" aria-hidden="true"></figure>
  <div class="chh"><p class="tk">Track 08 · Stati Uniti e Regno Unito · 1962–1967</p>
   <h2>new york</h2>
   <p class="kick">Jazz Samba al n. 1, Getz/Gilberto al n. 2, The Girl from Ipanema al n. 5: la bossa nova entra nelle classifiche dagli Stati Uniti, perché in Brasile una classifica ufficiale non c'è.</p>
@@ -203,7 +176,7 @@
   <h2>la scena</h2>
   <p class="kick">Dalla Casa Villarino del Centro all'appartamento di Nara, dal Beco das Garrafas al bar Veloso di Ipanema: la bossa nova si sposta verso il mare.</p>
   <p class="lede">Jobim e Vinicius si conoscono nel 1956 alla Casa Villarino, in Avenida Calógeras. Un anno dopo i ragazzi si trovano da Nara a Copacabana; nel 1962 Garota de Ipanema nasce fra l'appartamento di Jobim in Rua Nascimento Silva e il bar Veloso di Rua Montenegro, oggi Rua Vinícius de Moraes.</p></div>
- <div class="scrolly">
+ <div class="scrolly elenco">
   <div class="steps" id="scSteps"></div>
   <div class="fig"><figure class="cf entra">
    <h3 id="scT">Dal Centro a Ipanema</h3>
@@ -227,6 +200,7 @@
 </section>
 
 <section class="ch dk scuro" id="le-perdite" data-t="Le perdite" data-vecchio="c11">
+ <figure class="illustrazione tavola" data-tavola="lua" aria-hidden="true"></figure>
  <div class="chh"><p class="tk">Track 11 · Le perdite · 1956–2024</p>
   <h2>le perdite</h2>
   <p class="kick">Dolores Duran a 29 anni, Newton Mendonça a 33, Sylvia Telles a 32: la bossa nova perde tre voci prima del 1967. Tenório Jr. scompare a Buenos Aires nel 1976.</p>
@@ -261,253 +235,61 @@
 </section>
 </main>
 <script>
-/* Desafinado: i dati arrivano da frequenze-dati (tabelle comuni del genere), i componenti dal design system */
+/* Desafinado: i dati arrivano da frequenze-dati (tabelle comuni del genere), i grafici dalla matrice del design system (FQ.storia),
+   le illustrazioni e i grafici propri del genere da storie/bossa-nova/ */
 document.addEventListener('DOMContentLoaded',async()=>{
-const DATI='https://mmviti.github.io/frequenze-dati/v1/bossa-nova/tabelle.json';
-let raw;
-try{const r=await fetch(DATI);if(!r.ok)throw new Error(r.status);raw=await r.json()}
-catch(err){console.error(err);document.querySelectorAll('.scr').forEach(s=>{s.innerHTML='<p class="cap">I dati non si sono caricati: ricarica la pagina.</p>'});return}
-const {el,tx,$,$$,hov,yf,fmtD}=FQ;
-/* dalle tabelle alla forma usata dai grafici */
-const T=raw.tabelle,X=raw.altre,PN=Object.fromEntries(T.persone.map(p=>[p.id,p])),FONTI=T.fonti;
-const CL={},RIAA={};T.classifiche.forEach(c=>{(CL[c.uscita]=CL[c.uscita]||{})[c.classifica]=c.picco});
-T.certificazioni.forEach(c=>{if(c.ente==='RIAA')RIAA[c.uscita]=c.livello[0].toUpperCase()+c.livello.slice(1)});
-const nomeP=id=>(PN[id]||{}).nome||id;
-const D={
- band:T.gruppi.map(g=>({id:g.id,nome:g.nome})),
- album:T.uscite.filter(u=>u.formato!=='singolo').map(u=>({band:u.gruppo,titolo:u.titolo,uscita:u.data,etichetta:u.etichetta,registrato:u.registrazione||'',picco_us:(CL[u.id]||{}).us_album,picco_uk:(CL[u.id]||{}).uk_album,riaa:RIAA[u.id],discordanza:u.discordanza})),
- singoli:T.uscite.filter(u=>u.formato==='singolo').map(u=>({titolo:u.titolo,anno:+String(u.data).slice(0,4),picco_us:(CL[u.id]||{}).us_pop,picco_uk:(CL[u.id]||{}).uk_singoli,discordanza:u.discordanza})),
- grammy:X.grammy,parcerias:X.parcerias,
- eventi:T.eventi.map(e=>({data:e.data,tipo:e.tipo,evento:e.testo,band:e.gruppo,discordanza:e.discordanza})),
- luoghi:T.luoghi.map(l=>Object.assign({quartiere:(l.extra||{}).quartiere},l)),
- membri:T.membri.map(m=>({persona:nomeP(m.persona),band:m.gruppo,da:+m.da,a:m.a?+m.a:null,ruolo:m.ruolo,nota:m.nota,discordanza:m.discordanza})),
- morti:T.morti.map(m=>({persona:nomeP(m.persona),band:m.gruppo,data:m.data,nascita:(PN[m.persona]||{}).nascita,eta:m.eta,luogo:m.luogo,causa:m.causa,categoria:m.categoria,discordanza:m.discordanza})),
- discordanze:T.da_fare.filter(d=>d.tipo==='discordanza').map(d=>d.testo),
- da_raccogliere:T.da_fare.filter(d=>d.tipo!=='discordanza').map(d=>d.testo)};
-try{(()=>{
-const MAIN=['jobim','joao','vinicius','nara','lyra','menescal','astrud'];
-const BN=Object.fromEntries(D.band.map(b=>[b.id,b.nome]));
-const col=b=>MAIN.includes(b)?`var(--${b})`:(b==='getz'||b==='byrd'?'var(--usa)':'var(--group)');
-const prec=d=>String(d).split('-').length;
-const M=['','gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
-function chips(box,items,onPick){items.forEach(([n,v],i)=>{const b=document.createElement('button');b.className='chip';b.textContent=n;b.setAttribute('aria-pressed',i===0);b.onclick=()=>{[...box.children].forEach(c=>c.setAttribute('aria-pressed',c===b));onPick(v)};box.appendChild(b)})}
+ FQ.illustrazioni();
+ const dati=await FQ.dati('bossa-nova');if(!dati)return;
+ const {$}=FQ,S=FQ.storia(dati),T=S.T,A=S.A,B=FQ.bossaNova,D=B.dati(dati);
+ FQ.scaletta('#nav','#mnu');FQ.entrata('.entra');
+ /* chitarra pizzicata a bassa voce: basso alternato sul pollice e accordi sincopati, circa 130 bpm */
+ const CH=[[130.81,164.81,196,246.94],[146.83,174.61,220,261.63],[98,123.47,174.61,220],[130.81,164.81,196,246.94]],BS=[[65.41,98],[73.42,110],[49,73.42],[65.41,98]],pat=[1,0,0,1,0,0,1,0,0,0,1,0,0,1,0,0];
+ FQ.audio({nota:'~130 bpm',intervallo:115,volume:.06,filtro:1800,passo:(ac,out,i)=>{const t=ac.currentTime,bar=Math.floor(i/16)%4,s=i%16;
+  const pl=(fr,t,dur,v)=>{const o=ac.createOscillator();o.type='triangle';o.frequency.value=fr;const e=ac.createGain();e.gain.setValueAtTime(v,t);e.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(e).connect(out);o.start(t);o.stop(t+dur+.02)};
+  if(s===0||s===8)pl(BS[bar][s?1:0],t,.5,.9);if(pat[s])CH[bar].forEach((f,k)=>pl(f,t+k*.008,.22,.35))}});
 
-/* scaletta, ingresso lento delle cornici e audio */
-FQ.scaletta();const nav=$('#nav');
-const vio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vista');vio.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});$$('.entra').forEach(f=>vio.observe(f));
-const snd=document.createElement('button');snd.className='snd';snd.textContent='♪ Audio: spento';nav.appendChild(snd);
-/* audio: chitarra pizzicata a bassa voce, basso alternato sul pollice e accordi sincopati, circa 130 bpm */
-let ac=null,tm=null;snd.onclick=()=>{if(tm){clearInterval(tm);tm=null;snd.textContent='♪ Audio: spento';return}
- ac=ac||new AudioContext();const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1800;const g=ac.createGain();g.gain.value=.06;lp.connect(g).connect(ac.destination);
- const CH=[[130.81,164.81,196,246.94],[146.83,174.61,220,261.63],[98,123.47,174.61,220],[130.81,164.81,196,246.94]],BS=[[65.41,98],[73.42,110],[49,73.42],[65.41,98]];
- const pat=[1,0,0,1,0,0,1,0,0,0,1,0,0,1,0,0];let i=0;
- const pl=(fr,t,dur,v)=>{const o=ac.createOscillator();o.type='triangle';o.frequency.value=fr;const e=ac.createGain();e.gain.setValueAtTime(v,t);e.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(e).connect(lp);o.start(t);o.stop(t+dur+.02)};
- const hit=()=>{const t=ac.currentTime,bar=Math.floor(i/16)%4,s=i%16;if(s===0||s===8)pl(BS[bar][s?1:0],t,.5,.9);if(pat[s])CH[bar].forEach((f,k)=>pl(f,t+k*.008,.22,.35));i++};
- tm=setInterval(hit,115);snd.textContent='♪ Audio: acceso (~130 bpm)'};
+ /* cifre d'apertura */
+ $('#k1').textContent=(D.album.find(a=>a.titolo==='Chega de Saudade').registrato.match(/\d+\/\d+\/\d+/g)||[]).length;
+ $('#k2').textContent=D.grammy.filter(g=>g.anno===1965&&g.esito==='vinto'&&/Getz\/Gilberto|Ipanema/.test(g.opera||'')).length;
+ $('#k3').textContent=D.luoghi.filter(l=>l.lat&&!l.citta).length;
 
-/* KPI */
-$('#k1').textContent=(D.album.find(a=>a.titolo==='Chega de Saudade').registrato.match(/\d+\/\d+\/\d+/g)||[]).length;
-$('#k2').textContent=D.grammy.filter(g=>g.anno===1965&&g.esito==='vinto'&&/Getz\/Gilberto|Ipanema/.test(g.opera||'')).length;
-$('#k3').textContent=D.luoghi.filter(l=>l.lat&&!l.citta).length;
+ /* 02 le parcerias: rete delle coppie di autori */
+ const chi={'Antônio Carlos Jobim':'jobim','Vinicius de Moraes':'vinicius','Carlos Lyra':'lyra','Roberto Menescal':'menescal'};
+ S.rete($('#net'),$('#netCard'),{coppie:A.parcerias,colore:n=>chi[n]?`var(--${chi[n]})`:null,scelta:$('#selA'),anno:{input:$('#nyr'),uscita:$('#nyrv')},
+  ordine:['Newton Mendonça','Billy Blanco','Antônio Carlos Jobim','Vinicius de Moraes','Toquinho','Francis Hime','Edu Lobo','Baden Powell','Carlos Lyra','Geraldo Vandré','Ronaldo Bôscoli','Roberto Menescal','Marcos Valle','Paulo Sérgio Valle']});
 
-/* 02 rete delle parcerias: diagramma ad archi */
-(function(){
- const svg=$('#net'),P=D.parcerias;const who={'Antônio Carlos Jobim':'jobim','Vinicius de Moraes':'vinicius','Carlos Lyra':'lyra','Roberto Menescal':'menescal'};
- const deg={};P.forEach(p=>{deg[p.a]=(deg[p.a]||0)+1;deg[p.b]=(deg[p.b]||0)+1});
- const order=['Newton Mendonça','Billy Blanco','Antônio Carlos Jobim','Vinicius de Moraes','Toquinho','Francis Hime','Edu Lobo','Baden Powell','Carlos Lyra','Geraldo Vandré','Ronaldo Bôscoli','Roberto Menescal','Marcos Valle','Paulo Sérgio Valle'];
- const X0=95,X1=860,BY=250,x={};order.forEach((n,i)=>x[n]=X0+i*(X1-X0)/(order.length-1));
- const nodes={},arcs=[];
- P.forEach(p=>{const x1=Math.min(x[p.a],x[p.b]),x2=Math.max(x[p.a],x[p.b]),r=(x2-x1)/2;const c=who[p.a]||who[p.b]||'other';
-  const path=el('path',{d:`M${x1},${BY} A${r},${r*.9} 0 0 1 ${x2},${BY}`,fill:'none',stroke:`var(--${c==='other'?'other':c})`,'stroke-width':p.da?3:2,'stroke-dasharray':p.da?'':'5 4',class:'hit'},svg);
-  tx(svg,(x1+x2)/2,BY-r*.9-5,p.da||'?',{'text-anchor':'middle',class:'halo'});
-  const h=`<b>${p.a} e ${p.b}</b><br>${p.da?'dal '+p.da:'anno non indicato'}${p.nota?'<br>'+p.nota:''}${p.discordanza?'<br><i>'+p.discordanza+'</i>':''}`;hov(path,h);path.onclick=()=>$('#netCard').innerHTML=h;arcs.push({path,p})});
- order.forEach(n=>{const c=Object.keys(who).includes(n)?`var(--${who[n]})`:'var(--other)';const r=4+deg[n]*2.2;nodes[n]=el('circle',{cx:x[n],cy:BY,r,fill:c,stroke:'var(--surface)','stroke-width':1.5,class:'hit'},svg);
-  const t=tx(svg,x[n],BY+r+14,n,{'text-anchor':'end',transform:`rotate(-40 ${x[n]} ${BY+r+14})`});nodes[n].onclick=()=>{s.value=n;cur=n;paint()}});
- const s=$('#selA');s.innerHTML='<option value="">— tutti gli autori —</option>'+[...order].sort().map(n=>`<option>${n}</option>`).join('');
- let cur='',yr=1970;
- function paint(){arcs.forEach(({path,p})=>{let on=!cur||p.a===cur||p.b===cur;if(p.da&&p.da>yr)on=false;path.classList.toggle('dim',!on)});
-  if(cur){const l=P.filter(p=>p.a===cur||p.b===cur);$('#netCard').innerHTML=`<b>${cur}</b> · `+l.map(p=>`${p.a===cur?p.b:p.a} (${p.da||'?'})`).join(', ')}}
- s.onchange=()=>{cur=s.value;paint()};$('#nyr').oninput=e=>{yr=+e.target.value;$('#nyrv').textContent=yr;paint()};
-})();
+ /* 03–09 i protagonisti, la scena del Beco, New York e il confronto: grafici propri del genere */
+ B.jobim(D,$('#jobim'),$('#jobimCard'));
+ B.joao($('#joao'));
+ B.vinicius(D,$('#vin'));
+ B.nara($('#nara'));
+ B.formazioni(D,$('#tree'),$('#treeCard'),$('#selP'),$('#yr'),$('#yrv'));
+ B.classifiche(D,$('#us'),$('#usCtl'));
+ B.bolle(D,$('#bub'),$('#bubCtl'));
 
-/* 03 Jobim: linea del tempo per tipo */
-(function(){
- const svg=$('#jobim'),X0=150,X1=885,A=1953,B=1969,x=v=>X0+(v-A)/(B-A)*(X1-X0);
- const ax=el('g',{class:'ax'},svg);for(let y=A;y<=1968;y++){el('line',{x1:x(y),x2:x(y),y1:20,y2:262},ax);tx(ax,x(y)+2,278,"'"+String(y).slice(2))}
- const lanes=[['canzone','canzoni'],['disco','dischi'],['teatro','teatro e film'],['premio','premi'],['concerto','concerti']];
- const ev=[];
- D.eventi.forEach(e=>{if(e.band==='jobim'||/Jobim/.test(e.evento)){const t=e.tipo==='film'?'teatro':e.tipo==='registrazione'?'disco':e.tipo;if(lanes.some(l=>l[0]===t)&&yf(e.data)<1969)ev.push({d:e.data,t,s:e.evento,f:e.fonte,disc:e.discordanza})}});
- D.album.filter(a=>a.band==='jobim').forEach(a=>ev.push({d:a.uscita,t:'disco',s:a.titolo+(a.picco_us?' · n. '+a.picco_us+' negli USA':''),f:a.fonte,disc:a.discordanza}));
- D.grammy.filter(g=>/Jobim/.test(g.artista)).forEach(g=>ev.push({d:String(g.anno),t:'premio',s:`Grammy ${g.anno}, ${g.categoria}: ${g.esito}`,f:g.fonte}));
- lanes.forEach(([k,n],i)=>tx(svg,X0-10,44+i*46,n,{'text-anchor':'end',style:'font-weight:600'}));
- const seen={};ev.forEach(e=>{const li=lanes.findIndex(l=>l[0]===e.t),xx=x(yf(e.d)),key=li+'-'+Math.round(xx/12);seen[key]=(seen[key]||0)+1;const y=40+li*46-(seen[key]-1)*9;
-  const c=el('circle',{cx:xx,cy:y,r:6,fill:prec(e.d)>1?'var(--jobim)':'var(--surface)',stroke:'var(--jobim)','stroke-width':2,class:'hit'},svg);
-  const h=`<b>${fmtD(e.d)}</b><br>${e.s}${e.disc?'<br><i>'+e.disc+'</i>':''}`;hov(c,h);c.onclick=()=>$('#jobimCard').innerHTML=h});
-})();
+ /* 10 la scena: mappa a passi, etichette, show e premi */
+ S.mappa($('#scMap'),$('#scSteps'),{titolo:$('#scT'),percorso:true,estensione:{lon:[-43.2503,-43.144],lat:[-23.0033,-22.8957]},
+  escludi:T.luoghi.filter(l=>l.citta).map(l=>l.id),
+  passi:[
+   {id:['jobim-ap'],t:'Ipanema, Rua Nascimento Silva, 1953–1962',p:'Jobim abita al 107 di Rua Nascimento Silva dal 1953 al 1962: qui riceve Elizeth Cardoso e João Gilberto.'},
+   {id:['vilarinho','municipal'],t:'Centro: Villarino e Municipal, 1956',p:'Lúcio Rangel presenta Jobim a Vinicius alla Casa Villarino; il 25 settembre Orfeu da Conceição debutta al Teatro Municipal.'},
+   {id:['nara-ap'],t:'Copacabana, Avenida Atlântica 2856, 1957',p:'Nell\'appartamento della famiglia di Nara Leão, posto 4, si riuniscono Menescal, Lyra, Bôscoli.'},
+   {id:['babilonia','puc'],t:'Leme e Gávea, 1959',p:'Orfeu Negro si gira sul Morro da Babilônia; Nara partecipa al 1° Festival de Samba Session alla PUC.'},
+   {id:['beco'],t:'Copacabana, Beco das Garrafas, 1961–1964',p:'Bossa Três (1961), Tamba Trio, Sérgio Mendes; il Quarteto em Cy debutta al Bottle\'s il 30 giugno 1964.'},
+   {id:['veloso','jobim-ap'],t:'Ipanema, bar Veloso, 1962',p:'Garota de Ipanema: Helô Pinheiro abita in Rua Montenegro e passa davanti al bar Veloso. Il 2 agosto la canzone debutta all\'Au Bon Gourmet di Copacabana (posizione da trovare).'}]});
+ B.etichette(D,$('#mx'));
+ S.eventi($('#fest'),null,{da:1956,a:1968,corsie:[{nome:'concerti',tipi:['concerto']},{nome:'teatro e film',tipi:['teatro','film']},{nome:'festival',tipi:['festival']},{nome:'premi',tipi:['premio']}]});
 
-/* 04 João: sessioni e uscite */
-(function(){
- const svg=$('#joao');FQ.retino(svg,'hj','var(--ink)');const A=1958+3/12,B=1959+5/12,X0=40,X1=880,x=v=>X0+(v-A)/(B-A)*(X1-X0);
- const ax=el('g',{class:'ax'},svg);for(let m=3;m<=16;m++){const v=1958+m/12;el('line',{x1:x(v),x2:x(v),y1:30,y2:200},ax);tx(ax,x(v)+3,214,M[(m%12)+1].slice(0,3)+(m%12===0?' 1959':''))}
- const zone=(a,b,y,h,lab)=>{el('rect',{x:x(a),y,width:x(b)-x(a),height:h,fill:'url(#hj)',opacity:.55},svg);tx(svg,x(a)+3,y-4,lab,{class:'halo'})};
- zone(1958+3/12,1958+5/12,40,22,'Canção do Amor Demais: aprile o maggio 1958');
- el('rect',{x:x(1959+2/12+7/365),y:40,width:x(1959+3/12+14/365)-x(1959+2/12+7/365),height:22,fill:'url(#hj)',opacity:.55},svg);tx(svg,x(1959+3/12+14/365),36,'LP: 8-12 marzo o 14 aprile 1959',{'text-anchor':'end',class:'halo'});
- const ses=['1958-07-10','1958-11-10','1959-01-23','1959-01-30','1959-02-04'],pl=FQ.etichette();
- ses.forEach((d,i)=>{const xx=x(yf(d)),c=el('circle',{cx:xx,cy:130,r:9,fill:'var(--joao)',class:'hit'},svg);if(i<2)tx(svg,xx+13,134,fmtD(d),{class:'halo'});else if(i===3)tx(svg,xx,112,'23 e 30 gennaio, 4 febbraio 1959',{'text-anchor':'middle',class:'halo'});hov(c,`<b>Sessione ${i+1}</b>: ${fmtD(d)}${i===0?'<br>Chega de Saudade (poi sul 78 giri)':''}`)});
- const out=[['1958-08','78 giri Chega de Saudade / Bim Bom'],['1959-02','singolo di Desafinado']];
- out.forEach(([d,s])=>{const xx=x(yf(d));el('rect',{x:xx-6,y:164,width:12,height:12,fill:'var(--ink)'},svg);tx(svg,xx+10,175,s,{class:'halo'})});
-})();
-
-/* 05 Vinicius: partner nel tempo */
-(function(){
- const svg=$('#vin'),X0=170,X1=885,A=1955,B=1981,x=v=>X0+(v-A)/(B-A)*(X1-X0);
- const ax=el('g',{class:'ax'},svg);for(let y=A;y<=1980;y+=5){el('line',{x1:x(y),x2:x(y),y1:16,y2:270},ax);tx(ax,x(y)+2,286,y)}
- const ps=D.parcerias.filter(p=>p.b==='Vinicius de Moraes'||p.a==='Vinicius de Moraes').sort((a,b)=>a.da-b.da);
- ps.forEach((p,i)=>{const n=p.a==='Vinicius de Moraes'?p.b:p.a,y=30+i*38;tx(svg,X0-8,y+10,n,{'text-anchor':'end'});
-  const c=n==='Antônio Carlos Jobim'?'var(--jobim)':n==='Carlos Lyra'?'var(--lyra)':'var(--vinicius)';
-  el('rect',{x:x(p.da),y,width:x(1980.52)-x(p.da),height:14,fill:c,opacity:.35},svg);const d=el('circle',{cx:x(p.da),cy:y+7,r:7,fill:c,class:'hit'},svg);
-  tx(svg,x(p.da)+12,y+11,p.da,{class:'halo'});hov(d,`<b>Vinicius e ${n}</b><br>dal ${p.da}${p.nota?'<br>'+p.nota:''}`)});
- const xm=x(1980.52);el('path',{d:`M${xm-6},${14} l12,12 m0,-12 l-12,12`,stroke:'var(--spot)','stroke-width':2},svg);tx(svg,xm-10,24,'9/7/1980',{'text-anchor':'end',fill:'var(--spot)'});
- el('line',{x1:x(1969),x2:x(1969),y1:16,y2:270,stroke:'var(--grey)','stroke-dasharray':'3 3'},svg);tx(svg,x(1969)+4,265,'1969: pensionato a forza dalla diplomazia',{class:'halo'});
-})();
-
-/* 06 Nara: album per anno (lista Wikipedia portoghese incorporata qui: da spostare in dati.json) */
-(function(){
- const svg=$('#nara'),L={1964:2,1965:3,1966:3,1967:2,1968:1,1969:1,1971:1,1974:1,1977:1,1978:1,1979:1,1980:1,1981:1,1982:1,1983:1,1984:1,1985:1,1986:1,1987:1,1989:1};
- const X0=50,X1=880,A=1964,B=1990,x=v=>X0+(v-A)/(B-A)*(X1-X0),y=v=>220-v*55;
- const ax=el('g',{class:'ax'},svg);[0,1,2,3].forEach(v=>{el('line',{x1:X0,x2:X1,y1:y(v),y2:y(v)},ax);tx(ax,X0-8,y(v)+4,v,{'text-anchor':'end'})});for(let a=A;a<B;a+=5)tx(ax,x(a)+12,238,a,{'text-anchor':'middle'});
- el('rect',{x:x(1964),y:20,width:x(1969)-x(1964),height:200,fill:'var(--nara)',opacity:.08},svg);
- Object.entries(L).forEach(([a,n])=>{const r=el('rect',{x:x(+a)+2,y:y(n),width:(X1-X0)/(B-A)-4,height:220-y(n),fill:'var(--nara)',class:'hit'},svg);hov(r,`<b>${a}</b>: ${n} album`)});
- el('line',{x1:x(1989.43),x2:x(1989.43),y1:20,y2:220,stroke:'var(--ink)','stroke-dasharray':'3 3'},svg);tx(svg,x(1989.43)-4,34,'muore il 7/6/1989',{'text-anchor':'end',class:'halo'});
- tx(svg,x(1964)+6,34,'1964–1968: 11 album',{class:'halo',style:'font-weight:600'});
-})();
-
-/* 07 formazioni dei gruppi */
-(function(){
- const svg=$('#tree'),order=['cariocas','tamba','bossatres','cy','mendes'];
- const X0=190,X1=885,Y0=1942,Y1=1972,x=y=>X0+(Math.min(y,Y1)-Y0)/(Y1-Y0)*(X1-X0);
- const ax=el('g',{class:'ax'},svg);for(let y=1942;y<=1970;y+=4){el('line',{x1:x(y),x2:x(y),y1:18,y2:458},ax);tx(ax,x(y)+2,14,y)}
- el('rect',{x:x(1956),y:18,width:x(1968)-x(1956),height:440,fill:'var(--spot)',opacity:.1},svg);tx(svg,x(1956)+4,452,'1956–1967',{fill:'var(--spot)'});
- const byB={};D.membri.forEach(m=>(byB[m.band]=byB[m.band]||[]).push(m));
- const people=[...new Set(D.membri.map(m=>m.persona))].sort();let yy=30;const bars=[];
- order.forEach(b=>{const ms=byB[b]||[];tx(svg,X0-8,yy+10,BN[b].replace(/ \(.*/,''),{'text-anchor':'end',style:'font-weight:600'});
-  const rows={};let n=0;ms.forEach(m=>{if(!(m.persona in rows))rows[m.persona]=n++});
-  ms.forEach(m=>{const y=yy+rows[m.persona]*12,open=m.a==null,a=open?1971:m.a;
-   const r=el('rect',{x:x(m.da),y,width:Math.max(x(a+1)-x(m.da),4),height:8,fill:open?'none':'var(--grey)',stroke:'var(--grey)','stroke-dasharray':open?'3 2':'',class:'hit'},svg);
-   bars.push({r,m});hov(r,`<b>${m.persona}</b><br>${BN[b]} · ${m.ruolo} · ${m.da}–${m.a||'?'}${m.nota?'<br>'+m.nota:''}${m.discordanza?'<br><i>'+m.discordanza+'</i>':''}`);r.onclick=()=>sel(m.persona)});
-  yy+=Math.max(n,2)*12+20});
- const s=$('#selP');s.innerHTML='<option value="">— tutti i musicisti —</option>'+people.map(p=>`<option>${p}</option>`).join('');
- let cur='',yr=null;
- function paint(){bars.forEach(({r,m})=>{let on=!cur||m.persona===cur;if(yr&&!(m.da<=yr&&(m.a==null||m.a>=yr)))on=false;r.classList.toggle('dim',!on)});
-  if(cur){$('#treeCard').innerHTML=`<b>${cur}</b> · `+D.membri.filter(m=>m.persona===cur).map(m=>`${BN[m.band]} ${m.da}–${m.a||'?'} (${m.ruolo})`).join(' → ')}}
- function sel(p){cur=cur===p?'':p;s.value=cur;paint()}
- s.onchange=()=>{cur=s.value;paint()};$('#yr').oninput=e=>{const v=+e.target.value;yr=v>1970?null:v;$('#yrv').textContent=yr||'tutti';paint()};
- const mk=b=>{const m=D.morti.filter(d=>d.band===b&&yf(d.data)<1972);return m};
- ['cariocas'].forEach(b=>mk(b).forEach(d=>{const bb=bars.find(z=>z.m.persona===d.persona);if(!bb)return;const xc=x(yf(d.data)),yc=+bb.r.getAttribute('y')+4;el('path',{d:`M${xc-5},${yc-5} l10,10 m0,-10 l-10,10`,stroke:'var(--spot)','stroke-width':2},svg)}));
-})();
-
-/* 08 classifiche USA e UK */
-(function(){
- const svg=$('#us');FQ.retino(svg,'hu','var(--grey)');
- const items=[...D.album.filter(a=>a.picco_us).map(a=>({t:a.titolo.replace(/ \(.*\)/,''),y:a.uscita,us:a.picco_us,uk:a.picco_uk,k:'album',f:a.fonte,d:a.discordanza})),
-  ...D.singoli.map(s=>({t:s.titolo.replace(/ \(.*\)/,''),y:String(s.anno),us:s.picco_us,uk:s.picco_uk,k:'singolo',f:s.fonte,d:s.discordanza}))].sort((a,b)=>yf(a.y)-yf(b.y));
- const lg=v=>40+Math.log10(v)/Math.log10(150)*250,OUT=318;
- function draw(kind){svg.innerHTML='';FQ.retino(svg,'hu','var(--grey)');
-  const ax=el('g',{class:'ax'},svg);[1,2,5,10,20,50,100,150].forEach(v=>{el('line',{x1:70,x2:890,y1:lg(v),y2:lg(v)},ax);tx(ax,62,lg(v)+4,'n. '+v,{'text-anchor':'end'})});
-  el('rect',{x:70,y:332,width:820,height:22,fill:'url(#hu)'},svg);tx(svg,76,348,'Brasile: nessuna classifica ufficiale degli album negli anni \'50 e \'60',{class:'halo'});
-  const it=items.filter(i=>kind==='tutti'||i.k===kind),w=820/it.length;
-  it.forEach((a,i)=>{const cx=70+w*i+w/2,yU=lg(a.us),yK=a.uk?lg(a.uk):OUT;
-   el('line',{x1:cx,x2:cx,y1:yU,y2:yK,stroke:'var(--grey)','stroke-width':2,'stroke-dasharray':a.uk?'':'4 3'},svg);
-   const c1=el('circle',{cx,cy:yU,r:9,fill:'var(--ink)',stroke:'var(--surface)','stroke-width':1.5,class:'hit'},svg);
-   const c2=el('circle',{cx,cy:yK,r:7,fill:'var(--surface)',stroke:'var(--ink)','stroke-width':2.5,class:'hit',...(a.uk?{}:{'stroke-dasharray':'3 2'})},svg);
-   tx(svg,cx+13,yU+4,'n. '+a.us,{class:'halo',style:'font-weight:600'});
-   tx(svg,cx,i%2?30:18,(a.t.length>20?a.t.slice(0,19)+'…':a.t),{'text-anchor':'middle',class:'halo'});
-   const h=`<b>${a.t}</b> (${a.k}, ${fmtD(a.y)})<br>USA: n. ${a.us} · UK: ${a.uk?'n. '+a.uk:'non in classifica'}${a.d?'<br><i>'+a.d+'</i>':''}`;hov(c1,h);hov(c2,h)})}
- chips($('#usCtl'),[['Tutti','tutti'],['Album','album'],['Singoli','singolo']],draw);draw('tutti');
-})();
-
-/* 09 bolle */
-(function(){
- const svg=$('#bub'),X0=70,X1=880,A=1961.5,B=1968,x=v=>X0+(v-A)/(B-A)*(X1-X0),lg=v=>30+Math.log10(v)/Math.log10(150)*340;
- const mult=c=>!c?0:/Oro/.test(c)?.5:/Platino/.test(c)?1:0;
- const its=[...D.album.filter(a=>a.picco_us).map(a=>({t:a.titolo.replace(/ \(.*\)/,''),d:a.uscita,us:a.picco_us,c:a.riaa,b:a.band,k:'album'})),...D.singoli.map(s=>({t:s.titolo.replace(/ \(.*\)/,''),d:String(s.anno),us:s.picco_us,c:null,b:'',k:'singolo'}))];
- const gw=D.grammy.filter(g=>g.esito==='vinto').map(g=>g.opera);
- function draw(k){svg.innerHTML='';const ax=el('g',{class:'ax'},svg);[1,2,5,10,20,50,100].forEach(v=>{el('line',{x1:X0,x2:X1,y1:lg(v),y2:lg(v)},ax);tx(ax,X0-8,lg(v)+4,'n. '+v,{'text-anchor':'end'})});for(let y=1962;y<=1967;y++){el('line',{x1:x(y),x2:x(y),y1:20,y2:395},ax);tx(ax,x(y),410,y,{'text-anchor':'middle'})}
-  const pl=FQ.etichette();its.filter(i=>k==='tutti'||i.k===k).forEach(i=>{const cx=x(yf(i.d)),cy=lg(i.us),r=6+Math.sqrt(mult(i.c))*22;
-   const c=el('circle',{cx,cy,r,fill:i.c?'#ff6b5e':'none',stroke:'var(--spot)','stroke-width':2,'fill-opacity':.55,class:'hit'},svg);
-   const star=gw.some(g=>g&&i.t.startsWith(g.replace(/ \(.*/,'')))?' ★':'';pl(svg,cx,cy,i.t+star,{},r+2);
-   hov(c,`<b>${i.t}</b> (${i.k}, ${fmtD(i.d)})<br>Picco USA: n. ${i.us}<br>RIAA: ${i.c||'nessuna certificazione documentata'}${star?'<br>Grammy vinto':''}`)})}
- chips($('#bubCtl'),[['Tutti','tutti'],['Album','album'],['Singoli','singolo']],draw);draw('tutti');
-})();
-
-/* 10 scena: mappa in scrollytelling */
-(function(){
- const svg=$('#scMap'),px=lon=>30+(lon+43.245)/0.085*480,py=lat=>30+(-22.903-lat)/0.088*360,pl=FQ.etichette();
- el('rect',{x:0,y:0,width:600,height:420,fill:'none'},svg);
-  const P={};D.luoghi.filter(l=>l.lat&&!l.citta).forEach(l=>{const g=el('g',{},svg);el('circle',{cx:px(l.lon),cy:py(l.lat),r:7,fill:'var(--other)',class:'hit'},g);pl(g,px(l.lon),py(l.lat),l.nome.replace(/ \(.*\)/,'').replace('Appartamento della famiglia di Nara Leão','Casa di Nara').replace('Appartamento di Tom Jobim','Casa di Jobim').replace(', Rua Conde de Bonfim 634',''),{},9);P[l.id]=g;
-  hov(g,`<b>${l.nome}</b><br>${l.indirizzo||l.quartiere||''}${l.nota?'<br>'+l.nota:''}`)});
- const steps=[
-  {d:'1953–1962',l:['jobim-ap'],t:'Ipanema, Rua Nascimento Silva',p:'Jobim abita al 107 di Rua Nascimento Silva dal 1953 al 1962: qui riceve Elizeth Cardoso e João Gilberto.'},
-  {d:'1956',l:['vilarinho','municipal'],t:'Centro: Villarino e Municipal',p:'Lúcio Rangel presenta Jobim a Vinicius alla Casa Villarino; il 25 settembre Orfeu da Conceição debutta al Teatro Municipal.'},
-  {d:'1957',l:['nara-ap'],t:'Copacabana, Avenida Atlântica 2856',p:'Nell\'appartamento della famiglia di Nara Leão, posto 4, si riuniscono Menescal, Lyra, Bôscoli.'},
-  {d:'1959',l:['babilonia','puc'],t:'Leme e Gávea',p:'Orfeu Negro si gira sul Morro da Babilônia; Nara partecipa al 1° Festival de Samba Session alla PUC.'},
-  {d:'1961–1964',l:['beco'],t:'Copacabana, Beco das Garrafas',p:'Bossa Três (1961), Tamba Trio, Sérgio Mendes; il Quarteto em Cy debutta al Bottle\'s il 30 giugno 1964.'},
-  {d:'1962',l:['veloso','jobim-ap'],t:'Ipanema, bar Veloso',p:'Garota de Ipanema: Helô Pinheiro abita in Rua Montenegro e passa davanti al bar Veloso. Il 2 agosto la canzone debutta all\'Au Bon Gourmet di Copacabana (posizione da trovare).'}];
- const box=$('#scSteps');steps.forEach(s=>{const d=document.createElement('div');d.className='step';d.dataset.l=s.l.join(',');d.dataset.t=s.t;d.innerHTML=`<div><small>${s.d}</small><p>${s.p}</p></div>`;box.appendChild(d)});
- const o=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;$$('#scSteps .step').forEach(s=>s.classList.toggle('on',s===e.target));$('#scT').textContent=e.target.dataset.t;const on=e.target.dataset.l.split(',');
-  for(const k in P){P[k].setAttribute('opacity',on.includes(k)?1:.3);P[k].querySelector('circle').setAttribute('fill',on.includes(k)?'var(--spot)':'var(--other)')}}),{rootMargin:'-45% 0px -45% 0px'});$$('#scSteps .step').forEach(s=>o.observe(s));
-})();
-/* matrice etichette × dischi */
-(function(){
- const svg=$('#mx'),labs=['Odeon','Festa','Philips','Elenco','Forma','Audio Fidelity','Verve','Epic','A&M','Reprise'];
- const al=D.album.filter(a=>yf(a.uscita)<1968).sort((a,b)=>yf(a.uscita)-yf(b.uscita));const X0=140,w=(880-X0)/al.length;
- labs.forEach((l,i)=>tx(svg,X0-8,24+i*24+4,l,{'text-anchor':'end'}));
- al.forEach((a,j)=>{const xx=X0+j*w+w/2;tx(svg,xx,268,(a.titolo.length>16?a.titolo.slice(0,15)+'…':a.titolo),{'text-anchor':'end',transform:`rotate(-55 ${xx} 268)`});
-  labs.forEach((l,i)=>{if(a.etichetta&&a.etichetta.includes(l)){const amb=/\//.test(a.etichetta)&&/Forma/.test(a.etichetta);const r=el('rect',{x:xx-7,y:24+i*24-7,width:14,height:14,fill:amb?'none':col(a.band),stroke:col(a.band),'stroke-width':2,'stroke-dasharray':amb?'3 2':'',class:'hit'},svg);hov(r,`<b>${a.titolo}</b><br>${l} · ${fmtD(a.uscita)}${a.discordanza?'<br><i>'+a.discordanza+'</i>':''}`)}});
-  if(!a.etichetta){el('rect',{x:xx-7,y:24+labs.length*24-7,width:14,height:14,fill:'none',stroke:'var(--grey)','stroke-dasharray':'2 2'},svg)}});
- tx(svg,X0-8,24+labs.length*24+4,'non indicata',{'text-anchor':'end',fill:'var(--grey)'});
-})();
-/* calendario show, festival e premi */
-(function(){
- const svg=$('#fest'),X0=40,X1=880,A=1956,B=1969,x=v=>X0+(v-A)/(B-A)*(X1-X0);
- const ax=el('g',{class:'ax'},svg);for(let y=A;y<=1968;y++){el('line',{x1:x(y),x2:x(y),y1:20,y2:190},ax);tx(ax,x(y)+2,206,y)}
- const ev=D.eventi.filter(e=>['concerto','teatro','festival','premio','film'].includes(e.tipo)&&yf(e.data)<1969),pl=FQ.etichette();
- const lane={concerto:50,teatro:90,film:90,festival:130,premio:170};
- [['concerti',50],['teatro e film',90],['festival',130],['premi',170]].forEach(([n,y])=>tx(svg,X0,y-14,n,{style:'font-weight:600',fill:'var(--grey)'}));
- ev.forEach(e=>{const xx=x(yf(e.data)),y=lane[e.tipo];const c=el('circle',{cx:xx,cy:y,r:6,fill:prec(e.data)>1?'var(--ink)':'none',stroke:'var(--ink)','stroke-width':2,class:'hit'},svg);hov(c,`<b>${fmtD(e.data)}</b><br>${e.evento}${e.discordanza?'<br><i>'+e.discordanza+'</i>':''}`)});
-})();
-
-/* 11 perdite */
-(function(){
- const svg=$('#loss'),X0=60,X1=880,A=1955,B=2026,x=v=>X0+(v-A)/(B-A)*(X1-X0),y=v=>340-(v-20)/80*310;
+ /* 11 le perdite */
  const CC={cuore:'#ff6b5e',tumore:'#8fb6d6',incidente:'#e0b43a',polmoni:'#9fd1c9',infezione:'#c9a2e6',ictus:'#f0a35e',overdose:'#ffffff',violenza:'#ff2d55','non nota':'#7d786f'};
- const ms=D.morti.map(m=>{const age=m.nascita?Math.floor(yf(m.data)-yf(m.nascita)):(m.eta||null);return Object.assign({age},m)});
- const ax=el('g',{class:'ax'},svg);for(let v=20;v<=100;v+=20){el('line',{x1:X0,x2:X1,y1:y(v),y2:y(v)},ax);tx(ax,X0-8,y(v)+4,v+' anni',{'text-anchor':'end'})}for(let a=1960;a<=2020;a+=10)tx(ax,x(a),360,a,{'text-anchor':'middle'});
- el('rect',{x:x(1956),y:20,width:x(1968)-x(1956),height:320,fill:'var(--spot)',opacity:.12},svg);tx(svg,x(1956)+4,34,'1956–1967',{fill:'var(--spot)'});
- const cs=[];ms.forEach(m=>{const xx=x(yf(m.data)),yy=m.age?y(m.age):334;const g=el('g',{class:'hit'},svg);
-  el('path',{d:`M${xx-5},${yy-5} l10,10 m0,-10 l-10,10`,stroke:CC[m.categoria]||'#fff','stroke-width':2.5,'stroke-dasharray':prec(m.data)>1?'':'2 1.5'},g);el('circle',{cx:xx,cy:yy,r:9,fill:'transparent'},g);
-  const h=`<b>${m.persona}</b> · ${fmtD(m.data)}${m.age?' · '+m.age+' anni':''}<br>${m.luogo||''}<br>Causa: ${m.causa}${m.discordanza?'<br><i>'+m.discordanza+'</i>':''}`;hov(g,h);g.onclick=()=>$('#lossCard').innerHTML=h;cs.push({g,m})});
- const t=ms.find(m=>m.persona.startsWith('Francisco'));tx(svg,x(yf(t.data))-10,y(t.age)+4,'Tenório Jr.',{'text-anchor':'end',class:'halo'});tx(svg,X1,326,'età non nota',{'text-anchor':'end',fill:'var(--grey)'});el('line',{x1:X0,x2:X1,y1:318,y2:318,stroke:'var(--hair)','stroke-dasharray':'2 3'},svg);
- const cats=['tutte',...new Set(ms.map(m=>m.categoria))];chips($('#lossCtl'),cats.map(c=>[c,c]),v=>cs.forEach(({g,m})=>g.classList.toggle('dim',v!=='tutte'&&m.categoria!==v)));
- const nn=ms.filter(m=>m.categoria==='non nota').length;svg.setAttribute('aria-label',`Morti di ${ms.length} musicisti, ${nn} senza causa pubblica`);
-})();
+ const nascita=Object.fromEntries(T.persone.map(p=>[p.id,p.nascita]));
+ S.perdite($('#loss'),$('#lossCard'),{da:1955,a:2026,passo:10,eta:[20,100],tacche:[20,40,60,80,100],notaEta:'fine',banda:[1956,1968],controlli:$('#lossCtl'),categorie:CC,legenda:CC,
+  tipo:()=>'musicista',anni:m=>nascita[m.persona]?Math.floor(FQ.yf(m.data)-FQ.yf(nascita[m.persona])):m.eta,filtroPer:'categoria',etichette:m=>/Tenório/.test(m.nome),
+  filtri:[['tutti','tutte'],...[...new Set(T.morti.map(m=>m.categoria))].map(c=>[c,c])]});
 
-/* 12 small multiples: Grammy per anno */
-(function(){
- const box=$('#sm'),yrs=[...new Set(D.grammy.map(g=>g.anno))];
- yrs.forEach(a=>{const gs=D.grammy.filter(g=>g.anno===a),d=document.createElement('figure');d.className='cf';d.style.margin=0;
-  d.innerHTML=`<h3>${a}</h3><p class="sub2">${gs.filter(g=>g.esito==='vinto').length} vinti, ${gs.filter(g=>g.esito!=='vinto').length} candidature</p>`;
-  const s=el('svg',{viewBox:'0 0 250 '+(gs.length*22+10)});gs.forEach((g,i)=>{el('circle',{cx:10,cy:12+i*22,r:6,fill:g.esito==='vinto'?'var(--spot)':'none',stroke:'var(--spot)','stroke-width':2},s);tx(s,22,16+i*22,(g.opera||g.artista).slice(0,30))});d.appendChild(s);box.appendChild(d)});
-})();
-
-/* fonti */
-(function(){
- $('#disc').innerHTML=D.discordanze.map(d=>`<li>${d}</li>`).join('');
- $('#todo').innerHTML=D.da_raccogliere.map(d=>`<li>${d}</li>`).join('');
- $('#src').innerHTML=FONTI.map(f=>`<li><a href="${f.url}">${f.titolo}</a> · ${f.editore||''}</li>`).join('');
-})();
-
-})()}catch(err){console.error(err);document.querySelectorAll('.scr').forEach(s=>{if(!s.querySelector('svg *'))s.innerHTML='<p class="cap">Il grafico non si è caricato: ricarica la pagina.</p>'})}
+ /* 12 quello che resta: i Grammy per anno, poi le fonti */
+ B.grammy(D,$('#sm'));
+ FQ.fonti(T);
 });
 </script>
 </body>
