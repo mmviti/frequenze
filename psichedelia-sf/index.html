@@ -25,6 +25,7 @@
 <script src="https://design.frequenze.net/base/v1/famiglia.js" defer></script>
 <script src="https://design.frequenze.net/base/v1/storia.js" defer></script>
 <script src="https://design.frequenze.net/storie/psichedelia-sf/terra.js" defer></script>
+<script src="https://design.frequenze.net/base/v1/illustrazioni.js" defer></script>
 <script src="https://design.frequenze.net/storie/psichedelia-sf/illustrazioni.js" defer></script>
 <script src="https://design.frequenze.net/base/v1/animazioni.js" defer></script>
 </head>
@@ -49,10 +50,11 @@
   </div>
   <p class="hint">Scorri o usa la scaletta. Il tasto audio suona un bordone e un arpeggio modale, sintetizzati nel browser.</p>
  </div>
- <figure class="illustrazione psiche" data-psiche="ballroom" aria-hidden="true"><figcaption>luce liquida su Haight Street</figcaption></figure>
+ <figure class="illustrazione psiche" data-tavola="lightshow" aria-hidden="true"><figcaption>luce liquida su Haight Street</figcaption></figure>
 </section>
 
 <section class="ch" id="una-sola-famiglia" data-t="Una sola famiglia">
+ <figure class="psiche illustrazione" data-tavola="cavi" aria-hidden="true"></figure>
  <div class="chh"><p class="tk">Track 02 · Le formazioni di dieci band · 1964–1972</p>
   <h2>Una sola famiglia</h2>
   <p class="kick">Grace Slick canta nei Great Society, poi passa ai Jefferson Airplane e si porta dietro due canzoni: Somebody to Love e White Rabbit.</p>
@@ -82,6 +84,7 @@
 </section>
 
 <section class="ch" id="somebody-to-love" data-t="Somebody to Love">
+ <figure class="psiche illustrazione" data-tavola="microfono" aria-hidden="true"></figure>
  <div class="chh"><p class="tk">Track 04 · Jefferson Airplane e Great Society · San Francisco · 1965–1971</p>
   <h2>Somebody to Love</h2>
   <p class="kick">Nel novembre 1965, tre mesi dopo il primo concerto, i Jefferson Airplane firmano con la RCA, con un anticipo di 25.000 dollari.</p>
@@ -97,6 +100,7 @@
 </section>
 
 <section class="ch chiaro" id="la-voce-di-janis" data-t="La voce di Janis">
+ <figure class="psiche illustrazione" data-tavola="ritratto" aria-hidden="true"></figure>
  <div class="chh"><p class="tk">Track 05 · Big Brother and the Holding Company e Janis Joplin · 1966–1971</p>
   <h2>La voce di Janis</h2>
   <p class="kick">Janis Joplin entra nei Big Brother il 4 giugno 1966. Due anni dopo Cheap Thrills è primo negli Stati Uniti per otto settimane.</p>
@@ -161,6 +165,7 @@
 </section>
 
 <section class="ch chiaro" id="i-dischi" data-t="I dischi">
+ <figure class="psiche illustrazione" data-tavola="registratore" aria-hidden="true"></figure>
  <div class="chh"><p class="tk">Track 09 · Tutti i dischi e le classifiche · 1966–1972</p>
   <h2>I dischi</h2>
   <p class="kick">Tra l'ottobre 1968 e il 1971 quattro album della scena arrivano al primo posto negli Stati Uniti: Cheap Thrills, Abraxas, Pearl e Santana III.</p>
@@ -214,7 +219,7 @@
 
 <section class="ch" id="fonti" data-t="Fonti">
  <h2>Fonti</h2>
- <p class="lede">Dati raccolti il 6 dicembre 2026, pubblicati in <a href="https://github.com/mmviti/frequenze-dati/tree/main/generi/psichedelia-sf">frequenze-dati</a>. Le pagine Wikipedia sono state lette in copie del 2026; i picchi in classifica vengono da Wikipedia, che cita Billboard; le certificazioni dal database RIAA, che mostra solo i primi risultati: un'assenza non prova che una certificazione non esista. Le illustrazioni sono disegnate per Frequenze: non riproducono manifesti, copertine o loghi. Discordanze trovate:</p>
+ <p class="lede">Dati raccolti il 6 dicembre 2026, pubblicati in <a href="https://github.com/mmviti/frequenze-dati/tree/main/generi/psichedelia-sf">frequenze-dati</a>. Le pagine Wikipedia sono state lette in copie del 2026; i picchi in classifica vengono da Wikipedia, che cita Billboard; le certificazioni dal database RIAA, che mostra solo i primi risultati: un'assenza non prova che una certificazione non esista. Le illustrazioni sono fatte per Frequenze, nel codice o con Recraft: non riproducono manifesti, copertine o loghi. Discordanze trovate:</p>
  <ul id="disc" class="liste"></ul>
  <p class="lede">Ancora da raccogliere:</p>
  <ul id="todo" class="liste"></ul>
@@ -222,9 +227,9 @@
 </section>
 </main>
 <script>
-/* Luce liquida: i dati arrivano da frequenze-dati (tabelle comuni del genere), i grafici dalla matrice del design system (FQ.storia), le illustrazioni da FQ.psiche */
+/* Luce liquida: i dati arrivano da frequenze-dati (tabelle comuni del genere), i grafici dalla matrice del design system (FQ.storia), le illustrazioni da FQ.psiche (disegnate nel codice) e FQ.illustrazioni (tavole d'autore) */
 document.addEventListener('DOMContentLoaded',async()=>{
- FQ.psiche();
+ FQ.psiche();FQ.illustrazioni();
  const dati=await FQ.dati('psichedelia-sf');if(!dati)return;
  const {$}=FQ,S=FQ.storia(dati),T=S.T;
  FQ.scaletta('#nav','#mnu');FQ.entrata('.entra');
