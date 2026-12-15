@@ -163,7 +163,7 @@
    <h3 id="scT">Uno studio, una radio, un palco</h3>
    <p class="lg"><span><i class="dot" style="background:var(--spot)"></i>luogo del passo</span><span><i class="dot" style="background:var(--other)"></i>altri luoghi</span></p>
    <div class="scr"><svg id="scMap" viewBox="0 0 600 420" role="img" aria-label="Mappa di Memphis con Sun Studio, WHBQ, Overton Park Shell, 639 Madison Avenue e Graceland"></svg></div>
-   <p class="cap">Mappa schematica, senza strade e senza fiume: posizioni dalle coordinate della tabella luoghi. Fonti: Wikipedia, <a href="https://en.wikipedia.org/wiki/Sun_Studio">Sun Studio</a>, <a href="https://en.wikipedia.org/wiki/Graceland">Graceland</a>, <a href="https://en.wikipedia.org/wiki/Overton_Park">Overton Park</a>, <a href="https://en.wikipedia.org/wiki/Dewey_Phillips">Dewey Phillips</a>, <a href="https://scottymoore.net/Chisca.html">scottymoore.net</a> (Hotel Chisca).</p>
+   <p class="cap">Mappa schematica: fiume, parco e strade disegnati a mano per orientarsi; i luoghi stanno alle coordinate della tabella luoghi. Fonti: Wikipedia, <a href="https://en.wikipedia.org/wiki/Sun_Studio">Sun Studio</a>, <a href="https://en.wikipedia.org/wiki/Graceland">Graceland</a>, <a href="https://en.wikipedia.org/wiki/Overton_Park">Overton Park</a>, <a href="https://en.wikipedia.org/wiki/Dewey_Phillips">Dewey Phillips</a>, <a href="https://scottymoore.net/Chisca.html">scottymoore.net</a> (Hotel Chisca).</p>
   </figure></div>
  </div>
 </section>
@@ -301,18 +301,18 @@ document.addEventListener('DOMContentLoaded',async()=>{
 
  /* 07 la scena: Memphis a passi */
  const ev=d=>(D.eventi.find(e=>e.data===d)||{}).evento||'';
- S.mappa($('#scMap'),$('#scSteps'),{titolo:$('#scT'),percorso:true,estensione:{lon:[-90.08,-89.975],lat:[35.035,35.158]},
+ S.mappa($('#scMap'),$('#scSteps'),{titolo:$('#scT'),percorso:true,fondo:R.memphis,zoom:{centro:{lon:[-90.062,-89.978],lat:[35.126,35.158]}},citta:[['DOWNTOWN',-90.046,35.152,''],['MIDTOWN',-90.005,35.124,'']],estensione:{lon:[-90.08,-89.975],lat:[35.035,35.158]},
   escludi:T.luoghi.filter(l=>!['sun','madison','whbq','shell','graceland','wdia'].includes(l.id)).map(l=>l.id),
   passi:[
-   {id:['sun'],t:'706 Union Avenue, 1950',p:ev('1950-01-03')},
-   {id:['sun'],t:'Rocket 88, 1951',p:ev('1951-03-03')},
-   {id:['sun'],t:'Il primo acetato di Presley, 1953',p:ev('1953-08-15')},
-   {id:['sun'],t:"That's All Right, 5 luglio 1954",p:ev('1954-07-05')},
-   {id:['whbq'],t:'Su WHBQ, tre giorni dopo',p:ev('1954-07-08')},
-   {id:['shell'],t:"All'Overton Park Shell, 30 luglio 1954",p:ev('1954-07-30')},
-   {id:['sun'],t:'Il quartetto da un milione, 1956',p:ev('1956-12-04')},
+   {id:['sun'],t:'706 Union Avenue, 1950',zoom:'centro',p:ev('1950-01-03')},
+   {id:['sun'],t:'Rocket 88, 1951',zoom:'centro',p:ev('1951-03-03')},
+   {id:['sun'],t:'Il primo acetato di Presley, 1953',zoom:'centro',p:ev('1953-08-15')},
+   {id:['sun'],t:"That's All Right, 5 luglio 1954",zoom:'centro',p:ev('1954-07-05')},
+   {id:['whbq'],t:'Su WHBQ, tre giorni dopo',zoom:'centro',p:ev('1954-07-08')},
+   {id:['shell'],t:"All'Overton Park Shell, 30 luglio 1954",zoom:'centro',p:ev('1954-07-30')},
+   {id:['sun'],t:'Il quartetto da un milione, 1956',zoom:'centro',p:ev('1956-12-04')},
    {id:['graceland'],t:'Graceland, 1957',p:ev('1957-03-19')},
-   {id:['madison'],t:'639 Madison Avenue, 1959',p:ev('1959')}].filter(p=>p.p)});
+   {id:['madison'],t:'639 Madison Avenue, 1959',zoom:'centro',p:ev('1959')}].filter(p=>p.p)});
 
  /* 08 i dischi */
  S.calendario($('#cal'),$('#calCard'),{da:1951,a:1962,passo:1,banda:[1954.55,1955.9],controlli:$('#calCtl'),nomi:g=>R.BN[g.id]||g.nome,altri:'Singoli e raccolte',filtri:[['Solo Sun',u=>/^Sun/.test(u.etichetta||'')]]});
