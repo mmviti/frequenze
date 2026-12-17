@@ -1,0 +1,253 @@
+{
+ "capitoli": {
+  "rumore-di-fondo": {
+   "voce": "Rumore di fondo",
+   "tk": "TRACK 01 · INTRO",
+   "titolo": "Rumore di fondo",
+   "sotto": "Il grunge di Seattle raccontato con i dati, 1984–2002.",
+   "lede": "Tra la metà degli anni Ottanta e i primi anni Novanta una città piovosa del nord-ovest degli Stati Uniti ha cambiato il rock. Sei band, 45 musicisti, un’etichetta indipendente e una manciata di locali: questa fanzine a scorrimento ripercorre il grunge attraverso le formazioni, le classifiche Billboard, le certificazioni di vendita, i luoghi della scena e il prezzo pagato all’eroina. Ogni numero ha la sua fonte, in fondo alla pagina.",
+   "kpi1": "musicisti in dieci band, legati da chi è passato dall’una all’altra",
+   "kpi2": "dischi al numero 1 della Billboard 200 tra il 1992 e il 1996",
+   "kpi3": "volte il costo di Bleach: quello che costò Nevermind due anni dopo",
+   "suggerimento": "↓ scorri · il tasto audio è nella scaletta"
+  },
+  "la-radice-comune": {
+   "voce": "La radice comune",
+   "tk": "TRACK 02 · 1983–1999",
+   "titolo": "La radice comune",
+   "kick": "L’albero genealogico del grunge: dai Melvins e dai Green River ai Pearl Jam",
+   "lede": "Il grunge di Seattle è una rete di musicisti più che un elenco di band. I <b>Green River</b>, attivi dal 1984, si fermano alla fine del 1987: Mark Arm e Steve Turner fondano i Mudhoney, mentre Jeff Ament, Stone Gossard e Bruce Fairweather formano i Mother Love Bone con Andrew Wood. Dopo la morte di Wood, nel 1990, Ament e Gossard ripartono con Mike McCready ed Eddie Vedder: nascono i Pearl Jam. Nello stesso anno Chris Cornell e Matt Cameron dei Soundgarden registrano con loro Temple of the Dog.",
+   "mudhoney_kick": "Mudhoney: Touch Me I’m Sick, Superfuzz Bigmuff e il primo suono di Sub Pop",
+   "mudhoney_lede": "Quando i Green River si fermano, Mark Arm e Steve Turner chiamano Dan Peters alla batteria e Matt Lukin, appena uscito dai Melvins, al basso. Nel 1988 nascono i <b>Mudhoney</b>, con il nome preso da un film di Russ Meyer. Bruce Pavitt di Sub Pop suggerisce come produttore Jack Endino: da quella sessione esce il singolo \"Touch Me I’m Sick\", seguito nello stesso anno dall’EP Superfuzz Bigmuff.",
+   "mlb_kick": "Mother Love Bone e Andrew Wood: Apple, l’album uscito dopo la morte del cantante",
+   "mlb_lede": "Nel 1987 Jeff Ament, Stone Gossard e Bruce Fairweather, usciti dai Green River, formano i <b>Mother Love Bone</b> con il cantante Andrew Wood. A novembre 1988 firmano con Polydor, che per loro crea un’etichetta apposta, Stardog. A marzo 1989 esce l’EP Shine; l’album Apple è previsto per marzo 1990.",
+   "figure": {
+    "h2": {
+     "titolo": "Dieci band, 45 musicisti",
+     "sotto": "Formazioni ufficiali, in colonne per anno di nascita della band",
+     "didascalia": "● = ha suonato in più band dell’albero · * turnista, ospite o session man · fonti: pagine Wikipedia delle dieci band (formazioni ufficiali)."
+    },
+    "h3": {
+     "titolo": "Sette dischi, due etichette",
+     "sotto": "Mudhoney 1988–2002: EP d’esordio e album in studio",
+     "didascalia": "Album in studio fino al 2002 ed EP d’esordio, colorati per etichetta. Tocca un disco · fonte: Wikipedia, Mudhoney."
+    },
+    "h4": {
+     "titolo": "Dal contratto al disco postumo",
+     "sotto": "Mother Love Bone, 1987–1991",
+     "didascalia": "Tocca un evento. Per Apple le fonti indicano date diverse (luglio o agosto 1990) · fonti: Wikipedia, Mother Love Bone, Andrew Wood, Temple of the Dog."
+    }
+   },
+   "lede2": "Dai Melvins di Montesano escono Matt Lukin, poi bassista dei Mudhoney, e Dale Crover, alla batteria nei primi demo dei Nirvana. Nel 1994 Layne Staley degli Alice in Chains e McCready fondano i Mad Season. Dieci band e 45 musicisti: scegli un anno o un nome per seguire i collegamenti.",
+   "mudhoney_lede2": "Dopo due album su Sub Pop, nel 1992 la band passa a Reprise per Piece of Cake e ci resta fino a Tomorrow Hit Today (1998). Nel 2002 torna a casa, su Sub Pop, con Since We’ve Become Translucent. Lukin lascia nel 2001 e al basso arriva Guy Maddison.",
+   "mlb_lede2": "Pochi giorni prima dell’uscita Wood va in overdose di eroina. Muore il 19 marzo 1990 all’Harborview Medical Center di Seattle, a 24 anni. Apple esce nell’estate del 1990, quando la band non esiste più. Da quel lutto nascono Temple of the Dog e, poco dopo, i Pearl Jam."
+  },
+  "da-aberdeen-al-numero-1": {
+   "voce": "Nirvana",
+   "tk": "TRACK 03 · NIRVANA · 1987–1994",
+   "titolo": "Da Aberdeen al numero 1",
+   "kick": "Nirvana: da Aberdeen a Nevermind, l’album che portò il grunge al numero 1",
+   "lede": "I <b>Nirvana</b> nascono nel 1987 ad Aberdeen, nello stato di Washington, da Kurt Cobain e Krist Novoselic. Il primo concerto a Seattle, al Central Saloon, porta la band a Sub Pop. Il primo album, Bleach, esce il 15 giugno 1989: trenta ore di registrazione con Jack Endino ai Reciprocal Recording, per 606,17 dollari.",
+   "lede2": "Con Dave Grohl alla batteria dal 1990, la band registra Nevermind ai Sound City Studios con un budget di 65.000 dollari. L’album esce il 24 settembre 1991, entra nella Billboard 200 al numero 144 e l’11 gennaio 1992 arriva al numero 1, al posto di Dangerous di Michael Jackson. Oggi è certificato 13 volte platino negli Stati Uniti e ha venduto più di 30 milioni di copie nel mondo."
+  },
+  "la-prima-settimana": {
+   "voce": "Pearl Jam",
+   "tk": "TRACK 04 · PEARL JAM · 1990–",
+   "titolo": "La prima settimana",
+   "kick": "Pearl Jam: Ten, Vs. e il record di vendite nei primi cinque giorni",
+   "lede": "I <b>Pearl Jam</b> nascono a Seattle nel 1990 da ciò che resta dei Mother Love Bone: Jeff Ament e Stone Gossard, con Mike McCready alla chitarra ed Eddie Vedder alla voce. Il debutto Ten esce il 27 agosto 1991 e si ferma al numero 2 della Billboard 200, ma oggi è certificato 13 volte platino, come Nevermind.",
+   "cifra": "copie di Vs. vendute nei primi cinque giorni, ottobre 1993 (Loudwire)",
+   "figure": {
+    "h6": {
+     "didascalia": "Album in studio 1991–2002 · fonti: Wikipedia, discografia dei Pearl Jam (Billboard, RIAA)."
+    },
+    "h6b": {
+     "titolo": "Cinque batteristi, uno da quasi trent’anni",
+     "sotto": "Pearl Jam, chi suona la batteria e quando, dal 1990 a oggi",
+     "didascalia": "I batteristi dei Pearl Jam · fonte: Wikipedia, Pearl Jam."
+    }
+   },
+   "lede2": "Il secondo album, Vs., esce l’11 ottobre 1993 e vende circa 950.000 copie nei primi cinque giorni, il record dell’epoca. Seguono altri due numeri 1, Vitalogy (1994) e No Code (1996). Alla batteria si alternano quattro musicisti prima dell’arrivo di Matt Cameron nel 1998."
+  },
+  "la-salita": {
+   "voce": "Soundgarden",
+   "tk": "TRACK 05 · SOUNDGARDEN · 1984–1997",
+   "titolo": "La salita",
+   "kick": "Soundgarden: da Ultramega OK a Superunknown, la discografia in classifica",
+   "lede": "Fondati nel 1984 da Chris Cornell, Kim Thayil e Hiro Yamamoto, i <b>Soundgarden</b> sono tra le prime band della scena e ne attraversano tutta la storia: Matt Cameron entra alla batteria nel 1986, Ben Shepherd al basso nel 1990.",
+   "figure": {
+    "h7": {
+     "titolo": "Superunknown raggiunge Nevermind e Ten in cima",
+     "sotto": "Ogni cerchio è un disco: anno di uscita, miglior piazzamento nella Billboard 200, area proporzionale ai dischi di platino",
+     "didascalia": "Ogni cerchio è un disco. Altezza: miglior piazzamento nella Billboard 200 (scala logaritmica). Area: certificazione RIAA, cerchio vuoto se nessuna. Tocca un cerchio · fonti: discografie su Wikipedia."
+    }
+   },
+   "lede2": "In classifica è una salita costante: Ultramega OK (1988) non entra nella Billboard 200, Louder Than Love (1989) arriva al numero 108, Badmotorfinger (1991) al 39 e a due dischi di platino. Superunknown, uscito l’8 marzo 1994, raggiunge il numero 1 ed è oggi sei volte platino. Dopo Down on the Upside (1996, numero 2) la band si scioglie nel 1997 e torna insieme dal 2010 al 2017."
+  },
+  "il-lato-piu-scuro": {
+   "voce": "Alice in Chains",
+   "tk": "TRACK 06 · ALICE IN CHAINS · 1987–",
+   "titolo": "Il lato più scuro",
+   "kick": "Alice in Chains: Dirt, Jar of Flies e il primo EP al numero 1 della Billboard 200",
+   "lede": "Gli <b>Alice in Chains</b> si formano a Seattle nel 1987 attorno a Layne Staley e Jerry Cantrell, con Sean Kinney alla batteria e Mike Starr al basso, sostituito nel 1993 da Mike Inez. Facelift (1990) arriva al numero 42; Dirt (1992) al numero 6 e diventa cinque volte platino.",
+   "figure": {
+    "h8": {
+     "titolo": "Jar of Flies: un EP al numero 1",
+     "sotto": "Ogni cerchio è un disco: anno di uscita, miglior piazzamento nella Billboard 200, area proporzionale ai dischi di platino",
+     "didascalia": "Stesso grafico del capitolo 05, con Alice in Chains in primo piano · fonti: discografie su Wikipedia. Per Facelift la fonte riporta sia 2 sia 3 dischi di platino."
+    }
+   },
+   "lede2": "Il 25 gennaio 1994 esce Jar of Flies, il primo EP della storia a raggiungere il numero 1 della Billboard 200. Anche l’album omonimo del 1995 arriva al numero 1. Dopo la morte di Staley, nel 2002, la band riprende nel 2006 con William DuVall alla voce."
+  },
+  "una-citta-sotto-la-pioggia": {
+   "voce": "La scena",
+   "tk": "TRACK 07 · LA SCENA",
+   "titolo": "Una città sotto la pioggia",
+   "kick": "La scena grunge di Seattle: Sub Pop, locali, studi di registrazione e pioggia",
+   "lede": "Dietro le band c’è un’infrastruttura piccola e cittadina. Bruce Pavitt pubblica la fanzine Subterranean Pop nei primi anni Ottanta e nel 1986 la compilation Sub Pop 100. Il 1° aprile 1988, con Jonathan Poneman e 43.000 dollari raccolti, <b>Sub Pop</b> diventa una società: pubblica Mudhoney, Nirvana e Soundgarden. Nel 1995 il 49% dell’etichetta passa a Warner Music Group.",
+   "lede2": "Intorno ci sono gli studi, come Reciprocal Recording, e i locali dove le band suonano ogni settimana. E c’è il clima: all’aeroporto di Seattle-Tacoma piove in media 156 giorni l’anno, per circa 1.000 millimetri."
+  },
+  "i-dischi": {
+   "voce": "I dischi",
+   "tk": "TRACK 08 · I DISCHI",
+   "titolo": "I dischi",
+   "kick": "I produttori e gli studi del suono di Seattle: Jack Endino, Terry Date, Brendan O’Brien e i London Bridge Studios",
+   "lede": "Dietro i dischi del grunge ci sono poche persone e pochi studi. Jack Endino registra i primi Mudhoney e Bleach dei Nirvana ai Reciprocal Recording; Terry Date e Rick Parashar lavorano ai London Bridge, dove nascono Ten, Facelift, Dirt e Temple of the Dog; Brendan O’Brien produce quattro album dei Pearl Jam di fila. Passa da produttori a studi, tocca un nome per evidenziare i suoi dischi o un cerchio per la scheda.",
+   "figure": {
+    "f-tutte": {
+     "titolo": "Venti dischi, quattro band",
+     "sotto": "Album ed EP delle tabelle di Frequenze, per band e data di uscita",
+     "didascalia": "Date di uscita: pagine Wikipedia delle discografie. Tocca un disco per la scheda."
+    },
+    "h13": {
+     "didascalia": "Produttori e studi come riportati nelle schede Wikipedia di ciascun album. Quasi tutti i dischi sono coprodotti dalla band; Jar of Flies è prodotto dai soli Alice in Chains. SEA: studio di Seattle."
+    }
+   }
+  },
+  "dieci-mesi": {
+   "voce": "Il 1991",
+   "tk": "TRACK 09 · 1991",
+   "titolo": "Dieci mesi",
+   "kick": "1991, l’anno in cui il grunge di Seattle esplode: Temple of the Dog, Ten, Nevermind e Badmotorfinger",
+   "lede": "In meno di sei mesi escono quattro dischi che cambiano il rock americano. Temple of the Dog ad aprile, Ten dei Pearl Jam il 27 agosto, Nevermind dei Nirvana il 24 settembre e Badmotorfinger dei Soundgarden l’8 ottobre. L’11 gennaio 1992 Nevermind è al numero 1 della Billboard 200. Tocca un giorno colorato per la scheda del disco.",
+   "figure": {
+    "h12": {
+     "titolo": "Dieci mesi, cinque dischi",
+     "sotto": "Uscite delle band di Seattle da aprile 1991 a gennaio 1992 · ogni quadrato è un giorno",
+     "didascalia": "Date di uscita e piazzamenti: pagine Wikipedia dei singoli album (Billboard). Crocodile Cafe: pagina Wikipedia del locale."
+    }
+   }
+  },
+  "dal-garage-al-festival": {
+   "voce": "Lollapalooza",
+   "tk": "TRACK 10 · LOLLAPALOOZA",
+   "titolo": "Dal garage al festival",
+   "kick": "Dal garage al festival: le band di Seattle sul palco principale di Lollapalooza",
+   "lede": "Nel 1991 Lollapalooza nasce senza nessuna band di Seattle. Un anno dopo il palco principale ospita Soundgarden e Pearl Jam, nel 1993 gli Alice in Chains. Nel 1994 i Nirvana sono annunciati come headliner, ma si ritirano il 4 aprile, quattro giorni prima della morte di Kurt Cobain. Nel 1996 tornano i Soundgarden, con gli Screaming Trees di Mark Lanegan.",
+   "figure": {
+    "h14": {
+     "titolo": "Il palco principale di Lollapalooza",
+     "sotto": "Gruppi del main stage, 1991–1997 · a colori le band dello stato di Washington",
+     "didascalia": "Main stage del tour (nel 1996 senza gli ospiti di singole date; i Melvins suonano sul secondo palco). Fonti: Wikipedia, List of Lollapalooza lineups by year; Rolling Stone, 30 aprile 1992; Far Out su Lush nel 1992."
+    }
+   }
+  },
+  "le-perdite": {
+   "voce": "Le perdite",
+   "tk": "TRACK 11 · LE PERDITE",
+   "titolo": "Le perdite",
+   "kick": "Grunge ed eroina: le morti dei musicisti di Seattle e i dati sulle overdose",
+   "lede": "Nella contea di King, che comprende Seattle, i decessi legati all’eroina indagati dal medico legale passano da 89 nel 1994 a 143 nel 1998. Secondo i CDC, tra il 1990 e il 1999 le overdose da oppiacei nella contea crescono del 134%, mentre la popolazione cresce dell’11%.",
+   "figure": {
+    "h10": {
+     "titolo": "Sette morti, una contea in crisi",
+     "sotto": "Decessi legati all’eroina nella contea di King e morti dei musicisti dell’albero",
+     "didascalia": "Linea: decessi legati all’eroina, medico legale della contea di King (1994–2001: ADAI; 2014–2015: ADAI 2016; 2017 e 2020: rapporti annuali). Tratteggio: anni senza dati pubblicati in forma testuale. Croci: rosso overdose, nero suicidio, grigio causa non pubblica."
+    }
+   },
+   "lede2": "Dei 45 musicisti dell’albero genealogico ne sono morti sette: quattro per overdose (Andrew Wood, John Baker Saunders, Layne Staley e, secondo i resoconti, Mike Starr), due per suicidio (Kurt Cobain e Chris Cornell) e uno, Mark Lanegan, per cause non rese pubbliche."
+  },
+  "quello-che-resta": {
+   "voce": "Quello che resta",
+   "tk": "TRACK 12 · QUELLO CHE RESTA",
+   "titolo": "Quello che resta",
+   "kick": "Nirvana, Pearl Jam, Soundgarden e Alice in Chains a confronto: album, numeri 1 e dischi di platino",
+   "lede": "Tra il 1992 e il 1996 le quattro band principali del grunge di Seattle portano nove dischi al numero 1 della Billboard 200: tre i Nirvana, tre i Pearl Jam, uno i Soundgarden, due gli Alice in Chains.",
+   "figure": {
+    "h11": {
+     "titolo": "Quattro band, tre misure",
+     "sotto": "Confronto sui dischi presenti in questo sito",
+     "didascalia": "Dischi considerati: album in studio fino al 2002, più Jar of Flies e MTV Unplugged in New York · fonti: discografie su Wikipedia (Billboard, RIAA)."
+    }
+   },
+   "chiusura": "Il rumore di fondo di una città piovosa è diventato, per qualche anno, il suono del mondo.",
+   "lede2": "Sommando le certificazioni RIAA dei dischi presenti in questo sito, Nirvana e Pearl Jam arrivano entrambi a circa 28 milioni di unità negli Stati Uniti, gli Alice in Chains a circa 14, i Soundgarden a 9. Mudhoney e Mother Love Bone restano fuori dal confronto: le fonti consultate non riportano dati di classifica e certificazione comparabili."
+  },
+  "fonti": {
+   "voce": "Fonti",
+   "titolo": "Fonti",
+   "lede": "Le fonti di ogni grafico sono nella didascalia sotto il grafico; qui sotto le pagine da cui vengono le tabelle del genere. L’elenco completo delle pagine consultate per Rumore di fondo è nella pagina <a href=\"../fonti/\">Fonti di Frequenze</a>. Illustrazioni e suoni generati in codice: nessuna foto, copertina o testo di canzone.",
+   "lede2": "Ancora da verificare o da completare:"
+  }
+ },
+ "passi": {
+  "da-aberdeen-al-numero-1": [
+   {
+    "t": "la mappa",
+    "p": "Aberdeen, sulla costa del Pacifico, alla foce del fiume Chehalis nella baia di Grays Harbor. Qui, nel 1987, Cobain e Novoselic fondano la band."
+   },
+   {
+    "t": "la strada",
+    "p": "Da Aberdeen a Olympia, la capitale dello stato, e poi a Seattle: in linea d’aria circa 70 e 76 chilometri. A Seattle ci sono Sub Pop, il Central Saloon e lo studio di Jack Endino."
+   },
+   {
+    "t": "i soldi",
+    "p": "Bleach costa 606,17 dollari. Nevermind, due anni dopo, 65.000: più di cento volte tanto. Ogni quadratino vale 606 dollari."
+   },
+   {
+    "t": "la classifica",
+    "p": "Nevermind entra nella Billboard 200 al numero 144. L’11 gennaio 1992 è al numero 1 e scalza Dangerous di Michael Jackson."
+   }
+  ],
+  "una-citta-sotto-la-pioggia": [
+   {
+    "t": "Pioneer Square",
+    "p": "Central Saloon, 207 1st Avenue South: aperto nel 1892, uno dei bar più antichi della città. Ci suonano Nirvana, Soundgarden \"e quasi tutta la nobiltà del grunge\"."
+   },
+   {
+    "t": "2nd Avenue",
+    "p": "Moore Theatre, del 1907. Qui i Soundgarden registrano l’EP Fopp (1988), gli Alice in Chains filmano Live Facelift (1990), i Pearl Jam girano il video di Even Flow (1992) e i Mad Season Live at the Moore (1995)."
+   },
+   {
+    "t": "Belltown",
+    "p": "Crocodile Cafe, aperto il 30 aprile 1991 al 2200 di 2nd Avenue. Sul suo palco passano Mudhoney, Nirvana, Pearl Jam, Alice in Chains, Soundgarden e Mad Season."
+   },
+   {
+    "t": "Ballard",
+    "p": "Reciprocal Recording: dal 1986 al 1991 lo studio di Jack Endino e Chris Hanzsek. Qui nascono i primi demo di Soundgarden e Nirvana, e Bleach."
+   },
+   {
+    "t": "la pioggia",
+    "p": "Da novembre a gennaio piove più di 18 giorni al mese; a luglio meno di 5. Tocca un mese per i millimetri."
+   }
+  ],
+  "le-perdite": [
+   {
+    "t": "la contea",
+    "p": "Decessi legati all’eroina nella contea di King: da 89 nel 1994 a 143 nel 1998, poi di nuovo sopra 150 negli anni 2010."
+   },
+   {
+    "t": "anni '90",
+    "p": "Andrew Wood (Mother Love Bone), marzo 1990. Kurt Cobain (Nirvana), aprile 1994. John Baker Saunders (Mad Season), gennaio 1999."
+   },
+   {
+    "t": "anni 2000",
+    "p": "Layne Staley (Alice in Chains, Mad Season), 5 aprile 2002, otto anni esatti dopo Cobain. Mike Starr (Alice in Chains), marzo 2011."
+   },
+   {
+    "t": "dopo",
+    "p": "Chris Cornell (Soundgarden, Temple of the Dog), maggio 2017. Mark Lanegan (Mad Season), febbraio 2022. Tocca una croce per la scheda, o filtra per causa."
+   }
+  ]
+ }
+}
