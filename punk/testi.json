@@ -1,0 +1,267 @@
+{
+ "capitoli": {
+  "fuori-registro": {
+   "voce": "Fuori registro",
+   "tk": "Traccia 01 · New York e Londra, 1974–1979",
+   "titolo": "Fuori registro",
+   "sotto": "Il punk tra New York e Londra raccontato con i dati: cinque anni, due città, canzoni da due minuti.",
+   "suggerimento": "Scorri per iniziare · l'audio è spento, lo accendi dalla scaletta",
+   "kpi1": "durata media di un brano nel primo album dei Ramones (1976)",
+   "kpi2": "album in studio dei Sex Pistols, n. 1 nel Regno Unito nel 1977",
+   "kpi3": "copie di Sniffin' Glue, dal primo numero alla tiratura massima"
+  },
+  "la-radice-comune": {
+   "voce": "La radice comune",
+   "figure": {
+    "f-tree": {
+     "titolo": "Chi suona con chi: le formazioni dal 1972 al 1980",
+     "sotto": "Una riga per band, una barra per musicista · anni di permanenza · antenati (·) in alto",
+     "didascalia": "Fonte: pagine Wikipedia delle band (membri e anni). Le barre tratteggiate hanno anni dedotti o da confermare. Fred Smith lascia Blondie il 7 marzo 1975 per prendere il posto di Hell nei Television. Antenati (New York Dolls, Stooges, MC5) ancora da aggiungere."
+    }
+   },
+   "tk": "Traccia 02 · Neon Boys, Television, Heartbreakers, Voidoids, Sex Pistols, Clash, Damned, Banshees, Slits, Buzzcocks",
+   "titolo": "La radice comune",
+   "kick": "Tredici band e quattro antenati: Richard Hell suona in quattro gruppi di New York tra il 1972 e il 1976.",
+   "lede": "Richard Hell suona nei Neon Boys, nei Television, nei Heartbreakers e poi fonda i Voidoids; il batterista dei Voidoids diventa Marky Ramone. A Londra Sid Vicious suona la batteria al primo concerto dei Banshees prima di entrare nei Sex Pistols, e Budgie passa dalle Slits ai Banshees."
+  },
+  "ramones": {
+   "voce": "Ramones",
+   "figure": {
+    "f-dur": {
+     "titolo": "Nei primi tre album dei Ramones nessuna canzone supera i 2:49",
+     "sotto": "Durata di ogni brano sull'LP originale · minuti:secondi · 1976–1978, con Marquee Moon per confronto",
+     "didascalia": "Fonti: pagine Wikipedia di <a href=\"https://en.wikipedia.org/wiki/Ramones_(album)\">Ramones</a>, <a href=\"https://en.wikipedia.org/wiki/Leave_Home\">Leave Home</a>, <a href=\"https://en.wikipedia.org/wiki/Rocket_to_Russia\">Rocket to Russia</a>, <a href=\"https://en.wikipedia.org/wiki/Road_to_Ruin_(Ramones_album)\">Road to Ruin</a>, <a href=\"https://en.wikipedia.org/wiki/Marquee_Moon\">Marquee Moon</a>. Per Road to Ruin la pagina dà 31:02 di totale, la somma dei brani dà 31:09."
+    }
+   },
+   "tk": "Traccia 03 · Ramones, Leave Home, Rocket to Russia, Road to Ruin, 1976–1978",
+   "titolo": "Ramones",
+   "kick": "Quattordici brani in 29 minuti: nel primo album dei Ramones nessuna canzone arriva a tre minuti.",
+   "lede": "Il primo album, registrato per 6.400 dollari e uscito il 23 aprile 1976, dura 29:04. Il brano più corto, Judy Is a Punk, dura 1:30. Solo con Road to Ruin (1978) compaiono i primi brani sopra i tre minuti. Marquee Moon dei Television, uscito nel febbraio 1977, ha otto brani e uno solo dura quasi dieci minuti."
+  },
+  "patti-smith-e-television": {
+   "voce": "Patti Smith e Television",
+   "figure": {
+    "f-tl": {
+     "titolo": "Patti Smith cresce negli USA, i Television sono più ascoltati a Londra",
+     "sotto": "Formazioni (barre) e album (rombi con il picco in classifica) · 1972–1980",
+     "didascalia": "Fonti: Wikipedia, Patti Smith Group, Patti Smith discography, Television (band), Marquee Moon. Picchi UK confermati su Official Charts (per Adventure n. 7; Wikipedia dice 8)."
+    }
+   },
+   "tk": "Traccia 04 · Patti Smith Group, Television, Horses, Marquee Moon, 1974–1979",
+   "titolo": "Patti Smith e Television",
+   "kick": "Horses esce nel novembre 1975 e arriva al n. 47 negli Stati Uniti; Marquee Moon non entra nella Billboard 200 ma è n. 28 nel Regno Unito.",
+   "lede": "Il Patti Smith Group trova il successo con Easter (1978, n. 20 negli USA) e Because the Night (n. 13 negli USA, n. 5 nel Regno Unito). I Television pubblicano due album e si sciolgono a luglio 1978: Adventure è n. 7 nel Regno Unito."
+  },
+  "sex-pistols": {
+   "voce": "Sex Pistols",
+   "figure": {
+    "f-cal": {
+     "titolo": "Da EMI a Virgin in sette mesi, poi l'album al n. 1",
+     "sotto": "Concerti, contratti, dischi e TV · novembre 1975 – gennaio 1978",
+     "didascalia": "Fonti: Wikipedia, Sex Pistols e Sex Pistols discography; Official Charts; Black Market Clash per l'Anarchy Tour. Eventi con solo il mese (A&amp;M, Virgin, fine del contratto EMI) sono a metà mese e hanno il contorno tratteggiato."
+    }
+   },
+   "tk": "Traccia 05 · Sex Pistols, EMI, A&amp;M, Virgin, Bill Grundy, 1975–1978",
+   "titolo": "Sex Pistols",
+   "kick": "Tre case discografiche in sette mesi, un solo album: la storia dei Sex Pistols dura 26 mesi dal primo concerto all'ultimo.",
+   "lede": "Il primo concerto è il 6 novembre 1975, l'ultimo il 14 gennaio 1978 a San Francisco. In mezzo: il contratto con EMI l'8 ottobre 1976, la puntata del Today di Bill Grundy il 1° dicembre, A&amp;M che rompe il contratto il 16 marzo 1977, Virgin a maggio e God Save the Queen al n. 2. Dell'Anarchy Tour di dicembre 1976 si suonano solo 7 concerti, 25 vengono cancellati."
+  },
+  "the-clash": {
+   "voce": "The Clash",
+   "figure": {
+    "f-clash": {
+     "titolo": "London Calling è il primo album dei Clash nei primi 30 in America",
+     "sotto": "Picco in classifica per album · UK e Billboard 200 · 1977–1979 · più in alto è meglio",
+     "didascalia": "Fonte: <a href=\"https://en.wikipedia.org/wiki/The_Clash_discography\">The Clash discography</a>, Wikipedia. Singoli 1977–1979 (picco UK) nella scheda al tocco."
+    }
+   },
+   "tk": "Traccia 06 · The Clash, CBS, London Calling, 1976–1979",
+   "titolo": "The Clash",
+   "kick": "I Clash firmano con CBS per circa 100.000 sterline e arrivano al n. 2 nel Regno Unito con il secondo album.",
+   "lede": "The Clash esce l'8 aprile 1977 ed è n. 12 nel Regno Unito; negli USA esce solo nel luglio 1979, in un'altra versione, e si ferma al n. 126. London Calling, del 14 dicembre 1979, è il primo a entrare nei primi 30 della Billboard 200."
+  },
+  "la-scena": {
+   "voce": "La scena",
+   "figure": {
+    "f-glue": {
+     "titolo": "Da 50 a 15.000 copie: Sniffin' Glue moltiplica per 300 in un anno",
+     "sotto": "Copie per numero · primo numero (luglio 1976) e tiratura massima · area dei quadrati proporzionale alle copie",
+     "didascalia": "Fonte: <a href=\"https://en.wikipedia.org/wiki/Sniffin%27_Glue\">Sniffin' Glue</a>, Wikipedia. Tiratura dei numeri intermedi non disponibile: i dodici numeri sono segnati senza valore."
+    }
+   },
+   "tk": "Traccia 07 · CBGB, Max's Kansas City, King's Road, 100 Club, The Roxy, 1973–1977",
+   "titolo": "La scena",
+   "kick": "Due palchi a 5.500 chilometri di distanza: un bar country da 350 posti sulla Bowery e un locale da 600 posti in Oxford Street. In mezzo, una fanzine partita da 50 copie.",
+   "lede": "Hilly Kristal apre il CBGB il 10 dicembre 1973: tra aprile 1974 e giugno 1975 ci suonano per la prima volta Television, Ramones, Patti Smith Group e Talking Heads. A Londra tutto parte da un negozio di vestiti, SEX, al 430 di King's Road; il 100 Club Punk Special del 20 e 21 settembre 1976 riunisce Sex Pistols, Clash, Damned e il debutto dei Banshees, e il Roxy apre il 14 dicembre 1976.",
+   "didascalia": "Fonti: Wikipedia, CBGB e Max's Kansas City. Coordinate approssimate dall'indirizzo, da geocodificare. Fondo disegnato a mano: strade e piazze di Lower Manhattan.",
+   "didascalia2": "Fonti: Wikipedia, SEX (boutique), 100 Club Punk Special, The Roxy (London), Roundhouse, Sniffin' Glue. Coordinate approssimate dall'indirizzo; fondo disegnato a mano (Tamigi, parchi, strade)."
+  },
+  "i-dischi": {
+   "voce": "I dischi",
+   "figure": {
+    "f-tutte": {
+     "titolo": "Il 1977 è l'anno con più uscite: diciassette",
+     "sotto": "Album e singoli per band e data di uscita · 1975–1980 · fascia chiara = 1977",
+     "didascalia": "Fonti: discografie Wikipedia delle band; picchi UK confermati su Official Charts."
+    }
+   },
+   "tk": "Traccia 08 · Tutte le uscite, 1975–1980",
+   "titolo": "I dischi",
+   "kick": "Quarantanove dischi in poco più di quattro anni, diciassette nel solo 1977: dal primo album di Patti Smith, Horses (10 novembre 1975), al febbraio 1980.",
+   "lede": "Una riga per band, un segno per ogni album e singolo. I Clash sono i più prolifici, con sette uscite; Voidoids, Heartbreakers e Slits pubblicano un solo disco ciascuno nel periodo del racconto."
+  },
+  "l-atlantico": {
+   "voce": "L'Atlantico",
+   "figure": {
+    "f-slope": {
+     "titolo": "Ramones, Television e Blondie salgono più in alto a Londra; il punk di Londra non sfonda in America",
+     "sotto": "Picco di ogni album nella classifica UK (sinistra) e Billboard 200 (destra) · scala logaritmica · 1975–1979",
+     "didascalia": "Fonti: pagine Wikipedia delle discografie (Ramones, Patti Smith, Talking Heads, Sex Pistols, The Clash, Damned, Siouxsie and the Banshees, Buzzcocks) e delle band. Picchi UK confermati su officialcharts.com; picchi USA dalle discografie Wikipedia (Billboard). Mancano gli album senza picco USA noto: Damned, Slits, Adventure e il primo album di Blondie."
+    },
+    "f-rotte": {
+     "titolo": "Cinque traversate in tre anni: prima New York va a Londra, poi Londra va in America",
+     "sotto": "Viaggi documentati tra New York e Londra · 1976–1979",
+     "didascalia": "Fonti: Wikipedia (Ramones, The Heartbreakers, Sex Pistols, The Clash); Louder per i Damned al CBGB."
+    }
+   },
+   "tk": "Traccia 09 · Ramones alla Roundhouse, Heartbreakers a Londra, Sex Pistols al Winterland, 1976–1979",
+   "titolo": "L'Atlantico",
+   "kick": "Il 4 luglio 1976 i Ramones suonano alla Roundhouse di Londra e quella stessa sera i Clash fanno il primo concerto a Sheffield.",
+   "lede": "Ramones, Television e Blondie vanno meglio nelle classifiche britanniche che in quelle di casa: Leave Home è n. 45 nel Regno Unito e n. 148 negli USA. Le band di Londra, al contrario, faticano in America: Never Mind the Bollocks si ferma al n. 106, Give 'Em Enough Rope al n. 128."
+  },
+  "quanto-dura-un-esplosione": {
+   "voce": "Quanto dura un'esplosione",
+   "figure": {
+    "f-life": {
+     "titolo": "Quattro band su tredici si sciolgono nel 1978, i Ramones durano 22 anni",
+     "sotto": "Dalla nascita allo scioglimento (prima fase) · 1972–1996 · fascia chiara = periodo del racconto",
+     "didascalia": "Fonti: pagine Wikipedia delle band. Le morti hanno data e causa come riportate dalla fonte; dove la causa non c'è è scritto «causa non resa pubblica nella fonte»."
+    }
+   },
+   "tk": "Traccia 10 · scioglimenti di Sex Pistols, Television, Damned, Heartbreakers, 1978",
+   "titolo": "Quanto dura un'esplosione",
+   "kick": "Nel 1978 si sciolgono Sex Pistols, Television, Damned e Heartbreakers; i Ramones andranno avanti fino al 1996.",
+   "lede": "Rotten annuncia la fine dei Sex Pistols il 18 gennaio 1978, i Damned si sciolgono a febbraio e i Television a luglio. Chi cambia pelle resiste: Blondie arriva al n. 1 con Heart of Glass nel 1979, i Talking Heads e i Banshees attraversano gli anni Ottanta."
+  },
+  "le-perdite": {
+   "voce": "Le perdite",
+   "figure": {
+    "f-loss": {
+     "titolo": "Diciassette morti in 47 anni, tredici dopo il 2000",
+     "sotto": "Morti dei musicisti delle band del racconto, per anno · colore = causa come riportata dalla fonte",
+     "didascalia": "Fonti: pagine Wikipedia delle band e dei musicisti. Le età alla morte non sono ancora nei dati: i punti stanno sulla riga «età non indicata»."
+    }
+   },
+   "tk": "Traccia 11 · Le perdite, 1979–2026",
+   "titolo": "Le perdite",
+   "kick": "Diciassette musicisti del racconto non ci sono più: il primo è Sid Vicious, nel febbraio 1979; l'ultimo Fred Smith dei Television, nel febbraio 2026.",
+   "lede": "I quattro Ramones della prima formazione muoiono fra il 2001 e il 2014. Due morti sono per overdose di eroina, Sid Vicious e Dee Dee Ramone; per sette musicisti la fonte non rende pubblica la causa."
+  },
+  "quello-che-resta": {
+   "voce": "Quello che resta",
+   "tk": "Traccia 12 · Gli album del racconto, 1975–1979",
+   "titolo": "Quello che resta",
+   "kick": "Tre album del racconto arrivano al n. 1 nel Regno Unito, Never Mind the Bollocks e due di Blondie; nessuno ci arriva negli Stati Uniti.",
+   "lede": "Una scheda per band con tutti gli album del periodo: il pallino pieno è il picco nel Regno Unito, quello vuoto negli Stati Uniti, il puntino sulla riga tratteggiata indica un album non entrato in classifica. Dove non c'è nessun segno il dato non è disponibile. Tocca un album per le certificazioni.",
+   "citazione": "«This is a chord, this is another, this is a third. Now form a band.»",
+   "citazione_fonte": "Didascalia di un disegno di tre accordi, fanzine <i>Sideburns</i>, n. 1, gennaio 1977. Spesso attribuita a Sniffin' Glue. Fonti: <a href=\"https://en.wikipedia.org/wiki/Sniffin%27_Glue\">Wikipedia</a>, <a href=\"https://www.eyestorm.com/Pages/Magazine.aspx/TONY_MOON_and_PETER_LLOYD___|___%e2%80%98Three_Chords%e2%80%99/1071\">Eyestorm (Tony Moon)</a>. Gli accordi qui sopra sono ridisegnati.",
+   "didascalia": "Fonti: discografie su Wikipedia; certificazioni BPI e RIAA da ricontrollare sui siti ufficiali."
+  },
+  "fonti": {
+   "voce": "Fonti",
+   "titolo": "Fonti",
+   "lede": "Dati raccolti il 6 dicembre 2026, pubblicati in <a href=\"https://github.com/mmviti/frequenze-dati/tree/main/generi/punk\">frequenze-dati</a>. Le illustrazioni sono disegnate per Frequenze. Discordanze trovate:",
+   "lede2": "Ancora da raccogliere:"
+  }
+ },
+ "passi": {
+  "nyc": [
+   {
+    "t": "Al CBGB, 315 Bowery · 10 dicembre 1973",
+    "p": "Hilly Kristal apre il CBGB al 315 di Bowery."
+   },
+   {
+    "t": "Fuori dal CBGB · 30 marzo 1974",
+    "p": "Primo concerto dei Ramones (Performance Studios)."
+   },
+   {
+    "t": "Al CBGB, 315 Bowery · 14 aprile 1974",
+    "p": "Terzo concerto dei Television, al CBGB: in sala Patti Smith e Lenny Kaye."
+   },
+   {
+    "t": "Al CBGB, 315 Bowery · 16 agosto 1974",
+    "p": "Primo concerto dei Ramones al CBGB."
+   },
+   {
+    "t": "Al CBGB, 315 Bowery · 14 febbraio 1975",
+    "p": "Debutto del Patti Smith Group al CBGB."
+   },
+   {
+    "t": "Fuori dal CBGB · 30 maggio 1975",
+    "p": "Primo concerto dei Heartbreakers (The Coventry, Queens)."
+   },
+   {
+    "t": "Al CBGB, 315 Bowery · 5 giugno 1975",
+    "p": "Primo concerto dei Talking Heads, di spalla ai Ramones al CBGB."
+   },
+   {
+    "t": "Fuori dal CBGB · 10 novembre 1975",
+    "p": "Esce Horses di Patti Smith."
+   },
+   {
+    "t": "Fuori dal CBGB · 23 aprile 1976",
+    "p": "Esce il primo album dei Ramones."
+   },
+   {
+    "t": "Al CBGB, 315 Bowery · 7 aprile 1977",
+    "p": "I Damned al CBGB (7–10 aprile): prima band punk britannica a suonare in America."
+   }
+  ],
+  "londra": [
+   {
+    "t": "430 King's Road · primavera 1974",
+    "p": "Al 430 di King's Road il negozio di Vivienne Westwood e Malcolm McLaren prende il nome SEX. Glen Matlock ci lavora il sabato; nell'agosto 1975 John Lydon fa il provino cantando sul jukebox del negozio."
+   },
+   {
+    "t": "100 Club · 30 marzo 1976",
+    "p": "Primo concerto dei Sex Pistols al 100 Club."
+   },
+   {
+    "t": "Roundhouse · 4 luglio 1976",
+    "p": "Ramones alla Roundhouse, primo concerto nel Regno Unito."
+   },
+   {
+    "t": "100 Club · 6 luglio 1976",
+    "p": "Primo concerto dei Damned, di spalla ai Sex Pistols al 100 Club."
+   },
+   {
+    "t": "Londra · 13 luglio 1976",
+    "p": "Esce il primo numero di Sniffin' Glue di Mark Perry."
+   },
+   {
+    "t": "100 Club · 20 settembre 1976",
+    "p": "100 Club Punk Special (20–21 settembre); debutto di Siouxsie and the Banshees."
+   },
+   {
+    "t": "Londra · 8 ottobre 1976",
+    "p": "I Sex Pistols firmano con EMI."
+   },
+   {
+    "t": "Londra · 22 ottobre 1976",
+    "p": "Esce New Rose dei Damned (Stiff), primo singolo punk britannico."
+   },
+   {
+    "t": "Londra · 26 novembre 1976",
+    "p": "Esce Anarchy in the U.K.."
+   },
+   {
+    "t": "Londra · 1 dicembre 1976",
+    "p": "Sex Pistols al Today di Bill Grundy."
+   },
+   {
+    "t": "The Roxy · 14 dicembre 1976",
+    "p": "Prima serata al Roxy di Neal Street, con Generation X."
+   }
+  ]
+ }
+}
