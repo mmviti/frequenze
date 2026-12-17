@@ -1,0 +1,227 @@
+{
+ "capitoli": {
+  "riddim": {
+   "voce": "Riddim",
+   "tk": "Traccia 01 · Kingston, Giamaica, 1959–1984",
+   "titolo": "Riddim",
+   "sotto": "Ska, rocksteady e reggae da Kingston al mondo, raccontati con i dati: venticinque anni, una città, il basso davanti a tutto.",
+   "suggerimento": "Scorri o usa la scaletta. Il riddim in levare (generato nel browser) parte solo se accendi l'audio dalla scaletta.",
+   "kpi1": "numeri uno nel Regno Unito di artisti giamaicani, 1969–1978",
+   "kpi2": "settimane di Legend nella classifica UK degli album",
+   "kpi3": "musicisti della scena uccisi a colpi d'arma da fuoco"
+  },
+  "la-radice-comune": {
+   "voce": "La radice comune",
+   "figure": {
+    "f-tree": {
+     "titolo": "Tre Wailers, tre carriere",
+     "sotto": "FORMAZIONI · anni di presenza · 1961–1990 (barre tagliate al 1990)",
+     "didascalia": "Fonti: pagine Wikipedia delle band (vedi Fonti). Barre tenui e tratteggiate: le fonti non danno l'anno d'ingresso o d'uscita. Gli anni del trio di Burning Spear non sono documentati."
+    }
+   },
+   "tk": "Traccia 02 · Skatalites, Wailers, Maytals, Upsetters, Black Uhuru, Culture",
+   "titolo": "La radice comune",
+   "kick": "Dalla stessa manciata di studi di Kingston escono quasi tutte le formazioni: i Wailers si dividono in tre carriere soliste nel 1973–74.",
+   "lede": "Ogni barra è un musicista in una formazione, dall'anno d'ingresso a quello d'uscita. Scegli una persona o un anno; il filtro «solo chi cambia gruppo» lascia accese le persone presenti in più formazioni."
+  },
+  "lo-ska": {
+   "voce": "Lo ska",
+   "figure": {
+    "f-sing": {
+     "titolo": "Prima dei Wailers, la Giamaica entra nelle classifiche inglesi",
+     "sotto": "SINGOLI · picco nella classifica UK (1 in alto) · 1964–1980",
+     "didascalia": "Fonte: officialcharts.com (pagine artista e brano); My Boy Lollipop e Al Capone anche da Wikipedia."
+    }
+   },
+   "tk": "Traccia 03 · Skatalites, Prince Buster, Millie Small, 1959–1966",
+   "titolo": "Lo ska",
+   "kick": "My Boy Lollipop arriva al n. 2 a Londra e a New York nel 1964; gli Skatalites durano quindici mesi.",
+   "lede": "Le prime incisioni ska escono nella seconda metà del 1959; l'indipendenza arriva nel 1962. Gli Skatalites suonano dal maggio 1964 all'agosto 1965: Don Drummond viene arrestato il primo giorno del 1965."
+  },
+  "rocksteady-e-leslie-kong": {
+   "voce": "Rocksteady e Leslie Kong",
+   "figure": {
+    "f-kong": {
+     "titolo": "Successo in patria, silenzio a Londra",
+     "sotto": "SINGOLI NELLA CLASSIFICA UK · numero di ingressi e miglior picco · 1967–1975",
+     "didascalia": "Fonte: officialcharts.com. I 31 numeri uno giamaicani dei Maytals sono un dato di Wikipedia senza elenco dei titoli."
+    }
+   },
+   "tk": "Traccia 04 · Desmond Dekker, Toots and the Maytals, Jimmy Cliff, 1966–1972",
+   "titolo": "Rocksteady e Leslie Kong",
+   "kick": "Israelites è il primo numero uno giamaicano in Inghilterra (aprile 1969); i Maytals, con 31 numeri uno in patria, entrano in classifica UK una volta sola.",
+   "lede": "Il rocksteady vive dall'estate 1966 alla primavera 1968; Do the Reggay dei Maytals (1968) dà il nome al genere successivo. Leslie Kong produce Dekker, Cliff e i Maytals fino alla morte, il 9 agosto 1971."
+  },
+  "the-wailers": {
+   "voce": "The Wailers",
+   "figure": {
+    "f-wail": {
+     "titolo": "Più in alto a Londra che a New York",
+     "sotto": "ALBUM · picco UK e USA (scala logaritmica, 1 in alto) · 1973–1984",
+     "didascalia": "Fonti: officialcharts.com (UK), discografia Wikipedia (USA, che cita Billboard), database RIAA."
+    }
+   },
+   "tk": "Traccia 05 · Bob Marley &amp; the Wailers, Island Records, 1963–1983",
+   "titolo": "The Wailers",
+   "kick": "Catch a Fire non entra nella classifica UK; Exodus ci resta 65 settimane; Legend, dopo la morte di Marley, 1.261."
+  },
+  "dopo-i-wailers": {
+   "voce": "Dopo i Wailers",
+   "figure": {
+    "f-solo": {
+     "titolo": "Due solisti, due strade",
+     "sotto": "ALBUM · anno di uscita e picco Billboard 200 · 1976–1987",
+     "didascalia": "Fonti: pagine Wikipedia di Peter Tosh e Bunny Wailer; database RIAA."
+    }
+   },
+   "tk": "Traccia 06 · Peter Tosh, Bunny Wailer, Lee «Scratch» Perry, 1973–1987",
+   "titolo": "Dopo i Wailers",
+   "kick": "Legalize It di Peter Tosh, n. 199 negli Stati Uniti nel 1976, è disco di platino RIAA nel 1999; gli album di Bunny Wailer non entrano in classifica."
+  },
+  "sound-system-e-studi": {
+   "voce": "La scena",
+   "figure": {
+    "f-map": {
+     "sotto": "LUOGHI · schema, non in scala · 1954–1989",
+     "didascalia": "Mappa schematica, non in scala: indica solo uptown e downtown. Indirizzi da Wikipedia (vedi Fonti)."
+    }
+   },
+   "tk": "Traccia 07 · Coxsone Dodd, Duke Reid, Leslie Kong, King Tubby, Lee Perry",
+   "titolo": "Sound system e studi",
+   "kick": "Downbeat nel 1954, Studio One nel 1963, il Black Ark nel 1973: la mappa del suono di Kingston si sposta da downtown verso uptown."
+  },
+  "i-dischi": {
+   "voce": "I dischi",
+   "figure": {
+    "f-tutte": {
+     "titolo": "Dal 1973 le uscite raddoppiano",
+     "sotto": "ALBUM E SINGOLI · per artista e data di uscita · 1961–1992 · fascia chiara = 1976–1980",
+     "didascalia": "Fonti: discografie Wikipedia e officialcharts.com. Trenta uscite senza data nella raccolta non compaiono qui."
+    },
+    "f-bub": {
+     "titolo": "Legend è fuori scala",
+     "sotto": "ALBUM · anno × picco (scala log) · area ∝ certificazioni RIAA (USA) o BPI (UK)",
+     "didascalia": "Area: unità certificate (RIAA: Oro 0,5 milioni, Platino 1 milione; BPI: Argento 60.000, Oro 100.000, Platino 300.000). Album senza certificazione: punto minimo."
+    }
+   },
+   "tk": "Traccia 08 · Tutte le uscite, 1961–1992",
+   "titolo": "I dischi",
+   "kick": "Centotré dischi di tredici artisti: i Wailers ne firmano 32, Desmond Dekker 12. Il 1976 è l'anno con più uscite datate, otto.",
+   "lede": "Una riga per artista, un segno per ogni album e singolo con una data d'uscita. Sotto, ogni album per anno e picco in classifica: il reggae arriva più in alto nel Regno Unito che negli Stati Uniti, e lo scarto si chiude solo con Legend."
+  },
+  "roots-reggae": {
+   "voce": "Roots",
+   "figure": {
+    "f-roots": {
+     "titolo": "Il roots vende poco e conta molto",
+     "sotto": "ALBUM · uscite per anno, con il picco UK quando c'è · 1973–1984",
+     "didascalia": "Fonti: officialcharts.com; discografia Wikipedia di Burning Spear; pagine di Culture e Black Uhuru."
+    }
+   },
+   "tk": "Traccia 09 · Burning Spear, Culture, Black Uhuru, 1973–1984",
+   "titolo": "Roots",
+   "kick": "Two Sevens Clash dei Culture resta una settimana nella classifica UK; Anthem dei Black Uhuru vince il primo Grammy del reggae."
+  },
+  "kingston-1976-1980": {
+   "voce": "Kingston 1976–1980",
+   "figure": {
+    "f-hom": {
+     "titolo": "L'anno delle elezioni, il più violento",
+     "sotto": "OMICIDI IN GIAMAICA · per anno · 1970–1990",
+     "didascalia": "Fonti: The Gleaner, 31/12/2014 (1970, 1980, 1981); blog commonsenseja (1972–1990, fonte primaria non dichiarata). Le fonti non concordano sul 1980: 889 per il Gleaner, 899 per il blog. Non è stata trovata una serie ufficiale della polizia giamaicana: la linea tratteggiata è solo indicativa, gli anni retinati non hanno dato."
+    }
+   },
+   "tk": "Traccia 10 · Manley, Seaga, Smile Jamaica, One Love Peace Concert",
+   "titolo": "Kingston 1976–1980",
+   "kick": "Lo stato d'emergenza (19/6/1976), l'attentato a Marley (3/12/1976) e la pace del National Stadium (22/4/1978) non fermano la curva: 889 omicidi nel 1980."
+  },
+  "le-perdite": {
+   "voce": "Le perdite",
+   "figure": {
+    "f-dead": {
+     "titolo": "Gli spari si concentrano in sedici anni",
+     "sotto": "MORTI DEI MUSICISTI · per anno e causa · 1969–2025",
+     "didascalia": "Fonti: pagine Wikipedia dei musicisti; Lester Sterling dal Gleaner. «Non resa pubblica» quando la fonte non dà una causa."
+    }
+   },
+   "tk": "Traccia 11 · da Don Drummond (1969) a Jimmy Cliff (2025)",
+   "titolo": "Le perdite",
+   "kick": "Tra il 1983 e il 1999 Prince Far I, Hugh Mundell, Carlton Barrett, Peter Tosh, King Tubby e Junior Braithwaite vengono uccisi a colpi d'arma da fuoco."
+  },
+  "quello-che-resta": {
+   "voce": "Quello che resta",
+   "figure": {
+    "f-weeks": {
+     "titolo": "Una raccolta più longeva di tutti gli album insieme",
+     "sotto": "SETTIMANE NELLA CLASSIFICA UK DEGLI ALBUM · Bob Marley &amp; the Wailers · 1975–1986",
+     "didascalia": "Fonte: officialcharts.com, pagina di Bob Marley &amp; the Wailers (Legend accreditato a Bob Marley)."
+    },
+    "f-n1": {
+     "titolo": "I quattro numeri uno",
+     "sotto": "SINGOLI DI ARTISTI GIAMAICANI AL N. 1 NEL REGNO UNITO · 1969–1978",
+     "didascalia": "Fonte: officialcharts.com."
+    }
+   },
+   "tk": "Traccia 12 · Legend, i numeri uno, la parola «reggae»",
+   "titolo": "Quello che resta",
+   "kick": "Legend (1984): n. 1 nel Regno Unito, 18 dischi di platino RIAA, 965 settimane nella Billboard 200.",
+   "chiusura": "1968: Do the Reggay dei Maytals mette per la prima volta in una canzone la parola che nomina il genere.",
+   "chiusura_fonte": "Fonte: Wikipedia, Toots and the Maytals"
+  },
+  "fonti": {
+   "voce": "Fonti",
+   "titolo": "Fonti",
+   "lede": "Dati pubblicati in <a href=\"https://github.com/mmviti/frequenze-dati/tree/main/generi/ska-reggae\">frequenze-dati</a>. Le illustrazioni sono disegnate per Frequenze. Discordanze trovate:",
+   "lede2": "Ancora da raccogliere:"
+  }
+ },
+ "passi": {
+  "sound-system-e-studi": [
+   {
+    "d": "1954",
+    "t": "Downbeat",
+    "p": "Coxsone Dodd fonda il sound system Downbeat: la musica si balla all'aperto, dai camion."
+   },
+   {
+    "d": "1961",
+    "t": "Beverley's",
+    "p": "Jimmy Cliff canta davanti al negozio di Leslie Kong in Orange Street: nasce l'etichetta Beverley's."
+   },
+   {
+    "d": "1963",
+    "t": "Studio One",
+    "p": "Dodd apre lo studio in Brentford Road; a dicembre i Wailers incidono Simmer Down."
+   },
+   {
+    "d": "1964",
+    "t": "Hi-Hat Club",
+    "p": "Maggio: primo concerto degli Skatalites a Rae Town, nato come prova."
+   },
+   {
+    "d": "1967",
+    "t": "Treasure Isle",
+    "p": "Al 33 di Bond Street, sopra il negozio di liquori di Duke Reid, si incide il rocksteady."
+   },
+   {
+    "d": "1971–73",
+    "t": "Dub",
+    "p": "King Tubby apre lo studio a Waterhouse (1971); Lee Perry costruisce il Black Ark nel cortile (1973)."
+   },
+   {
+    "d": "1972",
+    "t": "Il cinema",
+    "p": "5 giugno: The Harder They Come esce al Carib Theatre."
+   },
+   {
+    "d": "1976",
+    "t": "Hope Road",
+    "p": "3 dicembre: attentato a Marley al 56 di Hope Road; due giorni dopo Smile Jamaica a Heroes Park."
+   },
+   {
+    "d": "1978",
+    "t": "Lo stadio",
+    "p": "22 aprile: One Love Peace Concert al National Stadium, oltre 32.000 persone."
+   }
+  ]
+ }
+}
