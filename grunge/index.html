@@ -19,854 +19,312 @@
 <meta name="theme-color" content="#141414">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141414'/%3E%3Crect x='10' y='12' width='22' height='26' fill='%23e9e6df' transform='rotate(-6 21 25)'/%3E%3Crect x='30' y='26' width='24' height='28' fill='%23b5381f' transform='rotate(5 42 40)'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Rumore di fondo: il grunge di Seattle raccontato con i dati","inLanguage":"it","about":["Grunge","Seattle","Nirvana","Pearl Jam","Soundgarden","Alice in Chains","Mudhoney","Mother Love Bone","Sub Pop"]}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bebas+Neue&family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://design.frequenze.net/storie/grunge.css">
 <link rel="stylesheet" href="https://design.frequenze.net/base/v1/frequenze.css">
+<link rel="stylesheet" href="https://design.frequenze.net/pelli/grunge.css">
+<link rel="stylesheet" href="https://design.frequenze.net/base/v1/storia.css">
+<link rel="stylesheet" href="https://design.frequenze.net/base/v1/famiglia.css">
+<link rel="stylesheet" href="https://design.frequenze.net/storie/grunge/storia.css">
 <script src="https://design.frequenze.net/base/v1/frequenze.js" defer></script>
-<script src="https://design.frequenze.net/base/v1/animazioni.js" data-auto defer></script>
+<script src="https://design.frequenze.net/base/v1/servizi.js" defer></script>
+<script src="https://design.frequenze.net/base/v1/storia.js" defer></script>
+<script src="https://design.frequenze.net/base/v1/testi.js" defer></script>
+<script src="https://design.frequenze.net/base/v1/famiglia.js" defer></script>
+<script src="https://design.frequenze.net/base/v1/illustrazioni.js" defer></script>
+<script src="https://design.frequenze.net/storie/grunge/illustrazioni.js" defer></script>
+<script src="https://design.frequenze.net/storie/grunge/grafici.js" defer></script>
+<script src="https://design.frequenze.net/base/v1/animazioni.js" defer></script>
 </head>
-<body data-fq-root="../">
-<div id="tip" role="tooltip"></div>
-<div class="grain" aria-hidden="true"></div>
-<canvas id="rain" aria-hidden="true"></canvas>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
- <defs>
-  <filter id="xerox" x="-5%" y="-5%" width="110%" height="110%">
-   <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="4" result="n"/>
-   <feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" result="d"/>
-   <feColorMatrix in="n" type="saturate" values="0" result="g"/>
-   <feComposite in="d" in2="g" operator="arithmetic" k1="0" k2="1" k3="-.28" k4=".12" result="c"/>
-   <feComponentTransfer in="c"><feFuncR type="discrete" tableValues="0 0 1 1 1"/><feFuncG type="discrete" tableValues="0 0 1 1 1"/><feFuncB type="discrete" tableValues="0 0 1 1 1"/></feComponentTransfer>
-  </filter>
-  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="9" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="6"/></filter>
-  <pattern id="ht1" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="3" cy="3" r="1.2" fill="#141414"/></pattern>
-  <pattern id="ht2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="3" cy="3" r="2.1" fill="#141414"/></pattern>
-  <pattern id="ht3" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="2.5" cy="2.5" r="1" fill="#e9e6df"/></pattern>
-  <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><line x1="0" y1="0" x2="0" y2="5" stroke="#141414" stroke-width="1.6"/></pattern>
- </defs>
-</svg>
-
-<div class="mbar"><span id="mcur">TRACK 01 · Intro</span><button id="mbtn" aria-expanded="false" aria-controls="nav">Scaletta</button></div>
-<nav class="nav" id="nav" aria-label="Capitoli">
- <a class="atl" href="../" title="Torna alla mappa dei generi musicali">← Atlante</a>
- <b>RUMORE DI FONDO</b><span class="sl">scaletta · Seattle 1984–2002</span>
- <a href="#rumore-di-fondo"><span>01</span>Intro</a>
- <a href="#la-radice-comune"><span>02</span>La radice comune</a>
- <a href="#fuzz-e-sub-pop"><span>03</span>Mudhoney</a>
- <a href="#il-disco-mai-visto"><span>04</span>Mother Love Bone</a>
- <a href="#da-aberdeen-al-numero-1"><span>05</span>Nirvana</a>
- <a href="#la-prima-settimana"><span>06</span>Pearl Jam</a>
- <a href="#la-salita"><span>07</span>Soundgarden</a>
- <a href="#il-lato-piu-scuro"><span>08</span>Alice in Chains</a>
- <a href="#una-citta-sotto-la-pioggia"><span>09</span>La scena</a>
- <a href="#le-perdite"><span>10</span>Le perdite</a>
- <a href="#quello-che-resta"><span>11</span>Quello che resta</a>
- <a href="#fonti"><span>✎</span>Fonti</a>
- <button class="snd" id="snd" aria-pressed="false">♪ audio spento</button>
+<body class="fq storia" data-pelle="grunge" data-fq-root="../">
+<nav class="nav" id="nav" aria-label="Scaletta">
+ <a class="back" href="../">← Atlante</a>
+ <b>RUMORE DI FONDO</b>
 </nav>
-<div class="cable" aria-hidden="true"><i id="cbl"></i></div>
-
 <main>
-<section class="intro" id="rumore-di-fondo" data-vecchio="t1">
+<section class="intro" id="rumore-di-fondo" data-vecchio="t1" data-t="Rumore di fondo">
  <div>
-  <p class="stamp">TRACK 01 · INTRO</p>
-  <h1 class="ransom" data-r="RUMORE DI FONDO">Rumore di fondo</h1>
-  <p class="sub">Il grunge di Seattle raccontato con i dati, 1984–2002.</p>
-  <p class="lede" style="color:#cfcac0">Tra la metà degli anni Ottanta e i primi anni Novanta una città piovosa del nord-ovest degli Stati Uniti ha cambiato il rock. Sei band, 45 musicisti, un'etichetta indipendente e una manciata di locali: questa fanzine a scorrimento ripercorre il grunge attraverso le formazioni, le classifiche Billboard, le certificazioni di vendita, i luoghi della scena e il prezzo pagato all'eroina. Ogni numero ha la sua fonte, in fondo alla pagina.</p>
-  <p class="hint">↓ scorri · il tasto audio è nella scaletta</p>
+  <p class="tk" data-testo="capitoli.rumore-di-fondo.tk"></p>
+  <h1 data-testo="capitoli.rumore-di-fondo.titolo"></h1>
+  <p class="sub" data-testo="capitoli.rumore-di-fondo.sotto"></p>
+  <p class="lede" data-testo="capitoli.rumore-di-fondo.lede"></p>
+  <div class="kpis">
+   <div class="kpi"><b id="k1">–</b><span data-testo="capitoli.rumore-di-fondo.kpi1"></span></div>
+   <div class="kpi"><b id="kk2">–</b><span data-testo="capitoli.rumore-di-fondo.kpi2"></span></div>
+   <div class="kpi"><b id="kk3">–</b><span data-testo="capitoli.rumore-di-fondo.kpi3"></span></div>
+  </div>
+  <p class="hint" data-testo="capitoli.rumore-di-fondo.suggerimento"></p>
  </div>
- <figure class="ill" id="i1"><figcaption>Seattle sotto la pioggia. Tavola disegnata in codice.</figcaption></figure>
+ <figure class="illustrazione tavola-apertura" data-tavola="skyline" aria-hidden="true"></figure>
 </section>
 
-<section class="ch sheet" id="la-radice-comune" data-vecchio="t2">
- <span class="tape" style="top:-10px;left:8%;transform:rotate(-4deg)"></span><span class="tape" style="top:-8px;right:10%;transform:rotate(5deg)"></span>
+<section class="ch" id="la-radice-comune" data-vecchio="t2 t3 t4" data-t="La radice comune">
+ <figure class="illustrazione tavola" data-tavola="fuzz" aria-hidden="true"></figure>
  <div class="chh">
-  <p class="stamp">TRACK 02 · 1983–1999</p>
-  <h2 class="ransom" data-r="LA RADICE COMUNE">La radice comune</h2>
-  <h3 class="kick">L'albero genealogico del grunge: dai Melvins e dai Green River ai Pearl Jam</h3>
-  <p class="lede">Il grunge di Seattle è una rete di musicisti più che un elenco di band. I <b>Green River</b>, attivi dal 1984, si fermano alla fine del 1987: Mark Arm e Steve Turner fondano i Mudhoney, mentre Jeff Ament, Stone Gossard e Bruce Fairweather formano i Mother Love Bone con Andrew Wood. Dopo la morte di Wood, nel 1990, Ament e Gossard ripartono con Mike McCready ed Eddie Vedder: nascono i Pearl Jam. Nello stesso anno Chris Cornell e Matt Cameron dei Soundgarden registrano con loro Temple of the Dog.</p>
-  <p class="lede">Dai Melvins di Montesano escono Matt Lukin, poi bassista dei Mudhoney, e Dale Crover, alla batteria nei primi demo dei Nirvana. Nel 1994 Layne Staley degli Alice in Chains e McCready fondano i Mad Season. Dieci band e 45 musicisti: scegli un anno o un nome per seguire i collegamenti.</p>
+  <p class="tk" data-testo="capitoli.la-radice-comune.tk"></p>
+  <h2 data-testo="capitoli.la-radice-comune.titolo"></h2>
+  <p class="kick" data-testo="capitoli.la-radice-comune.kick"></p>
+  <p class="lede" data-testo="capitoli.la-radice-comune.lede"></p>
+  <p class="lede" data-testo="capitoli.la-radice-comune.lede2"></p>
  </div>
- <div class="ctrl" id="y2" style="margin-bottom:12px" aria-label="Anno"></div>
- <div class="tree"><svg id="f2" viewBox="0 0 950 740" aria-label="Albero genealogico di dieci band grunge con tutte le formazioni"></svg></div>
- <div class="mus" id="k2" aria-live="polite">Tocca un nome nell'albero, o sceglilo dal menu, per vedere la sua scheda.</div>
- <div class="cols" style="margin-top:6px">
-  <div><label class="lbl" for="s2">TUTTI I MUSICISTI</label><select id="s2" class="sel"></select></div>
-  <div><span class="lbl">CHI È PASSATO DA UNA BAND ALL'ALTRA</span><div class="ctrl" id="c2"></div></div>
+ <figure class="cf entra" id="h2">
+  <h3 data-testo="capitoli.la-radice-comune.figure.h2.titolo"></h3>
+  <p class="sub2" data-testo="capitoli.la-radice-comune.figure.h2.sotto"></p>
+  <div id="albero"></div>
+  <p class="cap" data-testo="capitoli.la-radice-comune.figure.h2.didascalia"></p>
+ </figure>
+ <div class="chh">
+  <p class="kick" data-testo="capitoli.la-radice-comune.mudhoney_kick"></p>
+  <p class="lede" data-testo="capitoli.la-radice-comune.mudhoney_lede"></p>
+  <p class="lede" data-testo="capitoli.la-radice-comune.mudhoney_lede2"></p>
  </div>
- <p class="cap">● = ha suonato in più band dell'albero · * turnista, ospite o session man · fonti: pagine Wikipedia delle dieci band (formazioni ufficiali).</p>
+ <figure class="cf entra" id="h3">
+  <h3 data-testo="capitoli.la-radice-comune.figure.h3.titolo"></h3>
+  <p class="sub2" data-testo="capitoli.la-radice-comune.figure.h3.sotto"></p>
+  <div class="lg"></div>
+  <div class="scr"><svg id="f3" viewBox="0 0 900 260" role="img" aria-label="Dischi dei Mudhoney per etichetta, 1988–2002"></svg></div>
+  <div class="card" id="k3">Tocca un segno per la scheda.</div>
+  <p class="cap" data-testo="capitoli.la-radice-comune.figure.h3.didascalia"></p>
+ </figure>
+ <div class="chh">
+  <p class="kick" data-testo="capitoli.la-radice-comune.mlb_kick"></p>
+  <p class="lede" data-testo="capitoli.la-radice-comune.mlb_lede"></p>
+  <p class="lede" data-testo="capitoli.la-radice-comune.mlb_lede2"></p>
+ </div>
+ <figure class="cf entra" id="h4">
+  <h3 data-testo="capitoli.la-radice-comune.figure.h4.titolo"></h3>
+  <p class="sub2" data-testo="capitoli.la-radice-comune.figure.h4.sotto"></p>
+  <div class="lg"></div>
+  <div class="scr"><svg id="f4" viewBox="0 0 900 220" role="img" aria-label="Linea del tempo di Mother Love Bone, 1987–1991"></svg></div>
+  <div class="card" id="k4">Tocca un segno per la scheda.</div>
+  <p class="cap" data-testo="capitoli.la-radice-comune.figure.h4.didascalia"></p>
+ </figure>
 </section>
 
-<section class="ch dk" id="fuzz-e-sub-pop" data-vecchio="t3">
- <div class="cols c12">
-  <figure class="ill" id="i3"><figcaption>Un pedale fuzz e un 7 pollici: il suono Sub Pop del 1988.</figcaption></figure>
-  <div class="chh" style="margin:0">
-   <p class="stamp">TRACK 03 · MUDHONEY · 1988–</p>
-   <h2 class="ransom" data-r="FUZZ E SUB POP">Fuzz e Sub Pop</h2>
-   <h3 class="kick">Mudhoney: Touch Me I'm Sick, Superfuzz Bigmuff e il primo suono di Sub Pop</h3>
-   <p class="lede">Quando i Green River si fermano, Mark Arm e Steve Turner chiamano Dan Peters alla batteria e Matt Lukin, appena uscito dai Melvins, al basso. Nel 1988 nascono i <b>Mudhoney</b>, con il nome preso da un film di Russ Meyer. Bruce Pavitt di Sub Pop suggerisce come produttore Jack Endino: da quella sessione esce il singolo "Touch Me I'm Sick", seguito nello stesso anno dall'EP Superfuzz Bigmuff.</p>
-   <p class="lede">Dopo due album su Sub Pop, nel 1992 la band passa a Reprise per Piece of Cake e ci resta fino a Tomorrow Hit Today (1998). Nel 2002 torna a casa, su Sub Pop, con Since We've Become Translucent. Lukin lascia nel 2001 e al basso arriva Guy Maddison.</p>
-  </div>
+<section class="ch dk scuro" id="da-aberdeen-al-numero-1" data-vecchio="t5" data-t="Nirvana">
+ <div class="chh">
+  <p class="tk" data-testo="capitoli.da-aberdeen-al-numero-1.tk"></p>
+  <h2 data-testo="capitoli.da-aberdeen-al-numero-1.titolo"></h2>
+  <p class="kick" data-testo="capitoli.da-aberdeen-al-numero-1.kick"></p>
+  <p class="lede" data-testo="capitoli.da-aberdeen-al-numero-1.lede"></p>
+  <p class="lede" data-testo="capitoli.da-aberdeen-al-numero-1.lede2"></p>
  </div>
- <div class="fh" id="h3"></div><div class="box flat" style="height:270px"><svg id="f3" viewBox="0 0 900 260" preserveAspectRatio="xMidYMid meet" aria-label="Dischi dei Mudhoney per etichetta, 1988–2002"></svg><div class="card" id="k3"></div></div>
- <p class="cap">Album in studio fino al 2002 ed EP d'esordio, colorati per etichetta. Tocca un disco · fonte: Wikipedia, Mudhoney.</p>
-</section>
-
-<section class="ch sheet" id="il-disco-mai-visto" data-vecchio="t4">
- <span class="tape" style="top:-9px;left:40%;transform:rotate(2deg)"></span>
- <div class="cols c21">
-  <div class="chh" style="margin:0">
-   <p class="stamp">TRACK 04 · MOTHER LOVE BONE · 1987–1990</p>
-   <h2 class="ransom" data-r="IL DISCO MAI VISTO">Il disco mai visto</h2>
-   <h3 class="kick">Mother Love Bone e Andrew Wood: Apple, l'album uscito dopo la morte del cantante</h3>
-   <p class="lede">Nel 1987 Jeff Ament, Stone Gossard e Bruce Fairweather, usciti dai Green River, formano i <b>Mother Love Bone</b> con il cantante Andrew Wood. A novembre 1988 firmano con Polydor, che per loro crea un'etichetta apposta, Stardog. A marzo 1989 esce l'EP Shine; l'album Apple è previsto per marzo 1990.</p>
-   <p class="lede">Pochi giorni prima dell'uscita Wood va in overdose di eroina. Muore il 19 marzo 1990 all'Harborview Medical Center di Seattle, a 24 anni. Apple esce nell'estate del 1990, quando la band non esiste più. Da quel lutto nascono Temple of the Dog e, poco dopo, i Pearl Jam.</p>
-  </div>
-  <figure class="ill" id="i4"><figcaption>Un microfono sotto un faro, sul palco vuoto.</figcaption></figure>
- </div>
- <div class="fh" id="h4"></div><div class="box flat" style="height:240px"><svg id="f4" viewBox="0 0 900 220" preserveAspectRatio="xMidYMid meet" aria-label="Linea del tempo di Mother Love Bone, 1987–1991"></svg><div class="card" id="k4"></div></div>
- <p class="cap">Tocca un evento. Per Apple le fonti indicano date diverse (luglio o agosto 1990) · fonti: Wikipedia, Mother Love Bone, Andrew Wood, Temple of the Dog.</p>
-</section>
-
-<section class="ch dk" id="da-aberdeen-al-numero-1" data-vecchio="t5">
- <div class="cols c21" style="margin-bottom:30px;align-items:center">
- <div class="chh" style="margin:0">
-  <p class="stamp">TRACK 05 · NIRVANA · 1987–1994</p>
-  <h2 class="ransom" data-r="DA ABERDEEN AL NUMERO 1">Da Aberdeen al numero 1</h2>
-  <h3 class="kick">Nirvana: da Aberdeen a Nevermind, l'album che portò il grunge al numero 1</h3>
-  <p class="lede">I <b>Nirvana</b> nascono nel 1987 ad Aberdeen, nello stato di Washington, da Kurt Cobain e Krist Novoselic. Il primo concerto a Seattle, al Central Saloon, porta la band a Sub Pop. Il primo album, Bleach, esce il 15 giugno 1989: trenta ore di registrazione con Jack Endino ai Reciprocal Recording, per 606,17 dollari.</p>
-  <p class="lede">Con Dave Grohl alla batteria dal 1990, la band registra Nevermind ai Sound City Studios con un budget di 65.000 dollari. L'album esce il 24 settembre 1991, entra nella Billboard 200 al numero 144 e l'11 gennaio 1992 arriva al numero 1, al posto di Dangerous di Michael Jackson. Oggi è certificato 13 volte platino negli Stati Uniti e ha venduto più di 30 milioni di copie nel mondo.</p>
- </div>
- <figure class="ill" id="i5"><figcaption>Il cartello di Aberdeen, sotto la pioggia.</figcaption></figure>
- </div>
- <div class="scrolly">
-  <div class="steps">
-   <div class="step"><div><small>1 di 4 · la mappa</small><p>Aberdeen, sulla costa del Pacifico, alla foce del fiume Chehalis nella baia di Grays Harbor. Qui, nel 1987, Cobain e Novoselic fondano la band.</p></div></div>
-   <div class="step"><div><small>2 di 4 · la strada</small><p>Da Aberdeen a Olympia, la capitale dello stato, e poi a Seattle: in linea d'aria circa 70 e 76 chilometri. A Seattle ci sono Sub Pop, il Central Saloon e lo studio di Jack Endino.</p></div></div>
-   <div class="step"><div><small>3 di 4 · i soldi</small><p>Bleach costa 606,17 dollari. Nevermind, due anni dopo, 65.000: più di cento volte tanto. Ogni quadratino vale 606 dollari.</p></div></div>
-   <div class="step"><div><small>4 di 4 · la classifica</small><p>Nevermind entra nella Billboard 200 al numero 144. L'11 gennaio 1992 è al numero 1 e scalza Dangerous di Michael Jackson.</p></div></div>
-  </div>
-  <div class="fig">
-   <div class="fh" id="h5"></div><div class="box"><svg id="f5" viewBox="0 0 600 440" aria-label="Mappa di Aberdeen, Olympia e Seattle, costo dei dischi e salita in classifica di Nevermind"></svg></div>
-   <p class="cap" id="cap5">Mappa schematica, proiezione semplificata · coordinate delle città da OpenStreetMap.</p>
-  </div>
+ <div class="scrolly elenco">
+  <div class="steps" id="p5"></div>
+  <div class="fig"><div class="cf entra" id="h5"><h3></h3><p class="sub2"></p><div class="lg"></div>
+   <div class="scr"><svg id="f5" viewBox="0 0 600 440" role="img" aria-label="Mappa di Aberdeen, Olympia e Seattle, costo dei dischi e salita in classifica di Nevermind"></svg></div>
+   <p class="cap" id="cap5"></p></div></div>
  </div>
 </section>
 
-<section class="ch sheet" id="la-prima-settimana" data-vecchio="t6">
- <span class="tape" style="top:-10px;left:6%;transform:rotate(-6deg)"></span><span class="tape" style="top:-9px;right:7%;transform:rotate(3deg)"></span>
- <div class="cols c21">
-  <div class="chh" style="margin:0">
-   <p class="stamp">TRACK 06 · PEARL JAM · 1990–</p>
-   <h2 class="ransom" data-r="LA PRIMA SETTIMANA">La prima settimana</h2>
-   <h3 class="kick">Pearl Jam: Ten, Vs. e il record di vendite nei primi cinque giorni</h3>
-   <p class="lede">I <b>Pearl Jam</b> nascono a Seattle nel 1990 da ciò che resta dei Mother Love Bone: Jeff Ament e Stone Gossard, con Mike McCready alla chitarra ed Eddie Vedder alla voce. Il debutto Ten esce il 27 agosto 1991 e si ferma al numero 2 della Billboard 200, ma oggi è certificato 13 volte platino, come Nevermind.</p>
-   <p class="lede">Il secondo album, Vs., esce l'11 ottobre 1993 e vende circa 950.000 copie nei primi cinque giorni, il record dell'epoca. Seguono altri due numeri 1, Vitalogy (1994) e No Code (1996). Alla batteria si alternano quattro musicisti prima dell'arrivo di Matt Cameron nel 1998.</p>
-  </div>
-  <div>
-   <figure class="ill" id="i6"><figcaption>Le braccia della folla, a retino.</figcaption></figure>
-   <p class="big" style="margin-top:20px">950.000<small>copie di Vs. vendute nei primi cinque giorni, ottobre 1993 (Loudwire)</small></p>
-  </div>
+<section class="ch" id="la-prima-settimana" data-vecchio="t6" data-t="Pearl Jam">
+ <div class="chh">
+  <p class="tk" data-testo="capitoli.la-prima-settimana.tk"></p>
+  <h2 data-testo="capitoli.la-prima-settimana.titolo"></h2>
+  <p class="kick" data-testo="capitoli.la-prima-settimana.kick"></p>
+  <p class="lede" data-testo="capitoli.la-prima-settimana.lede"></p>
+  <p class="lede" data-testo="capitoli.la-prima-settimana.lede2"></p>
+  <p class="gr-cifra">950.000<small data-testo="capitoli.la-prima-settimana.cifra"></small></p>
  </div>
- <div class="fh" id="h6"></div>
- <div class="ctrl" id="c6" style="margin:0 0 12px"></div><div class="box flat" style="height:380px"><svg id="f6" viewBox="0 0 900 360" preserveAspectRatio="xMidYMid meet" aria-label="Album dei Pearl Jam: posizione in classifica e certificazioni"></svg><div class="card" id="k6"></div></div>
- <p class="cap">Album in studio 1991–2002 · fonti: Wikipedia, discografia dei Pearl Jam (Billboard, RIAA).</p>
- <div class="fh" id="h6b"></div><div class="box flat" style="height:150px"><svg id="f6b" viewBox="0 0 900 140" preserveAspectRatio="xMidYMid meet" aria-label="I batteristi dei Pearl Jam, 1990–2025"></svg></div>
- <p class="cap">I batteristi dei Pearl Jam · fonte: Wikipedia, Pearl Jam.</p>
+ <figure class="cf entra" id="h6">
+  <h3></h3>
+  <p class="sub2"></p>
+  <div class="ctrl" id="c6"></div>
+  <div class="lg"></div>
+  <div class="scr"><svg id="f6" viewBox="0 0 900 360" role="img" aria-label="Album dei Pearl Jam: posizione in classifica e certificazioni"></svg></div>
+  <div class="card" id="k6">Tocca un segno per la scheda.</div>
+  <p class="cap" data-testo="capitoli.la-prima-settimana.figure.h6.didascalia"></p>
+ </figure>
+ <figure class="cf entra" id="h6b">
+  <h3 data-testo="capitoli.la-prima-settimana.figure.h6b.titolo"></h3>
+  <p class="sub2" data-testo="capitoli.la-prima-settimana.figure.h6b.sotto"></p>
+  <div class="scr"><svg id="f6b" viewBox="0 0 900 140" role="img" aria-label="I batteristi dei Pearl Jam, 1990–2025"></svg></div>
+  <p class="cap" data-testo="capitoli.la-prima-settimana.figure.h6b.didascalia"></p>
+ </figure>
 </section>
 
-<section class="ch dk" id="la-salita" data-vecchio="t7">
- <div class="cols c21">
-  <div class="chh" style="margin:0">
-   <p class="stamp">TRACK 07 · SOUNDGARDEN · 1984–1997</p>
-   <h2 class="ransom" data-r="LA SALITA">La salita</h2>
-   <h3 class="kick">Soundgarden: da Ultramega OK a Superunknown, la discografia in classifica</h3>
-   <p class="lede">Fondati nel 1984 da Chris Cornell, Kim Thayil e Hiro Yamamoto, i <b>Soundgarden</b> sono tra le prime band della scena e ne attraversano tutta la storia: Matt Cameron entra alla batteria nel 1986, Ben Shepherd al basso nel 1990.</p>
-   <p class="lede">In classifica è una salita costante: Ultramega OK (1988) non entra nella Billboard 200, Louder Than Love (1989) arriva al numero 108, Badmotorfinger (1991) al 39 e a due dischi di platino. Superunknown, uscito l'8 marzo 1994, raggiunge il numero 1 ed è oggi sei volte platino. Dopo Down on the Upside (1996, numero 2) la band si scioglie nel 1997 e torna insieme dal 2010 al 2017.</p>
-  </div>
-  <figure class="ill" id="i7"><figcaption>Amplificatori e cavi.</figcaption></figure>
+<section class="ch dk scuro" id="la-salita" data-vecchio="t7" data-t="Soundgarden">
+ <figure class="illustrazione tavola" data-tavola="amplificatori" aria-hidden="true"></figure>
+ <div class="chh">
+  <p class="tk" data-testo="capitoli.la-salita.tk"></p>
+  <h2 data-testo="capitoli.la-salita.titolo"></h2>
+  <p class="kick" data-testo="capitoli.la-salita.kick"></p>
+  <p class="lede" data-testo="capitoli.la-salita.lede"></p>
+  <p class="lede" data-testo="capitoli.la-salita.lede2"></p>
  </div>
- <div class="fh" id="h7"></div>
- <div class="ctrl" id="c7" style="margin:0 0 12px"></div><div class="box flat" style="height:520px"><svg id="f7" viewBox="0 0 900 460" preserveAspectRatio="xMidYMid meet" aria-label="Album delle band per anno, picco in classifica e certificazioni"></svg><div class="card" id="k7"></div></div>
- <p class="cap">Ogni cerchio è un disco. Altezza: miglior piazzamento nella Billboard 200 (scala logaritmica). Area: certificazione RIAA, cerchio vuoto se nessuna. Tocca un cerchio · fonti: discografie su Wikipedia.</p>
+ <figure class="cf entra" id="h7">
+  <h3 data-testo="capitoli.la-salita.figure.h7.titolo"></h3>
+  <p class="sub2" data-testo="capitoli.la-salita.figure.h7.sotto"></p>
+  <div class="ctrl" id="c7"></div>
+  <div class="lg"></div>
+  <div class="scr"><svg id="f7" viewBox="0 0 900 460" role="img" aria-label="Album delle band per anno, picco in classifica e certificazioni"></svg></div>
+  <div class="card" id="k7">Tocca un segno per la scheda.</div>
+  <p class="cap" data-testo="capitoli.la-salita.figure.h7.didascalia"></p>
+ </figure>
 </section>
 
-<section class="ch sheet" id="il-lato-piu-scuro" data-vecchio="t8">
- <span class="tape" style="top:-10px;right:30%;transform:rotate(-3deg)"></span>
- <div class="cols c12">
-  <figure class="ill" id="i8"><figcaption>Una lampadina appesa a una catena.</figcaption></figure>
-  <div class="chh" style="margin:0">
-   <p class="stamp">TRACK 08 · ALICE IN CHAINS · 1987–</p>
-   <h2 class="ransom" data-r="IL LATO PIÙ SCURO">Il lato più scuro</h2>
-   <h3 class="kick">Alice in Chains: Dirt, Jar of Flies e il primo EP al numero 1 della Billboard 200</h3>
-   <p class="lede">Gli <b>Alice in Chains</b> si formano a Seattle nel 1987 attorno a Layne Staley e Jerry Cantrell, con Sean Kinney alla batteria e Mike Starr al basso, sostituito nel 1993 da Mike Inez. Facelift (1990) arriva al numero 42; Dirt (1992) al numero 6 e diventa cinque volte platino.</p>
-   <p class="lede">Il 25 gennaio 1994 esce Jar of Flies, il primo EP della storia a raggiungere il numero 1 della Billboard 200. Anche l'album omonimo del 1995 arriva al numero 1. Dopo la morte di Staley, nel 2002, la band riprende nel 2006 con William DuVall alla voce.</p>
-  </div>
+<section class="ch" id="il-lato-piu-scuro" data-vecchio="t8" data-t="Alice in Chains">
+ <div class="chh">
+  <p class="tk" data-testo="capitoli.il-lato-piu-scuro.tk"></p>
+  <h2 data-testo="capitoli.il-lato-piu-scuro.titolo"></h2>
+  <p class="kick" data-testo="capitoli.il-lato-piu-scuro.kick"></p>
+  <p class="lede" data-testo="capitoli.il-lato-piu-scuro.lede"></p>
+  <p class="lede" data-testo="capitoli.il-lato-piu-scuro.lede2"></p>
  </div>
- <div class="fh" id="h8"></div>
- <div class="ctrl" id="c8" style="margin:0 0 12px"></div><div class="box flat" style="height:520px"><svg id="f8" viewBox="0 0 900 460" preserveAspectRatio="xMidYMid meet" aria-label="Album di Alice in Chains e Soundgarden a confronto"></svg><div class="card" id="k8"></div></div>
- <p class="cap">Stesso grafico del capitolo 07, con Alice in Chains in primo piano · fonti: discografie su Wikipedia. Per Facelift la fonte riporta sia 2 sia 3 dischi di platino.</p>
+ <figure class="cf entra" id="h8">
+  <h3 data-testo="capitoli.il-lato-piu-scuro.figure.h8.titolo"></h3>
+  <p class="sub2" data-testo="capitoli.il-lato-piu-scuro.figure.h8.sotto"></p>
+  <div class="ctrl" id="c8"></div>
+  <div class="lg"></div>
+  <div class="scr"><svg id="f8" viewBox="0 0 900 460" role="img" aria-label="Album di Alice in Chains e Soundgarden a confronto"></svg></div>
+  <div class="card" id="k8">Tocca un segno per la scheda.</div>
+  <p class="cap" data-testo="capitoli.il-lato-piu-scuro.figure.h8.didascalia"></p>
+ </figure>
 </section>
 
-<section class="ch dk" id="una-citta-sotto-la-pioggia" data-vecchio="t9">
- <div class="cols c21" style="margin-bottom:30px;align-items:center">
- <div class="chh" style="margin:0">
-  <p class="stamp">TRACK 09 · LA SCENA</p>
-  <h2 class="ransom" data-r="UNA CITTÀ SOTTO LA PIOGGIA">Una città sotto la pioggia</h2>
-  <h3 class="kick">La scena grunge di Seattle: Sub Pop, locali, studi di registrazione e pioggia</h3>
-  <p class="lede">Dietro le band c'è un'infrastruttura piccola e cittadina. Bruce Pavitt pubblica la fanzine Subterranean Pop nei primi anni Ottanta e nel 1986 la compilation Sub Pop 100. Il 1° aprile 1988, con Jonathan Poneman e 43.000 dollari raccolti, <b>Sub Pop</b> diventa una società: pubblica Mudhoney, Nirvana e Soundgarden. Nel 1995 il 49% dell'etichetta passa a Warner Music Group.</p>
-  <p class="lede">Intorno ci sono gli studi, come Reciprocal Recording, e i locali dove le band suonano ogni settimana. E c'è il clima: all'aeroporto di Seattle-Tacoma piove in media 156 giorni l'anno, per circa 1.000 millimetri.</p>
+<section class="ch dk scuro" id="una-citta-sotto-la-pioggia" data-vecchio="t9" data-t="La scena">
+ <div class="chh">
+  <p class="tk" data-testo="capitoli.una-citta-sotto-la-pioggia.tk"></p>
+  <h2 data-testo="capitoli.una-citta-sotto-la-pioggia.titolo"></h2>
+  <p class="kick" data-testo="capitoli.una-citta-sotto-la-pioggia.kick"></p>
+  <p class="lede" data-testo="capitoli.una-citta-sotto-la-pioggia.lede"></p>
+  <p class="lede" data-testo="capitoli.una-citta-sotto-la-pioggia.lede2"></p>
  </div>
- <figure class="ill" id="i9"><figcaption>Volantini su un palo della luce.</figcaption></figure>
+ <div class="scrolly elenco">
+  <div class="steps" id="p9"></div>
+  <div class="fig"><div class="cf entra" id="h9"><h3></h3><p class="sub2"></p><div class="lg"></div>
+   <div class="scr"><svg id="f9" viewBox="0 0 600 440" role="img" aria-label="Mappa dei luoghi della scena di Seattle e giorni di pioggia per mese"></svg></div>
+   <div class="card" id="k9">Tocca un segno per la scheda.</div>
+   <p class="cap" id="cap9"></p></div></div>
  </div>
- <div class="scrolly">
-  <div class="steps">
-   <div class="step"><div><small>1 di 5 · Pioneer Square</small><p>Central Saloon, 207 1st Avenue South: aperto nel 1892, uno dei bar più antichi della città. Ci suonano Nirvana, Soundgarden "e quasi tutta la nobiltà del grunge".</p></div></div>
-   <div class="step"><div><small>2 di 5 · 2nd Avenue</small><p>Moore Theatre, del 1907. Qui i Soundgarden registrano l'EP Fopp (1988), gli Alice in Chains filmano Live Facelift (1990), i Pearl Jam girano il video di Even Flow (1992) e i Mad Season Live at the Moore (1995).</p></div></div>
-   <div class="step"><div><small>3 di 5 · Belltown</small><p>Crocodile Cafe, aperto il 30 aprile 1991 al 2200 di 2nd Avenue. Sul suo palco passano Mudhoney, Nirvana, Pearl Jam, Alice in Chains, Soundgarden e Mad Season.</p></div></div>
-   <div class="step"><div><small>4 di 5 · Ballard</small><p>Reciprocal Recording: dal 1986 al 1991 lo studio di Jack Endino e Chris Hanzsek. Qui nascono i primi demo di Soundgarden e Nirvana, e Bleach.</p></div></div>
-   <div class="step"><div><small>5 di 5 · la pioggia</small><p>Da novembre a gennaio piove più di 18 giorni al mese; a luglio meno di 5. Tocca un mese per i millimetri.</p></div></div>
-  </div>
-  <div class="fig">
-   <div class="fh" id="h9"></div><div class="box"><svg id="f9" viewBox="0 0 600 440" aria-label="Mappa dei luoghi della scena di Seattle e giorni di pioggia per mese"></svg><div class="card" id="k9"></div></div>
-   <p class="cap" id="cap9">Mappa schematica del centro di Seattle; Reciprocal in posizione indicativa · fonti: pagine Wikipedia dei locali.</p>
-  </div>
- </div>
- <div class="chh" style="margin:90px 0 26px">
-  <h3 class="kick">1991, l'anno in cui il grunge di Seattle esplode: Temple of the Dog, Ten, Nevermind e Badmotorfinger</h3>
-  <p class="lede">In meno di sei mesi escono quattro dischi che cambiano il rock americano. Temple of the Dog ad aprile, Ten dei Pearl Jam il 27 agosto, Nevermind dei Nirvana il 24 settembre e Badmotorfinger dei Soundgarden l'8 ottobre. L'11 gennaio 1992 Nevermind è al numero 1 della Billboard 200. Tocca un giorno colorato per la scheda del disco.</p>
- </div>
- <div class="fh" id="h12"></div>
- <div class="box flat" style="height:290px"><svg id="f12" viewBox="0 0 900 280" preserveAspectRatio="xMidYMid meet" aria-label="Calendario delle uscite discografiche di Seattle da aprile 1991 a gennaio 1992"></svg><div class="card" id="k12"></div></div>
- <p class="cap">Date di uscita e piazzamenti: pagine Wikipedia dei singoli album (Billboard). Crocodile Cafe: pagina Wikipedia del locale.</p>
- <div class="chh" style="margin:90px 0 26px">
-  <h3 class="kick">I produttori e gli studi del suono di Seattle: Jack Endino, Terry Date, Brendan O'Brien e i London Bridge Studios</h3>
-  <p class="lede">Dietro i dischi del grunge ci sono poche persone e pochi studi. Jack Endino registra i primi Mudhoney e Bleach dei Nirvana ai Reciprocal Recording; Terry Date e Rick Parashar lavorano ai London Bridge, dove nascono Ten, Facelift, Dirt e Temple of the Dog; Brendan O'Brien produce quattro album dei Pearl Jam di fila. Passa da produttori a studi, tocca un nome per evidenziare i suoi dischi o un cerchio per la scheda.</p>
- </div>
- <div class="fh" id="h13"></div>
- <div class="ctrl" id="c13" style="margin:0 0 12px"></div>
- <div class="box flat" style="height:520px"><svg id="f13" viewBox="0 0 900 520" preserveAspectRatio="xMidYMid meet" aria-label="Matrice dei produttori e degli studi di registrazione per ogni album"></svg><div class="card" id="k13"></div></div>
- <p class="cap">Produttori e studi come riportati nelle schede Wikipedia di ciascun album. Quasi tutti i dischi sono coprodotti dalla band; Jar of Flies è prodotto dai soli Alice in Chains. SEA: studio di Seattle.</p>
 </section>
 
-<section class="ch sheet" id="le-perdite" data-vecchio="t10">
- <span class="tape" style="top:-10px;left:12%;transform:rotate(3deg)"></span>
- <div class="cols c21">
-  <div class="chh" style="margin:0">
-   <p class="stamp">TRACK 10 · LE PERDITE</p>
-   <h2 class="ransom" data-r="LE PERDITE">Le perdite</h2>
-   <h3 class="kick">Grunge ed eroina: le morti dei musicisti di Seattle e i dati sulle overdose</h3>
-   <p class="lede">Nella contea di King, che comprende Seattle, i decessi legati all'eroina indagati dal medico legale passano da 89 nel 1994 a 143 nel 1998. Secondo i CDC, tra il 1990 e il 1999 le overdose da oppiacei nella contea crescono del 134%, mentre la popolazione cresce dell'11%.</p>
-   <p class="lede">Dei 45 musicisti dell'albero genealogico ne sono morti sette: quattro per overdose (Andrew Wood, John Baker Saunders, Layne Staley e, secondo i resoconti, Mike Starr), due per suicidio (Kurt Cobain e Chris Cornell) e uno, Mark Lanegan, per cause non rese pubbliche.</p>
-  </div>
-  <figure class="ill" id="i10"><figcaption>Sette candele.</figcaption></figure>
+<section class="ch" id="i-dischi" data-t="I dischi">
+ <div class="chh">
+  <p class="tk" data-testo="capitoli.i-dischi.tk"></p>
+  <h2 data-testo="capitoli.i-dischi.titolo"></h2>
+  <p class="kick" data-testo="capitoli.i-dischi.kick"></p>
+  <p class="lede" data-testo="capitoli.i-dischi.lede"></p>
  </div>
- <div class="scrolly" style="margin-top:30px">
-  <div class="steps">
-   <div class="step"><div><small>1 di 4 · la contea</small><p>Decessi legati all'eroina nella contea di King: da 89 nel 1994 a 143 nel 1998, poi di nuovo sopra 150 negli anni 2010.</p></div></div>
-   <div class="step"><div><small>2 di 4 · anni '90</small><p>Andrew Wood (Mother Love Bone), marzo 1990. Kurt Cobain (Nirvana), aprile 1994. John Baker Saunders (Mad Season), gennaio 1999.</p></div></div>
-   <div class="step"><div><small>3 di 4 · anni 2000</small><p>Layne Staley (Alice in Chains, Mad Season), 5 aprile 2002, otto anni esatti dopo Cobain. Mike Starr (Alice in Chains), marzo 2011.</p></div></div>
-   <div class="step"><div><small>4 di 4 · dopo</small><p>Chris Cornell (Soundgarden, Temple of the Dog), maggio 2017. Mark Lanegan (Mad Season), febbraio 2022. Tocca una croce per la scheda, o filtra per causa.</p></div></div>
-  </div>
-  <div class="fig">
-   <div class="fh" id="h10"></div><div class="box"><svg id="f10" viewBox="0 0 600 420" aria-label="Decessi legati all'eroina nella contea di King e morti dei musicisti"></svg><div class="card" id="k10"></div></div>
+ <figure class="cf entra" id="f-tutte">
+  <h3 data-testo="capitoli.i-dischi.figure.f-tutte.titolo"></h3>
+  <p class="sub2" data-testo="capitoli.i-dischi.figure.f-tutte.sotto"></p>
+  <div class="ctrl" id="tuCtl"></div>
+  <div class="scr"><svg id="tutte" role="img" aria-label="Calendario degli album per band"></svg></div>
+  <div class="card" id="tuCard">Tocca un disco per i dettagli.</div>
+  <p class="cap" data-testo="capitoli.i-dischi.figure.f-tutte.didascalia"></p>
+ </figure>
+ <figure class="cf entra" id="h13">
+  <h3></h3>
+  <p class="sub2"></p>
+  <div class="ctrl" id="c13"></div>
+  <div class="scr"><svg id="f13" viewBox="0 0 900 520" role="img" aria-label="Matrice dei produttori e degli studi di registrazione per ogni album"></svg></div>
+  <div class="card" id="k13">Tocca un nome per evidenziare i suoi dischi, o un cerchio per la scheda.</div>
+  <p class="cap" data-testo="capitoli.i-dischi.figure.h13.didascalia"></p>
+ </figure>
+</section>
+
+<section class="ch dk scuro" id="dieci-mesi" data-t="Il 1991">
+ <figure class="illustrazione tavola" data-tavola="volantini" aria-hidden="true"></figure>
+ <div class="chh">
+  <p class="tk" data-testo="capitoli.dieci-mesi.tk"></p>
+  <h2 data-testo="capitoli.dieci-mesi.titolo"></h2>
+  <p class="kick" data-testo="capitoli.dieci-mesi.kick"></p>
+  <p class="lede" data-testo="capitoli.dieci-mesi.lede"></p>
+ </div>
+ <figure class="cf entra" id="h12">
+  <h3 data-testo="capitoli.dieci-mesi.figure.h12.titolo"></h3>
+  <p class="sub2" data-testo="capitoli.dieci-mesi.figure.h12.sotto"></p>
+  <div class="lg"></div>
+  <div class="scr"><svg id="f12" viewBox="0 0 900 280" role="img" aria-label="Calendario delle uscite discografiche di Seattle da aprile 1991 a gennaio 1992"></svg></div>
+  <div class="card" id="k12">Tocca un giorno colorato per la scheda del disco.</div>
+  <p class="cap" data-testo="capitoli.dieci-mesi.figure.h12.didascalia"></p>
+ </figure>
+</section>
+
+<section class="ch" id="dal-garage-al-festival" data-t="Lollapalooza">
+ <div class="chh">
+  <p class="tk" data-testo="capitoli.dal-garage-al-festival.tk"></p>
+  <h2 data-testo="capitoli.dal-garage-al-festival.titolo"></h2>
+  <p class="kick" data-testo="capitoli.dal-garage-al-festival.kick"></p>
+  <p class="lede" data-testo="capitoli.dal-garage-al-festival.lede"></p>
+ </div>
+ <figure class="cf entra" id="h14">
+  <h3 data-testo="capitoli.dal-garage-al-festival.figure.h14.titolo"></h3>
+  <p class="sub2" data-testo="capitoli.dal-garage-al-festival.figure.h14.sotto"></p>
+  <div class="lg"></div>
+  <div class="scr"><svg id="f14" viewBox="0 0 900 370" role="img" aria-label="Gruppi del palco principale di Lollapalooza dal 1991 al 1997"></svg></div>
+  <p class="cap" data-testo="capitoli.dal-garage-al-festival.figure.h14.didascalia"></p>
+ </figure>
+</section>
+
+<section class="ch" id="le-perdite" data-vecchio="t10" data-t="Le perdite">
+ <figure class="illustrazione tavola" data-tavola="candele" aria-hidden="true"></figure>
+ <div class="chh">
+  <p class="tk" data-testo="capitoli.le-perdite.tk"></p>
+  <h2 data-testo="capitoli.le-perdite.titolo"></h2>
+  <p class="kick" data-testo="capitoli.le-perdite.kick"></p>
+  <p class="lede" data-testo="capitoli.le-perdite.lede"></p>
+  <p class="lede" data-testo="capitoli.le-perdite.lede2"></p>
+ </div>
+ <div class="scrolly elenco">
+  <div class="steps" id="p10"></div>
+  <div class="fig"><div class="cf entra" id="h10"><h3 data-testo="capitoli.le-perdite.figure.h10.titolo"></h3><p class="sub2" data-testo="capitoli.le-perdite.figure.h10.sotto"></p><div class="lg"></div>
    <div class="ctrl" id="c10"></div>
-   <p class="cap">Linea: decessi legati all'eroina, medico legale della contea di King (1994–2001: ADAI; 2014–2015: ADAI 2016; 2017 e 2020: rapporti annuali). Tratteggio: anni senza dati pubblicati in forma testuale. Croci: rosso overdose, nero suicidio, grigio causa non pubblica.</p>
-  </div>
+   <div class="scr"><svg id="f10" viewBox="0 0 600 420" role="img" aria-label="Decessi legati all’eroina nella contea di King e morti dei musicisti"></svg></div>
+   <div class="card" id="k10">Tocca una croce per la scheda.</div>
+   <p class="cap" data-testo="capitoli.le-perdite.figure.h10.didascalia"></p></div></div>
  </div>
 </section>
 
-<section class="ch dk" id="quello-che-resta" data-vecchio="t11">
- <div class="cols c21">
-  <div class="chh" style="margin:0">
-   <p class="stamp">TRACK 11 · QUELLO CHE RESTA</p>
-   <h2 class="ransom" data-r="QUELLO CHE RESTA">Quello che resta</h2>
-   <h3 class="kick">Nirvana, Pearl Jam, Soundgarden e Alice in Chains a confronto: album, numeri 1 e dischi di platino</h3>
-   <p class="lede">Tra il 1992 e il 1996 le quattro band principali del grunge di Seattle portano nove dischi al numero 1 della Billboard 200: tre i Nirvana, tre i Pearl Jam, uno i Soundgarden, due gli Alice in Chains.</p>
-   <p class="lede">Sommando le certificazioni RIAA dei dischi presenti in questo sito, Nirvana e Pearl Jam arrivano entrambi a circa 28 milioni di unità negli Stati Uniti, gli Alice in Chains a circa 14, i Soundgarden a 9. Mudhoney e Mother Love Bone restano fuori dal confronto: le fonti consultate non riportano dati di classifica e certificazione comparabili.</p>
-  </div>
-  <figure class="ill" id="i11"><figcaption>Una pila di dischi e cassette.</figcaption></figure>
+<section class="ch dk scuro" id="quello-che-resta" data-vecchio="t11" data-t="Quello che resta">
+ <div class="chh">
+  <p class="tk" data-testo="capitoli.quello-che-resta.tk"></p>
+  <h2 data-testo="capitoli.quello-che-resta.titolo"></h2>
+  <p class="kick" data-testo="capitoli.quello-che-resta.kick"></p>
+  <p class="lede" data-testo="capitoli.quello-che-resta.lede"></p>
+  <p class="lede" data-testo="capitoli.quello-che-resta.lede2"></p>
  </div>
- <div class="fh" id="h11"></div>
- <div class="ctrl" id="c11" style="margin:0 0 12px"></div><div class="box flat" style="height:420px"><svg id="f11" viewBox="0 0 900 380" preserveAspectRatio="xMidYMid meet" aria-label="Confronto tra le quattro band"></svg></div>
- <p class="cap">Dischi considerati: album in studio fino al 2002, più Jar of Flies e MTV Unplugged in New York · fonti: discografie su Wikipedia (Billboard, RIAA).</p>
- <div class="chh" style="margin:90px 0 26px">
-  <h3 class="kick">Dal garage al festival: le band di Seattle sul palco principale di Lollapalooza</h3>
-  <p class="lede">Nel 1991 Lollapalooza nasce senza nessuna band di Seattle. Un anno dopo il palco principale ospita Soundgarden e Pearl Jam, nel 1993 gli Alice in Chains. Nel 1994 i Nirvana sono annunciati come headliner, ma si ritirano il 4 aprile, quattro giorni prima della morte di Kurt Cobain. Nel 1996 tornano i Soundgarden, con gli Screaming Trees di Mark Lanegan.</p>
- </div>
- <div class="fh" id="h14"></div>
- <div class="box flat" style="height:380px"><svg id="f14" viewBox="0 0 900 370" preserveAspectRatio="xMidYMid meet" aria-label="Gruppi del palco principale di Lollapalooza dal 1991 al 1997"></svg></div>
- <p class="cap">Main stage del tour (nel 1996 senza gli ospiti di singole date; i Melvins suonano sul secondo palco). Fonti: Wikipedia, List of Lollapalooza lineups by year; Rolling Stone, 30 aprile 1992; Far Out su Lush nel 1992.</p>
- <p class="pull">Il rumore di fondo di una città piovosa è diventato, per qualche anno, il suono del mondo.</p>
+ <figure class="cf entra" id="h11">
+  <h3 data-testo="capitoli.quello-che-resta.figure.h11.titolo"></h3>
+  <p class="sub2" data-testo="capitoli.quello-che-resta.figure.h11.sotto"></p>
+  <div class="ctrl" id="c11"></div>
+  <div class="scr"><svg id="f11" viewBox="0 0 900 380" role="img" aria-label="Confronto tra le quattro band"></svg></div>
+  <p class="cap" data-testo="capitoli.quello-che-resta.figure.h11.didascalia"></p>
+ </figure>
+ <blockquote class="quote"><p data-testo="capitoli.quello-che-resta.chiusura"></p></blockquote>
 </section>
 
-<footer class="end" id="fonti">
- <h2>FONTI</h2>
- <p>Le fonti di ogni grafico sono nella didascalia sotto il grafico. L'elenco completo delle pagine consultate per Rumore di fondo è nella pagina <a href="../fonti/">Fonti di Frequenze</a>. Illustrazioni e suoni generati in codice: nessuna foto, copertina o testo di canzone.</p>
-</footer>
-</main>
-
-
+<section class="ch" id="fonti" data-t="Fonti">
+ <h2 data-testo="capitoli.fonti.titolo"></h2>
+ <p class="lede" data-testo="capitoli.fonti.lede"></p>
+ <ul id="disc" class="liste"></ul>
+ <p class="lede" data-testo="capitoli.fonti.lede2"></p>
+ <ul id="todo" class="liste"></ul>
+ <ol class="src" id="src"></ol>
+</section></main>
 <script>
-{
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-const el=(t,a,txt)=>'<'+t+' '+Object.entries(a).map(([k,v])=>k+'="'+v+'"').join(' ')+'>'+(txt??'')+'</'+t+'>';
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Rumore di fondo: i testi arrivano da testi.json (FQ.testi), il calendario dei dischi dalle tabelle comuni di frequenze-dati,
+   la struttura dalla matrice del design system (FQ.storia), tavole, atmosfera e grafici propri del genere da storie/grunge/ */
+document.addEventListener('DOMContentLoaded',async()=>{
+ const [testi,dati]=await Promise.all([FQ.testi('testi.json'),FQ.dati('grunge')]);
+ FQ.illustrazioni();FQ.scaletta('#nav','#mnu');FQ.entrata('.entra');
+ const {$}=FQ,R=FQ.grunge,prova=f=>{try{return f()}catch(err){console.error(err)}};
+ R.atmosfera();
 
-/* titoli a ritagli */
-const fonts=["'Archivo Black',sans-serif","'DM Serif Display',serif","'Bebas Neue',sans-serif"];
-for(const h of $$('.ransom')){
- const dark=!h.closest('.sheet'),real=h.textContent;
- h.innerHTML='<span class="vh">'+real+'</span>'+h.dataset.r.split(' ').map(w=>'<span class="w" aria-hidden="true">'+[...w].map(ch=>{
-  const f=fonts[Math.floor(rnd()*3)],r=(rnd()*8-4).toFixed(1),k=rnd();
-  const bg=k<.22?'#b5381f':k<.5?(dark?'#e9e6df':'#141414'):(dark?'#2a2826':'#fffdf8');
-  const fg=k<.22?'#fffdf8':k<.5?(dark?'#141414':'#e9e6df'):(dark?'#e9e6df':'#141414');
-  return '<span style="font-family:'+f+';transform:rotate('+r+'deg);background:'+bg+';color:'+fg+'">'+ch+'</span>'}).join('')+'</span>').join('');
-}
-/* bordi strappati dei fogli */
-for(const s of $$('.sheet')){const n=26;let top=[],bot=[];
- for(let i=0;i<=n;i++){const x=(i/n*100).toFixed(2);top.push(x+'% '+(rnd()*9).toFixed(1)+'px');bot.unshift(x+'% calc(100% - '+(rnd()*9).toFixed(1)+'px)')}
- s.style.clipPath='polygon('+top.concat(bot).join(',')+')'}
+ /* pioggia e accordo distorto: Mi, Fa, Re, Sol a 60 bpm, lento come una giornata di novembre a Seattle */
+ const radici=[82.41,87.31,73.42,98];let ws=null;
+ FQ.audio({nota:'60 bpm',intervallo:1000,volume:.05,filtro:1800,passo:(ac,out,i)=>{if(!ws){ws=ac.createWaveShaper();const c=new Float32Array(512);for(let j=0;j<512;j++)c[j]=Math.tanh(9*(j/256-1));ws.curve=c;ws.connect(out)}
+  if(i%2)return;const f=radici[(i/2)%4],t=ac.currentTime;[f,f*1.4983,f*2].forEach((fr,j)=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=fr*(1+(j-1)*.003);const e=ac.createGain();e.gain.setValueAtTime(.0001,t);e.gain.exponentialRampToValueAtTime(1,t+.03);e.gain.exponentialRampToValueAtTime(.0001,t+1.9);o.connect(e).connect(ws);o.start(t);o.stop(t+2)})}});
 
-/* pioggia: intensità per capitolo */
-const cv=$('#rain'),cx=cv.getContext('2d');let drops=[],rainK=1;
-const RAINK={t1:1,t2:.35,t3:.8,t4:.4,t5:1,t6:.4,t7:.8,t8:.4,t9:1.2,t10:.15,t11:.6};
-function rs(){cv.width=innerWidth;cv.height=innerHeight;drops=Array.from({length:Math.round(cv.width/5)},()=>({x:rnd()*cv.width,y:rnd()*cv.height,v:7+rnd()*9,l:9+rnd()*18}))}
-rs();addEventListener('resize',rs);
-/* la pioggia si ridisegna a 30 fotogrammi al secondo (passo doppio, stessa velocità): metà del lavoro, stesso aspetto */
-let rainT=0;function rain(t){requestAnimationFrame(rain);if(t-rainT<30)return;const dt=Math.min(3,(t-rainT)/16.7)||2;rainT=t;
- cx.clearRect(0,0,cv.width,cv.height);cx.strokeStyle='rgba(200,198,190,.5)';cx.lineWidth=1;cx.beginPath();
- const n=Math.round(drops.length*Math.min(rainK,1));
- for(let i=0;i<n;i++){const d=drops[i];cx.moveTo(d.x,d.y);cx.lineTo(d.x-1.6,d.y+d.l);d.y+=d.v*(.7+rainK*.3)*dt;d.x-=.45*dt;if(d.y>cv.height){d.y=-d.l;d.x=rnd()*cv.width}}
- cx.stroke()}
-if(!reduce)requestAnimationFrame(rain);
-/* gli anelli che pulsano (.pulse) si fermano nei capitoli fuori dallo schermo: classe .ferma, regola in storie/grunge.css */
-const vivo=new IntersectionObserver(es=>{for(const e of es)e.target.classList.toggle('ferma',!e.isIntersecting)});$$('.ch').forEach(s=>vivo.observe(s));
+ /* 02 la radice comune: l'albero delle formazioni (FQ.famiglia); poi tutti i grafici del genere */
+ prova(()=>R.albero('#albero'));
+ const k=prova(()=>R.disegna(testi))||{};
+ /* 01 cifre d'apertura */
+ $('#k1').textContent=k.musicisti||'–';$('#kk2').textContent=k.numeriUno||'–';$('#kk3').textContent=k.volte?k.volte+'×':'–';
 
-/* ===== ILLUSTRAZIONI XEROX ===== */
-const P='#e9e6df',I='#141414',R='#b5381f';
-const ill=(id,vb,body,spot)=>{const f=$(id);if(!f)return;f.insertAdjacentHTML('afterbegin','<svg viewBox="'+vb+'" role="img" aria-hidden="true"><rect width="100%" height="100%" fill="'+P+'"/><g filter="url(#xerox)">'+body+'</g>'+(spot||'')+'</svg>')};
-/* 01 skyline */
-(()=>{let b='';
- b+=el('rect',{x:0,y:0,width:600,height:300,fill:'url(#ht1)'});
- b+=el('rect',{x:0,y:0,width:600,height:120,fill:'url(#ht2)',opacity:.7});
- const bl=[[20,250,60],[70,210,50],[115,180,45],[165,225,40],[300,150,55],[350,120,48],[398,170,40],[440,200,60],[505,235,45],[548,190,52]];
- bl.forEach(([x,y,w])=>{b+=el('rect',{x,y,width:w,height:400-y,fill:I});for(let wy=y+12;wy<380;wy+=16)for(let wx=x+6;wx<x+w-6;wx+=10)if(rnd()<.35)b+=el('rect',{x:wx,y:wy,width:4,height:6,fill:P})});
- b+='<g transform="translate(232 0)">'+el('path',{d:'M14 300 L26 120 L34 120 L46 300 Z',fill:I})+el('path',{d:'M-14 110 Q30 90 74 110 L64 124 Q30 112 -4 124 Z',fill:I})+el('rect',{x:27,y:60,width:6,height:52,fill:I})+el('path',{d:'M10 300 L30 190 L50 300',fill:'none',stroke:I,'stroke-width':4})+'</g>';
- b+=el('rect',{x:0,y:380,width:600,height:70,fill:I});
- b+=el('rect',{x:0,y:390,width:600,height:60,fill:'url(#ht3)'});
- b+=el('rect',{x:470,y:150,width:16,height:300,fill:I})+el('rect',{x:440,y:165,width:76,height:7,fill:I});
- const fl=[[438,250,-6,'ALL AGES'],[476,290,5,'TONIGHT'],[440,330,-3,'$5']];
- fl.forEach(([x,y,r,t])=>{b+='<g transform="rotate('+r+' '+(x+30)+' '+(y+20)+')">'+el('rect',{x,y,width:62,height:44,fill:P,stroke:I,'stroke-width':1.5})+el('text',{x:x+31,y:y+27,'text-anchor':'middle',style:'font:700 11px IBM Plex Mono,monospace;fill:#141414'},t)+'</g>'});
- let rainL='';for(let i=0;i<120;i++){const x=rnd()*600,y=rnd()*380;rainL+=el('line',{x1:x,y1:y,x2:x-4,y2:y+18,stroke:P,'stroke-width':1.2,opacity:.8})}
- b+=rainL;
- ill('#i1','0 0 600 450',b,'<g transform="rotate(4 500 270)">'+el('rect',{x:470,y:250,width:60,height:40,fill:R,'fill-opacity':.92})+el('text',{x:500,y:275,'text-anchor':'middle',style:'font:700 11px IBM Plex Mono,monospace;fill:#fffdf8'},'SEATTLE')+'</g>')})();
-/* 03 pedale fuzz + singolo */
-(()=>{let b='';
- b+=el('rect',{x:0,y:0,width:500,height:360,fill:'url(#hatch)',opacity:.35});
- b+='<g transform="rotate(-8 170 200)">'+el('rect',{x:60,y:110,width:220,height:200,rx:14,fill:I})+el('rect',{x:72,y:122,width:196,height:176,rx:10,fill:'url(#ht3)'});
- [[110,165],[170,165],[230,165]].forEach(([x,y])=>{b+=el('circle',{cx:x,cy:y,r:22,fill:P})+el('circle',{cx:x,cy:y,r:16,fill:I})+el('line',{x1:x,y1:y,x2:x+9,y2:y-12,stroke:P,'stroke-width':3})});
- b+=el('text',{x:110,y:208,'text-anchor':'middle',style:'font:700 11px IBM Plex Mono;fill:#e9e6df'},'VOL')+el('text',{x:170,y:208,'text-anchor':'middle',style:'font:700 11px IBM Plex Mono;fill:#e9e6df'},'TONE')+el('text',{x:230,y:208,'text-anchor':'middle',style:'font:700 11px IBM Plex Mono;fill:#e9e6df'},'FUZZ');
- b+=el('circle',{cx:170,cy:262,r:20,fill:P})+el('circle',{cx:170,cy:262,r:12,fill:I})+'</g>';
- b+=el('path',{d:'M40 300 C10 340 80 360 120 330 S220 300 260 350',fill:'none',stroke:I,'stroke-width':7});
- b+='<g transform="rotate(10 380 150)">'+el('rect',{x:300,y:60,width:170,height:170,fill:P,stroke:I,'stroke-width':3})+el('circle',{cx:385,cy:145,r:78,fill:I})+el('circle',{cx:385,cy:145,r:70,fill:'url(#ht3)'})+el('circle',{cx:385,cy:145,r:24,fill:P})+el('circle',{cx:385,cy:145,r:4,fill:I})+'</g>';
- ill('#i3','0 0 500 360',b,'<g transform="rotate(10 380 150)">'+el('circle',{cx:385,cy:145,r:24,fill:'#6b3d7a'})+el('text',{x:385,y:149,'text-anchor':'middle',style:'font:700 9px IBM Plex Mono;fill:#fffdf8'},'45 GIRI')+'</g>')})();
-/* 04 microfono sotto il faro */
-(()=>{let b='';
- b+=el('rect',{x:0,y:0,width:500,height:420,fill:I});
- b+=el('path',{d:'M250 0 L70 420 L430 420 Z',fill:'url(#ht3)'});
- b+=el('path',{d:'M250 0 L150 420 L350 420 Z',fill:P,opacity:.55});
- b+=el('ellipse',{cx:250,cy:395,rx:150,ry:20,fill:P});
- b+=el('rect',{x:246,y:170,width:8,height:225,fill:I})+el('path',{d:'M250 390 L200 404 M250 390 L300 404 M250 390 L250 408',stroke:I,'stroke-width':6});
- b+=el('rect',{x:236,y:120,width:28,height:56,rx:14,fill:I})+el('rect',{x:240,y:124,width:20,height:34,rx:10,fill:'url(#ht2)'});
- b+=el('path',{d:'M262 176 C320 200 300 260 340 300',fill:'none',stroke:I,'stroke-width':4});
- ill('#i4','0 0 500 420',b,el('path',{d:'M232 176 C200 210 190 250 210 300 C222 330 206 360 196 380',fill:'none',stroke:'#c08a2b','stroke-width':7,'stroke-linecap':'round',opacity:.9}))})();
-/* 05 cartello Aberdeen */
-(()=>{let b='';
- b+=el('rect',{x:0,y:0,width:600,height:330,fill:'url(#ht1)'});
- for(let i=0;i<14;i++){const x=i*46-10,h=120+rnd()*80;b+=el('path',{d:'M'+x+' 330 L'+(x+24)+' '+(330-h)+' L'+(x+48)+' 330 Z',fill:I})}
- b+=el('rect',{x:0,y:328,width:600,height:72,fill:I});
- b+=el('path',{d:'M0 372 L600 372',stroke:P,'stroke-width':4,'stroke-dasharray':'34 26'});
- b+=el('rect',{x:300,y:140,width:10,height:200,fill:I})+el('rect',{x:410,y:140,width:10,height:200,fill:I});
- b+=el('rect',{x:270,y:70,width:180,height:96,fill:P,stroke:I,'stroke-width':5});
- b+=el('text',{x:360,y:104,'text-anchor':'middle',style:'font:400 28px Bebas Neue,sans-serif;fill:#141414;letter-spacing:.06em'},'WELCOME TO');
- b+=el('text',{x:360,y:144,'text-anchor':'middle',style:'font:400 40px Bebas Neue,sans-serif;fill:#141414;letter-spacing:.04em'},'ABERDEEN');
- b+='<g>'+el('rect',{x:40,y:300,width:150,height:56,rx:8,fill:I})+el('rect',{x:120,y:280,width:70,height:40,rx:6,fill:I})+el('rect',{x:130,y:288,width:46,height:22,fill:'url(#ht3)'})+el('circle',{cx:75,cy:360,r:16,fill:I})+el('circle',{cx:160,cy:360,r:16,fill:I})+el('circle',{cx:75,cy:360,r:6,fill:P})+el('circle',{cx:160,cy:360,r:6,fill:P})+'</g>';
- for(let i=0;i<110;i++){const x=rnd()*600,y=rnd()*330;b+=el('line',{x1:x,y1:y,x2:x-4,y2:y+16,stroke:P,'stroke-width':1.2})}
- ill('#i5','0 0 600 400',b,el('path',{d:'M270 166 L450 166',stroke:R,'stroke-width':6}))})();
-/* 06 folla */
-(()=>{let b='';
- b+=el('rect',{x:0,y:0,width:500,height:300,fill:'url(#ht1)'});
- b+=el('path',{d:'M250 0 L40 300 L460 300 Z',fill:P});
- b+=el('rect',{x:247,y:70,width:6,height:120,fill:I})+el('rect',{x:239,y:52,width:22,height:30,rx:10,fill:I});
- for(let i=0;i<30;i++){const x=i*17+rnd()*8,y=215+rnd()*30;
-  if(rnd()<.5){const ax=x+(rnd()*30-15),ay=y-60-rnd()*50;b+=el('path',{d:'M'+x+' '+(y+8)+' L'+ax+' '+ay,stroke:I,'stroke-width':8,'stroke-linecap':'round'})+el('circle',{cx:ax,cy:ay-2,r:6,fill:I})}
-  b+=el('circle',{cx:x,cy:y,r:15,fill:I})}
- b+=el('rect',{x:0,y:238,width:500,height:62,fill:I});
- ill('#i6','0 0 500 300',b,el('circle',{cx:250,cy:66,r:5,fill:'#5b6b3a'}))})();
-/* 07 amplificatori */
-(()=>{let b='';
- b+=el('rect',{x:0,y:0,width:500,height:380,fill:'url(#ht1)'});
- [[60,80,180,130],[60,215,180,130],[260,150,180,195]].forEach(([x,y,w,h])=>{b+=el('rect',{x,y,width:w,height:h,fill:I})+el('rect',{x:x+10,y:y+22,width:w-20,height:h-32,fill:'url(#ht3)'})+el('rect',{x:x+10,y:y+6,width:w-20,height:10,fill:P});
-  for(let k=0;k<5;k++)b+=el('circle',{cx:x+26+k*30,cy:y+11,r:3,fill:I})});
- b+=el('path',{d:'M150 345 C150 380 330 360 300 330 C270 300 420 300 440 350 C455 385 360 380 380 340',fill:'none',stroke:I,'stroke-width':6});
- ill('#i7','0 0 500 380',b,el('circle',{cx:286,cy:161,r:5,fill:'#2c4a8c'})+el('circle',{cx:86,cy:91,r:5,fill:'#2c4a8c'}))})();
-/* 08 lampadina e catena */
-(()=>{let b='';
- b+=el('rect',{x:0,y:0,width:420,height:440,fill:I});
- b+=el('circle',{cx:210,cy:270,r:180,fill:'url(#ht3)'});
- b+=el('circle',{cx:210,cy:270,r:95,fill:P,opacity:.5});
- for(let y=0;y<200;y+=20)b+=el('ellipse',{cx:210,cy:y+10,rx:(y/20)%2?3:7,ry:10,fill:'none',stroke:P,'stroke-width':3.5});
- b+=el('rect',{x:198,y:200,width:24,height:26,fill:P})+el('path',{d:'M192 226 Q170 270 196 300 L224 300 Q250 270 228 226 Z',fill:P})+el('path',{d:'M203 262 l7 -12 l7 12 l7 -12',stroke:I,'stroke-width':2,fill:'none'});
- b+=el('ellipse',{cx:210,cy:420,rx:120,ry:14,fill:P,opacity:.35});
- ill('#i8','0 0 420 440',b,el('path',{d:'M192 226 Q170 270 196 300 L224 300 Q250 270 228 226 Z',fill:'#e3d14a',opacity:.55}))})();
-/* 09 volantini sul palo */
-(()=>{let b='';
- b+=el('rect',{x:0,y:0,width:520,height:380,fill:'url(#hatch)',opacity:.4});
- b+=el('rect',{x:230,y:0,width:62,height:380,fill:I})+el('rect',{x:238,y:0,width:10,height:380,fill:'url(#ht3)'});
- const T=[['ALL AGES','SAT · 9PM'],['SUB POP','SINGLES CLUB'],['$5','NO MINORS'],['TONIGHT','3 BANDS'],['LOUD','BRING EARPLUGS'],['BENEFIT','DOORS 8']];
- T.forEach(([a,c],i)=>{const x=150+(i%3)*80+rnd()*16-8,y=30+Math.floor(i/3)*150+rnd()*30,r=rnd()*14-7;
-  b+='<g transform="rotate('+r.toFixed(1)+' '+(x+60)+' '+(y+60)+')">'+el('rect',{x,y,width:120,height:130,fill:P,stroke:I,'stroke-width':2})+el('rect',{x:x+8,y:y+50,width:104,height:44,fill:i%2?'url(#ht2)':'url(#ht1)'})+
-  el('text',{x:x+60,y:y+36,'text-anchor':'middle',style:'font:400 28px Bebas Neue,sans-serif;fill:#141414'},a)+el('text',{x:x+60,y:y+116,'text-anchor':'middle',style:'font:600 10px IBM Plex Mono,monospace;fill:#141414'},c)+
-  el('rect',{x:x+52,y:y-4,width:16,height:6,fill:I})+'</g>'});
- ill('#i9','0 0 520 380',b,'<g transform="rotate(-5 120 80)">'+el('rect',{x:80,y:40,width:90,height:60,fill:R,'fill-opacity':.9})+el('text',{x:125,y:78,'text-anchor':'middle',style:'font:400 26px Bebas Neue;fill:#fffdf8'},'GRUNGE')+'</g>')})();
-/* 10 candele */
-(()=>{let b='';
- b+=el('rect',{x:0,y:0,width:500,height:320,fill:I});
- for(let i=0;i<7;i++){const x=60+i*64,h=80+((i*37)%5)*16;
-  b+=el('ellipse',{cx:x,cy:250-h-14,rx:40,ry:56,fill:'url(#ht3)',opacity:.7})+el('rect',{x:x-12,y:250-h,width:24,height:h,fill:P})+el('rect',{x:x-12,y:250-h,width:9,height:h,fill:'url(#ht1)'})+el('line',{x1:x,y1:250-h,x2:x,y2:250-h-8,stroke:I,'stroke-width':2})}
- b+=el('rect',{x:0,y:250,width:500,height:70,fill:'url(#ht3)'});
- let s='';for(let i=0;i<7;i++){const x=60+i*64,h=80+((i*37)%5)*16;s+=el('path',{d:'M'+x+' '+(250-h-8)+' q-7 -10 0 -24 q7 14 0 24',fill:R})}
- ill('#i10','0 0 500 320',b,s)})();
-/* 11 dischi e cassette */
-(()=>{let b='';
- b+=el('rect',{x:0,y:0,width:500,height:360,fill:'url(#ht1)'});
- for(let i=0;i<9;i++)b+=el('rect',{x:60+(i%2)*6,y:300-i*16,width:240,height:14,fill:i%3?I:P,stroke:I,'stroke-width':2});
- b+=el('circle',{cx:190,cy:120,r:90,fill:I})+el('circle',{cx:190,cy:120,r:80,fill:'url(#ht3)'})+el('circle',{cx:190,cy:120,r:26,fill:P})+el('circle',{cx:190,cy:120,r:4,fill:I});
- b+='<g transform="rotate(-12 390 250)">'+el('rect',{x:320,y:200,width:150,height:96,rx:6,fill:P,stroke:I,'stroke-width':4})+el('rect',{x:338,y:216,width:114,height:34,fill:'url(#ht2)'})+el('circle',{cx:364,cy:270,r:11,fill:I})+el('circle',{cx:426,cy:270,r:11,fill:I})+'</g>';
- ill('#i11','0 0 500 360',b,el('circle',{cx:190,cy:120,r:26,fill:R,opacity:.9}))})();
-
-/* ===== NAVIGAZIONE ===== */
-const links=$$('.nav a:not(.atl)'),secs=links.map(a=>$(a.getAttribute('href')));let cur=-1;
-function onScroll(){
- const h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
- $('#cbl').style.width='calc('+(p*100).toFixed(2)+'% - 24px)';
- let k=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.45)k=i});
- if(k!==cur){cur=k;links.forEach((a,i)=>a.classList.toggle('on',i===k));
-  $('#mcur').textContent=(k<11?'TRACK '+String(k+1).padStart(2,'0'):'FONTI')+' · '+links[k].lastChild.textContent;
-  const id=secs[k].id;rainK=RAINK[id]??.5;chord(k)}
-}
-addEventListener('scroll',onScroll,{passive:true});
-$('#mbtn').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#mbtn').setAttribute('aria-expanded',o)};
-links.forEach(a=>a.addEventListener('click',()=>{$('#nav').classList.remove('open');$('#mbtn').setAttribute('aria-expanded','false')}));
-
-/* ===== AUDIO: pioggia + accordo distorto per capitolo ===== */
-let ac=null,on=false,rainG=null;
-const ROOT=[82.41,87.31,73.42,98,82.41,110,73.42,77.78,92.5,65.41,82.41,82.41];
-function chord(k){if(!on||!ac)return;try{
- const t=ac.currentTime,ws=ac.createWaveShaper(),c=new Float32Array(2048);
- for(let i=0;i<2048;i++){const x=i/1024-1;c[i]=Math.tanh(x*9)}ws.curve=c;
- const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=k===9?900:2400;
- const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(k===9?.05:.12,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+(k===9?4:2.6));
- ws.connect(lp).connect(g).connect(ac.destination);
- const r=ROOT[k]||82.41;[r,r*1.4983,r*2].forEach((f,j)=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=f*(1+(j-1)*.003);o.connect(ws);o.start(t);o.stop(t+4.2)});
-}catch(e){}}
-$('#snd').onclick=e=>{const b=e.currentTarget;on=!on;b.setAttribute('aria-pressed',on);b.textContent=on?'♪ audio acceso':'♪ audio spento';
- try{
-  if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();
-   const len=ac.sampleRate*2,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
-   const src=ac.createBufferSource();src.buffer=buf;src.loop=true;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1800;bp.Q.value=.6;
-   rainG=ac.createGain();rainG.gain.value=0;src.connect(bp).connect(rainG).connect(ac.destination);src.start()}
-  if(ac.state==='suspended')ac.resume();
-  rainG.gain.setTargetAtTime(on?.045:0,ac.currentTime,.4);
-  if(on)chord(Math.max(cur,0));
- }catch(err){b.textContent='♪ audio non disponibile'}};
-
-/* ===== UTILITÀ CONTROLLI ===== */
-const chips=(box,items,fn,multi,dots)=>{box.innerHTML=items.map((t,i)=>'<button class="chip'+((multi||i===0)?' on':'')+'" data-i="'+i+'" aria-pressed="'+(multi||i===0)+'">'+(dots?'<i style="background:'+dots[i]+'"></i>':'')+t+'</button>').join('');
- box.onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  if(multi){const p=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',p);b.classList.toggle('on',p)}
-  else[...box.children].forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});
-  fn(+b.dataset.i,box)}};
-const setChips=(box,fn)=>[...box.children].forEach((b,i)=>{const v=fn(i);b.classList.toggle('on',v);b.setAttribute('aria-pressed',v)});
-const card=(k,title,meta,body)=>{const c=$(k);c.innerHTML='<button class="x" aria-label="Chiudi">×</button><h4></h4><div class="kv"></div><p style="margin:6px 0 0"></p>';
- c.querySelector('h4').textContent=title;c.querySelector('.kv').textContent=meta;c.querySelector('p').textContent=body;c.classList.add('on');c.querySelector('.x').onclick=ev=>{ev.stopPropagation();c.classList.remove('on')}};
-
-/* ===== 02 ALBERO ===== */
-const BD={
- MEL:{n:'Melvins',y:'1983',c:0,x:20,top:20,m:['Buzz Osborne','Matt Lukin','Mike Dillard','Dale Crover']},
- GR:{n:'Green River',y:'1984–1988',c:0,x:20,top:150,m:['Mark Arm','Steve Turner','Jeff Ament','Stone Gossard','Alex Vincent','Bruce Fairweather']},
- SG:{n:'Soundgarden',y:'1984–1997',c:0,x:20,top:315,m:['Chris Cornell','Kim Thayil','Hiro Yamamoto','Scott Sundquist','Matt Cameron','Jason Everman','Ben Shepherd']},
- NV:{n:'Nirvana',y:'1987–1994',c:1,x:330,top:20,m:['Kurt Cobain','Krist Novoselic','Aaron Burckhard','Dale Crover','Dave Foster','Chad Channing','Jason Everman','Dan Peters*','Dave Grohl','Pat Smear*']},
- MH:{n:'Mudhoney',y:'1988–',c:1,x:330,top:240,m:['Mark Arm','Steve Turner','Dan Peters','Matt Lukin','Guy Maddison']},
- MLB:{n:'Mother Love Bone',y:'1987–1990',c:1,x:330,top:378,m:['Andrew Wood','Stone Gossard','Jeff Ament','Bruce Fairweather','Regan Hagar','Greg Gilmore']},
- AIC:{n:'Alice in Chains',y:'1987–',c:1,x:330,top:532,m:['Layne Staley','Jerry Cantrell','Sean Kinney','Mike Starr','Mike Inez','William DuVall']},
- TD:{n:'Temple of the Dog',y:'1990–1991',c:2,x:640,top:180,m:['Chris Cornell','Stone Gossard','Jeff Ament','Mike McCready','Matt Cameron','Eddie Vedder*']},
- PJ:{n:'Pearl Jam',y:'1990–',c:2,x:640,top:340,m:['Eddie Vedder','Stone Gossard','Jeff Ament','Mike McCready','Dave Krusen','Matt Chamberlain','Dave Abbruzzese','Jack Irons','Matt Cameron']},
- MS:{n:'Mad Season',y:'1994–1999',c:2,x:640,top:572,m:['Layne Staley','Mike McCready','Barrett Martin','John Baker Saunders','Skerik*','Mark Lanegan']}};
-const BCOL={NV:'#b5381f',PJ:'#5b6b3a',SG:'#2c4a8c',AIC:'#e3d14a',MH:'#6b3d7a',MLB:'#c08a2b'};
-const START={MEL:1983,GR:1984,SG:1984,NV:1987,MH:1988,MLB:1987,AIC:1987,TD:1990,PJ:1990,MS:1994};
-const ROLE={"Buzz Osborne":["Melvins"],"Matt Lukin":["Melvins · basso, 1983–1987","Mudhoney · 1988–2001"],"Mike Dillard":["Melvins · batteria, 1983–1984"],"Dale Crover":["Melvins · batteria, 1984–","Nirvana · demo 1988, tour 1990"],"Mark Arm":["Green River","Mudhoney"],"Steve Turner":["Green River · 1984–1985","Mudhoney"],"Jeff Ament":["Green River","Mother Love Bone","Temple of the Dog","Pearl Jam"],"Stone Gossard":["Green River","Mother Love Bone","Temple of the Dog","Pearl Jam"],"Alex Vincent":["Green River"],"Bruce Fairweather":["Green River · 1985–1988","Mother Love Bone"],"Chris Cornell":["Soundgarden","Temple of the Dog"],"Kim Thayil":["Soundgarden"],"Hiro Yamamoto":["Soundgarden · 1984–1989"],"Scott Sundquist":["Soundgarden · 1985–1986"],"Matt Cameron":["Soundgarden · 1986–","Temple of the Dog","Pearl Jam · 1998–2025"],"Jason Everman":["Soundgarden · 1989–1990","Nirvana · 1989"],"Ben Shepherd":["Soundgarden · 1990–"],"Kurt Cobain":["Nirvana"],"Krist Novoselic":["Nirvana"],"Aaron Burckhard":["Nirvana · 1987"],"Dave Foster":["Nirvana · 1988"],"Chad Channing":["Nirvana · 1988–1990"],"Dan Peters":["Nirvana · singolo Sliver, 1990; turnista","Mudhoney"],"Dave Grohl":["Nirvana · 1990–1994"],"Pat Smear":["Nirvana · tour 1993–1994; turnista"],"Guy Maddison":["Mudhoney · 2001–"],"Andrew Wood":["Mother Love Bone"],"Regan Hagar":["Mother Love Bone · 1987–1988"],"Greg Gilmore":["Mother Love Bone · 1988–1990"],"Layne Staley":["Alice in Chains · 1987–2002","Mad Season"],"Jerry Cantrell":["Alice in Chains"],"Sean Kinney":["Alice in Chains"],"Mike Starr":["Alice in Chains · 1987–1993"],"Mike Inez":["Alice in Chains · 1993–"],"William DuVall":["Alice in Chains · 2006–"],"Mike McCready":["Temple of the Dog","Pearl Jam","Mad Season"],"Eddie Vedder":["Temple of the Dog · ospite","Pearl Jam"],"Dave Krusen":["Pearl Jam · 1990–1991"],"Matt Chamberlain":["Pearl Jam · 1991, pochi concerti"],"Dave Abbruzzese":["Pearl Jam · 1991–1994"],"Jack Irons":["Pearl Jam · 1994–1998"],"Barrett Martin":["Mad Season (Screaming Trees)"],"John Baker Saunders":["Mad Season"],"Skerik":["Mad Season · 1994–1995; turnista"],"Mark Lanegan":["Mad Season · 1997–1999"]};
-const BW=240,RH=17,HD=40,clean=n=>n.replace('*','');
-const PATH={};Object.entries(BD).sort((a,b)=>START[a[0]]-START[b[0]]).forEach(([k,b])=>b.m.forEach(n=>{(PATH[clean(n)]=PATH[clean(n)]||[]).push(k)}));
-const MOVERS=Object.keys(PATH).filter(n=>PATH[n].length>1);
-let yr2=2000,m2=null;
-const rowY=(k,n)=>BD[k].top+HD+BD[k].m.map(clean).indexOf(n)*RH-5;
-function f2(){
- const sel=m2?new Set(PATH[m2]):null;let lines='',boxes='';
- MOVERS.forEach(n=>{const p=PATH[n];for(let i=1;i<p.length;i++){const A=BD[p[i-1]],B=BD[p[i]],ay=rowY(p[i-1],n),by=rowY(p[i],n);let d;
-  if(A.c===B.c){const x=A.x+BW;d='M'+x+' '+ay+' C'+(x+55)+' '+ay+' '+(x+55)+' '+by+' '+x+' '+by}
-  else{const fw=B.c>A.c,ax=fw?A.x+BW:A.x,bx=fw?B.x:B.x+BW,mx=(ax+bx)/2;d='M'+ax+' '+ay+' C'+mx+' '+ay+' '+mx+' '+by+' '+bx+' '+by}
-  const hl=m2===n,live=START[p[i]]<=yr2;
-  lines+=el('path',{d,fill:'none',stroke:hl?'#b5381f':'#141414','stroke-width':hl?3.5:1.2,opacity:hl?1:m2?.1:live?.45:.07})}});
- Object.entries(BD).forEach(([k,b])=>{const live=START[k]<=yr2,dim=sel&&!sel.has(k),h=HD+b.m.length*RH+6,s=sel&&sel.has(k);
-  boxes+='<g opacity="'+(dim?.28:live?1:.22)+'">'+el('rect',{x:b.x+4,y:b.top+5,width:BW,height:h,fill:'#141414',opacity:.85})+el('rect',{x:b.x,y:b.top,width:BW,height:h,fill:'#fffdf8',stroke:s?'#b5381f':'#141414','stroke-width':s?3:1.5});
-  boxes+=el('rect',{x:b.x,y:b.top,width:BW,height:26,fill:'#141414'})+(BCOL[k]?el('rect',{x:b.x,y:b.top+26,width:BW,height:4,fill:BCOL[k]}):'')+el('text',{x:b.x+10,y:b.top+19,style:'fill:#e9e6df;font:400 20px Bebas Neue,sans-serif;letter-spacing:.03em'},b.n)+el('text',{x:b.x+BW-10,y:b.top+18,'text-anchor':'end',style:'fill:#9a968d;font-size:11px'},b.y);
-  b.m.forEach((n,i)=>{const c=clean(n),mv=MOVERS.includes(c),hl=m2===c;
-   boxes+=el('text',{x:b.x+12,y:b.top+HD+i*RH+2,class:'nm','data-m':c,style:'font-size:12.5px;fill:'+(hl?'#b5381f':'#141414')+';font-weight:'+(hl||mv?600:400)},(mv?'● ':'')+n)});
-  boxes+='</g>'});
- $('#f2').innerHTML=boxes+lines}
-function sel2(n){m2=n||null;
- setChips($('#c2'),i=>i===0?!m2:MOVERS[i-1]===m2);$('#s2').value=m2||'';
- const k=$('#k2');
- if(!m2)k.textContent='Tocca un nome nell’albero, o sceglilo dal menu, per vedere la sua scheda.';
- else{k.innerHTML='<h4></h4><span class="kv"></span><ul></ul>';k.querySelector('h4').textContent=m2;const r=ROLE[m2]||[];
-  k.querySelector('.kv').textContent=r.length>1?'ha suonato in '+r.length+' band di questo albero':'ha suonato in una sola band di questo albero';
-  k.querySelector('ul').innerHTML=r.map(()=>'<li></li>').join('');[...k.querySelectorAll('li')].forEach((li,i)=>li.textContent=r[i])}
- f2()}
-$('#f2').addEventListener('click',e=>{const n=e.target.dataset&&e.target.dataset.m;if(n)sel2(m2===n?null:n)});
-chips($('#c2'),['nessuno',...MOVERS],i=>sel2(i?MOVERS[i-1]:null));
-$('#s2').innerHTML='<option value="">scegli un musicista</option>'+Object.keys(PATH).sort((x,y)=>x.split(' ').pop().localeCompare(y.split(' ').pop())).map(n=>'<option>'+n+'</option>').join('');
-$('#s2').onchange=e=>sel2(e.target.value);
-const YRS=[1983,1984,1987,1988,1990,1994];
-chips($('#y2'),[...YRS.map(String),'tutte'],i=>{yr2=i<YRS.length?YRS[i]:2000;f2()});
-setChips($('#y2'),i=>i===YRS.length);
-
-/* ===== CORNICE COMUNE DEI GRAFICI ===== */
-const tip=$('#tip');
-const TA=t=>' data-tip="'+esc(t)+'"';
-document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');
- if(!t||e.pointerType==='touch'){tip.classList.remove('on');return}
- tip.textContent=t.dataset.tip;tip.classList.add('on');
- const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.min(innerWidth-w-8,e.clientX+14)+'px';tip.style.top=Math.max(8,e.clientY-h-12)+'px'});
-const fh=(id,title,sub,leg)=>{const h=$(id);if(!h)return;h.innerHTML='<b></b><span></span>'+(leg?'<em>'+leg.map(([c,t,sh])=>'<i class="'+(sh||'')+'" style="--c:'+c+'"></i>'+esc(t)).join('')+'</em>':'');
- h.querySelector('b').textContent=title;h.querySelector('span').textContent=sub||''};
-const D=(i,step=45)=>'animation-delay:'+(i*step)+'ms';
-const tick=(x1,y1,x2,y2,c)=>el('line',{x1,y1,x2,y2,stroke:c||'currentColor','stroke-opacity':.25});
-const once=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){once.unobserve(e.target);const f=e.target._draw;f&&f()}},{threshold:.25});
-const onView=(sel,f)=>{const n=$(sel);n._draw=f;once.observe(n)};
-
-/* ===== 03 MUDHONEY ===== */
-const MH=[['Superfuzz Bigmuff','EP',1988,'Sub Pop','EP d’esordio, dopo il singolo Touch Me I’m Sick prodotto da Jack Endino.'],['Mudhoney','album',1989,'Sub Pop','Primo album in studio.'],['Every Good Boy Deserves Fudge','album',1991,'Sub Pop','Ultimo album su Sub Pop prima del passaggio a una major.'],['Piece of Cake','album',1992,'Reprise','Primo album con Reprise.'],['My Brother the Cow','album',1995,'Reprise','Secondo album con Reprise.'],['Tomorrow Hit Today','album',1998,'Reprise','Ultimo album con Reprise.'],['Since We’ve Become Translucent','album',2002,'Sub Pop','Il ritorno su Sub Pop.']];
-fh('#h3','Sette dischi, due etichette','Mudhoney 1988–2002: EP d’esordio e album in studio',[['#6b3d7a','Sub Pop'],['#9a968d','Reprise (major)']]);
-function f3(){const X=y=>70+(y-1988)*54,AX=150;let o='';
- for(let y=1988;y<=2003;y++)o+=tick(X(y),AX-4,X(y),AX+4)+(y%2===0?el('text',{x:X(y),y:AX+24,'text-anchor':'middle',style:'font-size:12px;opacity:.6'},y):'');
- o+=el('line',{x1:X(1988),y1:AX,x2:X(2003),y2:AX,stroke:'currentColor','stroke-opacity':.5});
- o+=el('rect',{x:X(1988),y:AX-38,width:X(1992)-X(1988),height:10,fill:'#6b3d7a',class:'growx'})+el('rect',{x:X(1992),y:AX-38,width:X(2002)-X(1992),height:10,fill:'#9a968d',class:'growx',style:D(4,60)})+el('rect',{x:X(2002),y:AX-38,width:X(2003)-X(2002),height:10,fill:'#6b3d7a',class:'growx',style:D(8,60)});
- MH.forEach((a,i)=>{const x=X(a[2]+.5),up=i%2===0,cy=up?AX-80:AX+70,c=a[3]==='Sub Pop'?'#6b3d7a':'#9a968d';
-  o+=el('line',{x1:x,y1:up?AX-38:AX,x2:x,y2:up?cy+18:cy-18,stroke:'currentColor','stroke-opacity':.4,'stroke-dasharray':'2 3'});
-  o+='<g data-i="'+i+'"'+TA(a[0]+' · '+a[2]+' · '+a[3])+' style="cursor:pointer"><g class="pop" style="'+D(i,90)+'">'+el('circle',{cx:x,cy,r:a[1]==='EP'?13:18,fill:c,stroke:'currentColor','stroke-width':1.5})+el('circle',{cx:x,cy,r:6,fill:'#e9e6df'})+el('circle',{cx:x,cy,r:2,fill:'#141414'})+'</g></g>';
-  const t=a[0].length>18?a[0].slice(0,17)+'…':a[0];
-  o+=el('text',{x,y:up?cy-28:cy+36,'text-anchor':'middle',style:'font-size:12.5px;font-weight:600'},esc(t))+el('text',{x,y:up?cy-44:cy+52,'text-anchor':'middle',style:'font-size:11px;opacity:.6'},a[2]+(a[1]==='EP'?' · EP':''))});
- $('#f3').innerHTML=o}
-$('#f3').onclick=e=>{const g=e.target.closest('[data-i]');if(!g){$('#k3').classList.remove('on');return}const a=MH[+g.dataset.i];card('#k3',a[0],a[2]+' · '+a[3]+(a[1]==='EP'?' · EP':''),a[4])};
-onView('#f3',f3);
-
-/* ===== 04 MOTHER LOVE BONE ===== */
-const MLB=[[1987.3,'1987','La band nasce','Ament, Gossard e Fairweather, usciti dai Green River, con Andrew Wood alla voce.'],[1988.87,'novembre 1988','Contratto Polydor','PolyGram crea per la band l’etichetta Stardog.'],[1989.21,'marzo 1989','EP Shine','Primo disco ufficiale, su Stardog/Mercury.'],[1990.17,'marzo 1990','Apple è previsto','L’uscita dell’album era prevista per marzo 1990.'],[1990.21,'19 marzo 1990','Muore Andrew Wood','Overdose di eroina pochi giorni prima dell’uscita di Apple. Aveva 24 anni.'],[1990.58,'estate 1990','Esce Apple','Il disco esce quando la band non esiste più; le fonti indicano luglio o agosto.'],[1991.29,'aprile 1991','Temple of the Dog','Cornell, Cameron, Ament, Gossard, McCready e Vedder pubblicano l’album dedicato a Wood.']];
-fh('#h4','Dal contratto al disco postumo','Mother Love Bone, 1987–1991',[['#141414','evento'],['#b5381f','morte di Andrew Wood','x'],['#c08a2b','periodo senza cantante prima dell’uscita']]);
-function f4(){const X=y=>60+(y-1987)*185,AX=118;let o='';
- o+=el('rect',{x:X(1990.21),y:AX-14,width:X(1990.58)-X(1990.21),height:28,fill:'#c08a2b',opacity:.35,class:'growx',style:D(10)});
- o+=el('line',{x1:X(1987),y1:AX,x2:X(1991.5),y2:AX,stroke:'#141414','stroke-width':3,pathLength:1,class:'draw'});
- for(let y=1987;y<=1991;y++){o+=el('line',{x1:X(y),y1:AX-6,x2:X(y),y2:AX+6,stroke:'#141414'})+el('text',{x:X(y),y:208,'text-anchor':'middle',style:'font-size:13px;fill:#5d5a54'},y);
-  for(let m=1;m<12;m++)o+=el('line',{x1:X(y+m/12),y1:AX-2,x2:X(y+m/12),y2:AX+2,stroke:'#141414','stroke-opacity':.4})}
- const LY=[48,178,48,178,26,162,48];
- MLB.forEach((m,i)=>{const x=X(m[0]),hot=i===4,ly=LY[i],up=ly<AX,c=hot?'#b5381f':'#141414',an=i===3||i===6||i===4?'end':'middle',dx=i===3?-6:i===4?-8:i===6?8:0;
-  o+='<g data-i="'+i+'"'+TA(m[1]+' · '+m[2])+' style="cursor:pointer">'+el('line',{x1:x,y1:AX,x2:x,y2:up?ly+8:ly-30,stroke:c,'stroke-dasharray':'2 3'})+
-   '<g class="pop" style="'+D(i,110)+'">'+(hot?el('path',{d:'M'+(x-8)+' '+(AX-8)+' l16 16 m0 -16 l-16 16',stroke:c,'stroke-width':4}):el('circle',{cx:x,cy:AX,r:7,fill:i===5?'#c08a2b':'#fffdf8',stroke:'#141414','stroke-width':2}))+'</g>'+
-   el('text',{x:x+dx,y:ly-15,'text-anchor':an,style:'font-size:11px;fill:#5d5a54'},m[1])+el('text',{x:x+dx,y:ly,'text-anchor':an,style:'font-size:13px;font-weight:600;fill:'+c},m[2])+'</g>'});
- $('#f4').innerHTML=o}
-$('#f4').onclick=e=>{const g=e.target.closest('[data-i]');if(!g){$('#k4').classList.remove('on');return}const m=MLB[+g.dataset.i];card('#k4',m[2],m[1],m[3])};
-onView('#f4',f4);
-
-/* ===== 05 NIRVANA (scrolly) ===== */
-const CITY={Aberdeen:[46.9754,-123.8157],Olympia:[47.0379,-122.9007],Seattle:[47.6062,-122.3321]};
-const prj=([la,lo])=>[60+(lo+124.1)*230,40+(47.8-la)*340];
-const km=(a,b)=>{const r=Math.PI/180,d=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2;return Math.round(12742*Math.asin(Math.sqrt(d)))};
-let s5=0;
-function f5(){let o='';const sv=$('#f5');
- if(s5<2){fh('#h5','Da Aberdeen a Seattle','Stato di Washington, mappa schematica',[['#b5381f','la strada della band']]);
-  for(let la=47;la<=47.8;la+=.2){const y=prj([la,-124])[1];o+=el('line',{x1:40,x2:590,y1:y,y2:y,stroke:'#3a3835','stroke-dasharray':'1 5'})+el('text',{x:44,y:y-4,style:'fill:#6d6a64;font-size:10px'},la.toFixed(1)+'° N')}
-  for(let lo=-124;lo<=-122.2;lo+=.5){const x=prj([47,lo])[0];o+=el('line',{x1:x,x2:x,y1:30,y2:400,stroke:'#3a3835','stroke-dasharray':'1 5'})}
-  o+=el('text',{x:44,y:420,style:'fill:#9a968d;font-size:11px'},'← Oceano Pacifico');
-  o+=el('path',{d:'M560 70 l8 -22 l8 22 l-8 -6 z',fill:'#e9e6df'})+el('text',{x:568,y:86,'text-anchor':'middle',style:'fill:#e9e6df;font-size:11px'},'N');
-  const pk=340/111;o+=el('line',{x1:440,y1:410,x2:440+50*pk,y2:410,stroke:'#e9e6df','stroke-width':3})+el('text',{x:440+25*pk,y:428,'text-anchor':'middle',style:'fill:#e9e6df;font-size:11px'},'50 km');
-  const A=prj(CITY.Aberdeen),O=prj(CITY.Olympia),S=prj(CITY.Seattle);
-  if(s5===1){o+=el('path',{d:'M'+A+' L'+O+' L'+S,fill:'none',stroke:'#b5381f','stroke-width':4,'stroke-linecap':'round',pathLength:1,class:'draw'});
-   o+=el('text',{x:(A[0]+O[0])/2,y:(A[1]+O[1])/2+26,'text-anchor':'middle',style:'fill:#e9e6df;font-size:12px'},'~'+km(CITY.Aberdeen,CITY.Olympia)+' km');
-   o+=el('text',{x:(O[0]+S[0])/2+16,y:(O[1]+S[1])/2+14,style:'fill:#e9e6df;font-size:12px'},'~'+km(CITY.Olympia,CITY.Seattle)+' km')}
-  Object.entries(CITY).forEach(([n,c],i)=>{if(s5===0&&i>0)return;const [x,y]=prj(c),r=n==='Seattle';
-   o+='<g class="pop" style="'+D(i,300)+'">'+el('circle',{cx:x,cy:y,r:9,fill:'#141414',stroke:'#b5381f','stroke-width':3})+'</g>'+el('text',{x:r?x-14:x+14,y:y-14,'text-anchor':r?'end':'start',style:'fill:#e9e6df;font-size:14px;font-weight:600'},n+(r?' · Sub Pop':''))});
-  $('#cap5').textContent='Proiezione semplificata · distanze in linea d’aria calcolate dalle coordinate delle città.';
- }else if(s5===2){const n=Math.round(65000/606.17);fh('#h5','107 volte Bleach','Costo di registrazione, dollari dell’epoca',[['#b5381f','Bleach, 606,17 $'],['#e9e6df','Nevermind, 65.000 $']]);
-  for(let i=0;i<n;i++){const x=40+(i%15)*35,y=40+Math.floor(i/15)*42;o+='<g class="pop" style="'+D(i,12)+'"'+TA(i?'Nevermind: '+(i+1)+' × 606 $':'Bleach: 606,17 $')+'>'+el('rect',{x,y,width:29,height:34,fill:i===0?'#b5381f':'#e9e6df',opacity:i===0?1:.88})+'</g>'}
-  o+=el('path',{d:'M54 380 L54 92',stroke:'#b5381f','stroke-dasharray':'3 3'})+el('text',{x:40,y:400,style:'fill:#e9e6df;font-size:13px'},'↑ Bleach (1989): un solo quadratino. Nevermind (1991): '+n+'.');
-  $('#cap5').textContent='Fonti: Wikipedia, Bleach e Nevermind.';
- }else{fh('#h5','Dal n. 144 al n. 1','Nevermind nella Billboard 200, scala logaritmica',[['#b5381f','percorso (settimane intermedie non mostrate)','d']]);
-  const Y=p=>50+Math.log10(p)/Math.log10(200)*330;
-  [1,5,10,50,100,200].forEach(p=>o+=el('line',{x1:70,x2:570,y1:Y(p),y2:Y(p),stroke:'#3a3835','stroke-dasharray':'2 4'})+el('text',{x:62,y:Y(p)+4,'text-anchor':'end',style:'fill:#9a968d;font-size:11px'},'n. '+p));
-  o+=el('path',{d:'M150 '+Y(144)+' C 300 '+Y(144)+' 330 '+Y(1)+' 470 '+Y(1),fill:'none',stroke:'#b5381f','stroke-width':4,'stroke-dasharray':'8 7',class:'fade'});
-  o+='<g class="pop"'+TA('Ottobre 1991: Nevermind entra al n. 144')+'>'+el('circle',{cx:150,cy:Y(144),r:9,fill:'#141414',stroke:'#e9e6df','stroke-width':3})+'</g>'+el('text',{x:130,y:Y(144)-20,style:'fill:#e9e6df;font-size:12px'},'1991 · debutto al n. 144');
-  o+='<g class="pop" style="'+D(12,80)+'"'+TA('11 gennaio 1992: n. 1, al posto di Dangerous')+'>'+el('circle',{cx:470,cy:Y(1),r:13,fill:'#b5381f'})+'</g>'+el('text',{x:470,y:Y(1)-22,'text-anchor':'middle',style:'fill:#e9e6df;font-size:13px;font-weight:600'},'11 gennaio 1992 · n. 1')+el('text',{x:470,y:Y(1)+32,'text-anchor':'middle',style:'fill:#9a968d;font-size:12px'},'al posto di Dangerous');
-  $('#cap5').textContent='Fonte: Wikipedia, Nevermind.';
- }
- sv.innerHTML=o}
-
-/* ===== 06 PEARL JAM ===== */
-const PJA=[['Ten',1991,2,13,'13× Platino'],['Vs.',1993,1,7,'7× Platino'],['Vitalogy',1994,1,5,'5× Platino'],['No Code',1996,1,1,'Platino'],['Yield',1998,2,1,'Platino'],['Binaural',2000,2,.5,'Oro'],['Riot Act',2002,5,.5,'Oro']];
-let k6=0;
-function f6(){const X=i=>130+i*112;let o='';
- if(k6===0){fh('#h6','Sempre tra i primi cinque','Pearl Jam, miglior piazzamento nella Billboard 200 per album',[['#5b6b3a','album'],['#b5381f','Vs., record di vendite nei primi 5 giorni']]);
-  const Y=p=>40+(p-1)*58;
-  [1,2,3,4,5].forEach(p=>o+=tick(80,Y(p),880,Y(p))+el('text',{x:70,y:Y(p)+4,'text-anchor':'end',style:'font-size:12px;fill:#5d5a54'},'n. '+p));
-  o+=el('text',{x:16,y:20,style:'font-size:11px;fill:#5d5a54'},'posizione ↑');
-  PJA.forEach((a,i)=>{const c=i===1?'#b5381f':'#5b6b3a';o+='<g data-i="'+i+'"'+TA(a[0]+' ('+a[1]+'): n. '+a[2]+' · '+a[4])+' style="cursor:pointer">'+el('line',{x1:X(i),y1:300,x2:X(i),y2:Y(a[2]),stroke:c,'stroke-width':4,class:'grow',style:D(i,80)})+'<g class="pop" style="'+D(i+3,80)+'">'+el('circle',{cx:X(i),cy:Y(a[2]),r:17,fill:c})+el('text',{x:X(i),y:Y(a[2])+5,'text-anchor':'middle',style:'fill:#fffdf8;font-size:13px;font-weight:600'},a[2])+'</g></g>'+
-   el('text',{x:X(i),y:322,'text-anchor':'middle',style:'font-size:13.5px;font-weight:600'},a[0])+el('text',{x:X(i),y:339,'text-anchor':'middle',style:'font-size:11px;fill:#5d5a54'},a[1])+el('text',{x:X(i),y:354,'text-anchor':'middle',style:'font-size:11px;fill:#5d5a54'},a[4])})}
- else{fh('#h6','Ten e Vs. valgono quasi tre quarti del totale','Pearl Jam, certificazioni RIAA per album (1 disco = 1 platino, mezzo = oro)',[['#5b6b3a','platino'],['#a3ad86','oro']]);
-  const H=v=>v*19;
-  PJA.forEach((a,i)=>{const n=Math.ceil(a[3]);o+='<g data-i="'+i+'"'+TA(a[0]+': '+a[4])+' style="cursor:pointer">';
-   for(let d=0;d<n;d++){const half=a[3]-d<1;o+='<g class="pop" style="'+D(d+i,40)+'">'+el('ellipse',{cx:X(i),cy:300-d*19,rx:42,ry:8,fill:half?'#a3ad86':'#5b6b3a',stroke:'#141414','stroke-width':1})+'</g>'}
-   o+='</g>'+el('text',{x:X(i),y:290-H(n)-8,'text-anchor':'middle',style:'font-size:13px;font-weight:600'},a[4])+el('text',{x:X(i),y:330,'text-anchor':'middle',style:'font-size:13.5px;font-weight:600'},a[0])+el('text',{x:X(i),y:346,'text-anchor':'middle',style:'font-size:11px;fill:#5d5a54'},a[1])})}
- $('#f6').innerHTML=o}
-chips($('#c6'),['posizione in classifica','dischi di platino'],i=>{k6=i;f6()});
-$('#f6').onclick=e=>{const g=e.target.closest('[data-i]');if(!g){$('#k6').classList.remove('on');return}const a=PJA[+g.dataset.i];card('#k6',a[0],a[1]+' · Pearl Jam','Miglior piazzamento nella Billboard 200: n. '+a[2]+'. Certificazione RIAA: '+a[4]+'.'+(a[0]==='Vs.'?' Circa 950.000 copie nei primi cinque giorni, record dell’epoca.':''))};
-onView('#f6',f6);
-fh('#h6b','Cinque batteristi, uno da quasi trent’anni','Pearl Jam, chi suona la batteria e quando, dal 1990 a oggi');
-const DR=[['Dave Krusen',1990,1991.4],['Matt Chamberlain',1991.4,1991.6],['Dave Abbruzzese',1991.6,1994.5],['Jack Irons',1994.5,1998.2],['Matt Cameron',1998.2,2026.9]];
-function f6b(){const X=y=>180+(y-1990)*19.4;let o='';
- for(let y=1990;y<=2025;y+=5)o+=tick(X(y),4,X(y),116)+el('text',{x:X(y),y:134,'text-anchor':'middle',style:'fill:#5d5a54;font-size:12px'},y);
- DR.forEach(([n,a,b],i)=>{const c=i===4?'#5b6b3a':'#141414',y=8+i*22;
-  o+='<g'+TA(n+' · '+Math.floor(a)+'–'+(i===4?'oggi':Math.floor(b)))+'>'+el('rect',{x:0,y:y-3,width:900,height:22,fill:'transparent'})+el('text',{x:166,y:y+12,'text-anchor':'end',style:'font-size:12.5px;font-weight:600'},n)+
-   el('rect',{x:X(a),y,width:Math.max(X(b)-X(a),5),height:16,fill:c,class:'growx',style:D(i,160)})+(i===4?el('text',{x:X(b)-8,y:y+12,'text-anchor':'end',style:'font-size:11px;fill:#fffdf8'},'dal 1998'):'')+'</g>'});
- $('#f6b').innerHTML=o}
-onView('#f6b',f6b);
-
-/* ===== 07/08 BOLLE ===== */
-const AL=[
- ['NV','Bleach',1989.45,89,1,'Platino'],['NV','Nevermind',1991.73,1,13,'13× Platino'],['NV','In Utero',1993.72,1,6,'6× Platino'],['NV','MTV Unplugged in New York',1994.83,1,8,'8× Platino'],
- ['PJ','Ten',1991.65,2,13,'13× Platino'],['PJ','Vs.',1993.78,1,7,'7× Platino'],['PJ','Vitalogy',1994.89,1,5,'5× Platino'],['PJ','No Code',1996.65,1,1,'Platino'],['PJ','Yield',1998.09,2,1,'Platino'],['PJ','Binaural',2000.37,2,.5,'Oro'],['PJ','Riot Act',2002.87,5,.5,'Oro'],
- ['SG','Ultramega OK',1988.83,null,0,'nessuna'],['SG','Louder Than Love',1989.68,108,0,'nessuna'],['SG','Badmotorfinger',1991.77,39,2,'2× Platino'],['SG','Superunknown',1994.18,1,6,'6× Platino'],['SG','Down on the Upside',1996.39,2,1,'Platino'],
- ['AIC','Facelift',1990.66,42,3,'3× Platino (la fonte riporta anche 2×)'],['AIC','Dirt',1992.74,6,5,'5× Platino'],['AIC','Jar of Flies (EP)',1994.07,1,4,'4× Platino · primo EP al n. 1'],['AIC','Alice in Chains',1995.83,1,2,'2× Platino']];
-const BN={NV:['Nirvana','#b5381f'],PJ:['Pearl Jam','#5b6b3a'],SG:['Soundgarden','#2c4a8c'],AIC:['Alice in Chains','#e3d14a']};
-const BK=Object.keys(BN);
-function bub(id,cardId,ctrl,def,hid,title){const box=$(ctrl);
- fh(hid,title,'Ogni cerchio è un disco: anno di uscita, miglior piazzamento nella Billboard 200, area proporzionale ai dischi di platino');
- const draw=()=>{const show=[...box.children].filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>BK[+b.dataset.i]);
-  const X=y=>100+(y-1988)*50,Y=p=>p==null?405:58+Math.log10(p)/Math.log10(200)*318,R=v=>5+Math.sqrt(v)*6.6;let o='';
-  [[1,'n. 1'],[5,'n. 5'],[10,'n. 10'],[50,'n. 50'],[100,'n. 100']].forEach(([p,t])=>o+=tick(80,Y(p),880,Y(p))+el('text',{x:72,y:Y(p)+4,'text-anchor':'end',style:'font-size:12px;opacity:.7'},t));
-  o+=el('text',{x:72,y:409,'text-anchor':'end',style:'font-size:12px;opacity:.7'},'fuori');
-  for(let y=1988;y<=2003;y++)o+=tick(X(y),420,X(y),426)+(y%2===0?el('text',{x:X(y),y:444,'text-anchor':'middle',style:'font-size:12px;opacity:.7'},y):'');
-  const pts=AL.map((a,i)=>({a,i,x:X(a[2]),y:Y(a[3]),y0:Y(a[3]),r:R(a[4])})).filter(p=>show.includes(p.a[0])).sort((p,q)=>q.r-p.r);
-  const placed=[];pts.forEach(p=>{let k=0,dy=0;const hit=()=>placed.some(q=>Math.hypot(q.x-p.x,q.y-(p.y0+dy))<q.r+p.r+2);
-   while(hit()&&k<40){k++;dy=(k%2?1:-1)*Math.ceil(k/2)*4}p.y=Math.max(20,p.y0+dy);placed.push(p)});
-  placed.slice().reverse().forEach((p,j)=>{const a=p.a;if(Math.abs(p.y-p.y0)>2)o+=el('line',{x1:p.x,y1:p.y0,x2:p.x,y2:p.y,stroke:'currentColor','stroke-opacity':.35});});
-  placed.forEach((p,j)=>{const a=p.a;o+='<g class="pop" style="'+D(j,40)+'"><circle cx="'+p.x+'" cy="'+p.y+'" r="'+p.r+'" fill="'+(a[4]?BN[a[0]][1]:'none')+'" fill-opacity=".82" stroke="currentColor" stroke-width="1.4" data-i="'+p.i+'"'+TA(a[1]+' · '+BN[a[0]][0]+' · '+Math.floor(a[2])+' · '+(a[3]?'n. '+a[3]:'fuori classifica')+' · '+a[5])+' style="cursor:pointer"/></g>'});
-  const boxes=[];const ov=(r,q)=>Math.max(0,Math.min(r[2],q[2])-Math.max(r[0],q[0]))*Math.max(0,Math.min(r[3],q[3])-Math.max(r[1],q[1]));
-  const cov=(r,c)=>{const nx=Math.max(r[0],Math.min(c.x,r[2])),ny=Math.max(r[1],Math.min(c.y,r[3]));const d=c.r+2-Math.hypot(nx-c.x,ny-c.y);return d>0?d*d*4:0};
-  placed.filter(p=>p.a[4]>=6||p.a[1].startsWith('Jar')).sort((p,q)=>q.r-p.r).forEach(p=>{const t=p.a[1],w=t.length*7.3+4,h=14;
-   const C=[['start',p.x+p.r+5,p.y+4],['end',p.x-p.r-5,p.y+4],['middle',p.x,p.y-p.r-6],['middle',p.x,p.y+p.r+15],['start',p.x+p.r*.7+3,p.y-p.r*.7-3],['end',p.x-p.r*.7-3,p.y-p.r*.7-3],['start',p.x+p.r*.7+3,p.y+p.r*.7+12]];
-   let best=null,bs=1e9;C.forEach(([an,x,y],k)=>{const x0=an==='start'?x:an==='end'?x-w:x-w/2,r=[x0,y-11,x0+w,y-11+h];
-    let sc=k*0.5;if(r[0]<80||r[2]>895||r[1]<2)sc+=1e5;placed.forEach(c=>{if(c!==p)sc+=cov(r,c)});boxes.forEach(q=>sc+=ov(r,q)*10);
-    if(sc<bs){bs=sc;best=[an,x,y,r]}});
-   boxes.push(best[3]);o+=el('text',{x:best[1],y:best[2],'text-anchor':best[0],style:'font-size:12px;font-weight:600;paint-order:stroke;stroke:var(--lab);stroke-width:4px;pointer-events:none'},esc(t))});
-  const lx=760,ly=300;o+=el('text',{x:lx,y:ly-58,style:'font-size:11px;opacity:.7'},'dischi di platino');
-  [[1,'1'],[5,'5'],[13,'13']].forEach(([v,t],k)=>{const r=R(v),cx=lx+20+k*44;o+=el('circle',{cx,cy:ly-r+18,r,fill:'none',stroke:'currentColor','stroke-opacity':.6})+el('text',{x:cx,y:ly+34,'text-anchor':'middle',style:'font-size:11px;opacity:.7'},t)});
-  $(id).innerHTML=o};
- chips(box,BK.map(k=>BN[k][0]),draw,true,BK.map(k=>BN[k][1]));
- setChips(box,i=>def.includes(BK[i]));
- $(id).onclick=e=>{const i=e.target.dataset.i;if(i===undefined){$(cardId).classList.remove('on');return}
-  const a=AL[i];card(cardId,a[1],BN[a[0]][0]+' · '+Math.floor(a[2]),'Miglior piazzamento nella Billboard 200: '+(a[3]?'n. '+a[3]:'fuori classifica')+'. Certificazione RIAA: '+a[5]+'.')};
- onView(id,draw)}
-bub('#f7','#k7','#c7',['SG','NV','PJ'],'#h7','Superunknown raggiunge Nevermind e Ten in cima');
-bub('#f8','#k8','#c8',['SG','AIC'],'#h8','Jar of Flies: un EP al numero 1');
-
-/* ===== 09 SCENA (scrolly) ===== */
-const PL=[['Central Saloon',47.6005,-122.3343,'Pioneer Square · dal 1892','Ci suonano Nirvana e Soundgarden; il primo concerto dei Nirvana a Seattle porta la band a Sub Pop.'],
- ['Moore Theatre',47.6119,-122.3411,'1932 2nd Ave · dal 1907','Fopp dei Soundgarden (1988), Live Facelift degli Alice in Chains (1990), il video di Even Flow dei Pearl Jam (1992), Live at the Moore dei Mad Season (1995).'],
- ['Crocodile Cafe',47.6135,-122.3456,'Belltown · dal 30 aprile 1991','Mudhoney, Nirvana, Pearl Jam, Alice in Chains, Soundgarden e Mad Season sul suo palco.'],
- ['Reciprocal Recording',47.6600,-122.3650,'Ballard · 1986–1991 (posizione indicativa)','Lo studio di Jack Endino e Chris Hanzsek: demo di Soundgarden e Nirvana, e Bleach.']];
-const RM=[['gen',18.7,147],['feb',15.9,96],['mar',17.1,106],['apr',15,81],['mag',11.3,48],['giu',9.2,37],['lug',4.7,15],['ago',4.9,25],['set',8.3,41],['ott',14.3,99],['nov',18.4,160],['dic',18.4,145]];
-let s9=0;
-function f9(){let o='';const sv=$('#f9');
- if(s9<4){fh('#h9','I luoghi della scena','Centro di Seattle e Ballard, mappa schematica',[['#b5381f','luogo del passo corrente'],['#e9e6df','luoghi già visti']]);
-  const X=lo=>40+(lo+122.378)*10000,Y=la=>30+(47.668-la)*5600;
-  o+=el('path',{d:'M0 440 L0 230 L'+X(-122.364)+' '+Y(47.624)+' L'+X(-122.352)+' '+Y(47.614)+' L'+X(-122.342)+' '+Y(47.605)+' L'+X(-122.337)+' '+Y(47.596)+' L'+X(-122.337)+' 440 Z',fill:'url(#ht3)',opacity:.3});
-  for(let i=0;i<12;i++)o+=el('line',{x1:40+i*48,x2:40+i*48,y1:20,y2:420,stroke:'#2e2c29'});
-  for(let i=0;i<9;i++)o+=el('line',{x1:20,x2:590,y1:30+i*48,y2:30+i*48,stroke:'#2e2c29'});
-  o+=el('text',{x:24,y:415,style:'fill:#9a968d;font-size:11px'},'Elliott Bay (schematica)')+el('path',{d:'M560 60 l8 -22 l8 22 l-8 -6 z',fill:'#e9e6df'})+el('text',{x:568,y:76,'text-anchor':'middle',style:'fill:#e9e6df;font-size:11px'},'N');
-  const LB=[[-16,5,'end'],[18,18,'start'],[-18,-10,'end'],[18,5,'start']];
-  PL.forEach((p,i)=>{if(i>s9)return;const x=X(p[2]),y=Y(p[1]),cur=i===s9,[dx,dy,an]=LB[i];
-   o+='<g data-i="'+i+'"'+TA(p[0]+' · '+p[3])+' style="cursor:pointer">'+(cur?el('circle',{cx:x,cy:y,r:22,fill:'none',stroke:'#b5381f','stroke-opacity':.5,class:'pulse'}):'')+'<g class="pop">'+el('circle',{cx:x,cy:y,r:cur?12:8,fill:cur?'#b5381f':'#e9e6df',stroke:'#141414','stroke-width':2})+'</g>'+
-    el('text',{x:x+dx,y:y+dy,'text-anchor':an,style:'fill:#e9e6df;font-size:13px;font-weight:'+(cur?600:400)},p[0])+'</g>'});
-  $('#cap9').textContent='Reciprocal in posizione indicativa · fonti: pagine Wikipedia dei locali.';
- }else{fh('#h9','Piove 156 giorni l’anno','Seattle-Tacoma, giorni con pioggia misurabile per mese (media 1991–2020)',[['#b5381f','più di 15 giorni'],['#e9e6df','15 o meno']]);
-  const H=v=>v/20*300,B=380;
-  [5,10,15,20].forEach(v=>o+=el('line',{x1:40,x2:590,y1:B-H(v),y2:B-H(v),stroke:'#3a3835','stroke-dasharray':'2 4'})+el('text',{x:34,y:B-H(v)+4,'text-anchor':'end',style:'fill:#9a968d;font-size:11px'},v));
-  RM.forEach((m,i)=>{const x=46+i*45,h=H(m[1]);o+='<g data-i="'+i+'"'+TA(m[0]+': '+String(m[1]).replace('.',',')+' giorni, '+m[2]+' mm')+' style="cursor:pointer">'+el('rect',{x,y:B-h,width:33,height:h,fill:m[1]>15?'#b5381f':'#e9e6df',opacity:.92,class:'grow',style:D(i,50)})+'</g>';
-   o+=el('text',{x:x+16.5,y:B-h-7,'text-anchor':'middle',style:'fill:#e9e6df;font-size:11px'},String(m[1]).replace('.',','))+el('text',{x:x+16.5,y:B+20,'text-anchor':'middle',style:'fill:#9a968d;font-size:12px'},m[0])});
-  o+=el('line',{x1:40,x2:590,y1:B,y2:B,stroke:'#9a968d'});
-  $('#cap9').textContent='Giorni con almeno 0,25 mm di pioggia · fonte: Wikipedia, Climate of Seattle (normali NOAA).';
- }
- sv.innerHTML=o}
-$('#f9').onclick=e=>{const g=e.target.closest('[data-i]');if(!g){$('#k9').classList.remove('on');return}const i=+g.dataset.i;
- if(s9<4){const p=PL[i];card('#k9',p[0],p[3],p[4])}else{const m=RM[i];card('#k9','Pioggia a '+m[0],'Seattle-Tacoma, 1991–2020',String(m[1]).replace('.',',')+' giorni di pioggia in media, per circa '+m[2]+' mm.')}};
-
-/* ===== 10 PERDITE (scrolly) ===== */
-const HER={1994:89,1995:131,1996:135,1997:111,1998:143,1999:117,2000:101,2001:61,2014:156,2015:132,2017:151,2020:166};
-const CAUSE={od:['overdose','#b5381f'],su:['suicidio','#141414'],nd:['causa non resa pubblica','#8a867c']};
-const DEATHS=[
- ['Andrew Wood','Mother Love Bone',1990.21,'19 marzo 1990, Seattle','od','Overdose di eroina; morto dopo giorni in coma all’Harborview Medical Center. Aveva 24 anni.',1],
- ['Kurt Cobain','Nirvana',1994.26,'5 aprile 1994, Seattle (data stimata dal medico legale)','su','Suicidio.',1],
- ['John Baker Saunders','Mad Season',1999.04,'15 gennaio 1999, Seattle','od','Overdose di eroina dopo una ricaduta.',1],
- ['Layne Staley','Alice in Chains, Mad Season',2002.26,'5 aprile 2002, Seattle','od','Overdose di eroina e cocaina, classificata come accidentale. Fu trovato due settimane dopo.',2],
- ['Mike Starr','Alice in Chains',2011.18,'8 marzo 2011, Salt Lake City','od','Overdose sospetta, secondo i resoconti da farmaci da prescrizione; nessuna causa ufficiale pubblicata.',2],
- ['Chris Cornell','Soundgarden, Temple of the Dog',2017.38,'18 maggio 2017, Detroit','su','Suicidio, secondo il medico legale della contea di Wayne.',3],
- ['Mark Lanegan','Mad Season (1997–1999)',2022.14,'22 febbraio 2022, Killarney (Irlanda)','nd','Causa non resa pubblica.',3]];
-let s10=0,cf='all';
-const HY=Object.keys(HER).map(Number);
-const lerp=y=>{if(y<HY[0])return null;if(y>=HY[HY.length-1])return HER[HY[HY.length-1]];
- const k=Math.floor(y);let a=HY.filter(v=>v<=k).pop(),b=HY.find(v=>v>k);if(HER[k]!=null&&HER[k+1]!=null)b=k+1;return HER[a]+(HER[b]-HER[a])*((y-a)/(b-a))};
-fh('#h10','Sette morti, una contea in crisi','Decessi legati all’eroina nella contea di King e morti dei musicisti dell’albero',[['#141414','decessi l’anno'],['#9a968d','anni senza dati','d'],['#b5381f','overdose','x'],['#141414','suicidio','x'],['#8a867c','causa non pubblica','x']]);
-function f10(){const X=y=>50+(y-1989)*15.6,BY=372,Y=n=>BY-n/180*250;let o='';
- o+=el('line',{x1:40,y1:BY,x2:590,y2:BY,stroke:'#141414'});
- [50,100,150].forEach(n=>o+=el('line',{x1:40,x2:590,y1:Y(n),y2:Y(n),stroke:'#cfc9bd','stroke-dasharray':'2 4'})+el('text',{x:34,y:Y(n)+4,'text-anchor':'end',style:'fill:#5d5a54;font-size:11px'},n));
- for(let y=1990;y<=2022;y++)o+=el('line',{x1:X(y),y1:BY,x2:X(y),y2:BY+(y%10?3:7),stroke:'#141414'});
- [1990,2000,2010,2020].forEach(y=>o+=el('text',{x:X(y),y:BY+22,'text-anchor':'middle',style:'fill:#5d5a54;font-size:12px'},y));
- o+=el('rect',{x:40,y:BY-262,width:X(1994)-40,height:262,fill:'url(#ht1)',opacity:.18})+el('text',{x:(40+X(1994))/2+4,y:BY-150,'text-anchor':'middle',style:'fill:#5d5a54;font-size:10.5px'},'serie dal 1994');
- let solid='';
- for(let i=1;i<HY.length;i++){const a=HY[i-1],b=HY[i],gap=b-a>1;
-  if(gap){o+=el('line',{x1:X(a+.5),y1:Y(HER[a]),x2:X(b+.5),y2:Y(HER[b]),stroke:'#9a968d','stroke-width':1.5,'stroke-dasharray':'3 5'});if(b-a>5)o+=el('text',{x:X((a+b)/2+.5),y:Y((HER[a]+HER[b])/2)+20,'text-anchor':'middle',style:'fill:#5d5a54;font-size:10px'},'anni senza dati')}
-  else solid+=(solid?' ':'')+'M'+X(a+.5)+' '+Y(HER[a])+' L'+X(b+.5)+' '+Y(HER[b])}
- o+=el('path',{d:solid,fill:'none',stroke:'#141414','stroke-width':3,'stroke-linejoin':'round'});
- HY.forEach(y=>o+='<g'+TA(y+': '+HER[y]+' decessi legati all’eroina')+'>'+el('circle',{cx:X(y+.5),cy:Y(HER[y]),r:6,fill:'transparent'})+el('circle',{cx:X(y+.5),cy:Y(HER[y]),r:3,fill:'#141414'})+'</g>');
- o+=el('text',{x:X(1998.5),y:Y(143)-10,'text-anchor':'middle',style:'font-size:11px;font-weight:600'},'143')+el('text',{x:X(2020.5),y:Y(166)+20,'text-anchor':'middle',style:'font-size:11px;font-weight:600'},'166');
- DEATHS.forEach((d,i)=>{if(d[6]>s10)return;const dim=cf!=='all'&&d[4]!==cf,x=X(d[2]),v=lerp(d[2]),y=v==null?BY-6:Y(v),c=CAUSE[d[4]][1];
-  const ly=[34,58,82][i%3],anc=i===0?'start':i===6?'end':'middle';
-  o+='<g opacity="'+(dim?.15:1)+'" data-d="'+i+'"'+TA(d[0]+' · '+d[3]+' · '+CAUSE[d[4]][0])+' style="cursor:pointer">'+el('line',{x1:x,y1:ly+5,x2:x,y2:y-9,stroke:c,'stroke-dasharray':'2 3'})+el('rect',{x:x-12,y:y-12,width:24,height:24,fill:'transparent'})+
-   '<g class="pop" style="'+D(i,120)+'">'+el('path',{d:'M'+(x-7)+' '+(y-7)+'l14 14m0 -14l-14 14',stroke:c,'stroke-width':3.5})+'</g>'+
-   el('text',{x:x+(anc==='start'?-6:anc==='end'?6:0),y:ly,'text-anchor':anc,style:'font-size:12px;font-weight:600;fill:'+c+';paint-order:stroke;stroke:#fffdf8;stroke-width:4px'},d[0])+'</g>'});
- $('#f10').innerHTML=o}
-$('#f10').onclick=e=>{const g=e.target.closest('[data-d]');if(!g){$('#k10').classList.remove('on');return}const d=DEATHS[+g.dataset.d];card('#k10',d[0],d[1]+' · '+d[3],d[5])};
-chips($('#c10'),['tutte','overdose','suicidio','non dichiarata'],i=>{cf=['all','od','su','nd'][i];f10()});
-
-/* ===== 11 CONFRONTO ===== */
-const MET=[['Dischi nel sito','album, EP e live'],['Numeri 1','nella Billboard 200'],['Milioni certificati','unità RIAA, circa']];
-const V11=[[4,3,28],[7,3,28],[5,1,9],[4,2,14]];
-fh('#h11','Quattro band, tre misure','Confronto sui dischi presenti in questo sito');
-function f11(){const on=[...$('#c11').children].map(b=>b.getAttribute('aria-pressed')==='true');let o='';
- MET.forEach(([m,sub],j)=>{const x0=20+j*300,W=230,mx=Math.max(...V11.map(v=>v[j]));
-  o+=el('text',{x:x0,y:34,style:'font:400 26px Bebas Neue,sans-serif;letter-spacing:.03em'},m)+el('text',{x:x0,y:54,style:'font-size:11px;opacity:.65'},sub);
-  o+=el('line',{x1:x0,x2:x0,y1:70,y2:350,stroke:'currentColor','stroke-opacity':.5});
-  let r=0;BK.forEach((k,i)=>{if(!on[i])return;const y=78+r*68,w=V11[i][j]/mx*W;r++;
-   o+='<g'+TA(BN[k][0]+' · '+m+': '+V11[i][j])+'>'+el('rect',{x:x0,y,width:w,height:30,fill:BN[k][1],class:'growx',style:D(i+j*2,70)})+'</g>'+
-    el('text',{x:x0+w+8,y:y+22,style:'font:400 26px Archivo Black,sans-serif'},V11[i][j])+el('text',{x:x0,y:y+48,style:'font-size:12px;opacity:.75'},BN[k][0])})});
- $('#f11').innerHTML=o}
-chips($('#c11'),BK.map(k=>BN[k][0]),()=>f11(),true,BK.map(k=>BN[k][1]));
-onView('#f11',f11);
-
-
-/* ===== 09b IL 1991 ===== */
-const BC={TD:['Temple of the Dog','#c08a2b'],MH:['Mudhoney','#8e5aa0'],PJ:['Pearl Jam','#7d8f52'],NV:['Nirvana','#b5381f'],SG:['Soundgarden','#4a6fb8'],AIC:['Alice in Chains','#e3d14a'],MLB:['Mother Love Bone','#a09a8e'],EV:['La scena','#e9e6df']};
-const E12=[['1991-04-16','TD','Temple of the Dog','album','Esce per A&M. Prodotto da Rick Parashar con la band, registrato ai London Bridge di Seattle. Arriva al n. 5 della Billboard 200 solo nel 1992, quando il mondo scopre i Pearl Jam.'],
- ['1991-04-30','EV','Apre il Crocodile Cafe','locale','Al 2200 di 2nd Avenue, a Belltown. Diventa uno dei palchi di casa della scena.'],
- ['1991-07-26','MH','Every Good Boy|Deserves Fudge','album','Esce per Sub Pop. Prodotto da Conrad Uno, registrato agli Egg Studios.'],
- ['1991-08-27','PJ','Ten','album','Esce per Epic. Prodotto da Rick Parashar con la band, ai London Bridge. Arriva al n. 2 della Billboard 200: 13 volte platino.'],
- ['1991-09-24','NV','Nevermind','album','Esce per DGC. Prodotto da Butch Vig, registrato ai Sound City di Van Nuys. Entra in classifica al n. 144.'],
- ['1991-10-08','SG','Badmotorfinger','album','Esce per A&M. Prodotto da Terry Date con la band. Arriva al n. 39 il 29 febbraio 1992.'],
- ['1992-01-11','NV','Nevermind è n. 1','classifica','Nevermind scalza Dangerous di Michael Jackson dal primo posto della Billboard 200.']];
-fh('#h12','Dieci mesi, cinque dischi','Uscite delle band di Seattle da aprile 1991 a gennaio 1992 · ogni quadrato è un giorno',[['#c08a2b','Temple of the Dog'],['#8e5aa0','Mudhoney'],['#7d8f52','Pearl Jam'],['#b5381f','Nirvana'],['#4a6fb8','Soundgarden'],['#e9e6df','la scena']]);
-function f12(){const t0=Date.UTC(1991,2,31),N=Math.round((Date.UTC(1992,0,31)-t0)/864e5)+1,S=17,L=46,T=78;let o='';
- const MESI=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];const ev={};E12.forEach((e,i)=>ev[e[0]]=i);
- ['lun','','mer','','ven','','dom'].forEach((d,i)=>d&&(o+=el('text',{x:L-8,y:T+i*S+12,'text-anchor':'end',style:'font-size:10px;opacity:.55'},d)));
- const pos=[];
- for(let k=0;k<N;k++){const d=new Date(t0+k*864e5),wd=(d.getUTCDay()+6)%7,w=Math.floor((k+0)/7),x=L+w*S,y=T+wd*S,iso=d.toISOString().slice(0,10),i=ev[iso];
-  if(d.getUTCDate()===1){o+=el('text',{x:x+2,y:T-10,style:'font-size:11px;opacity:.75;font-weight:600'},MESI[d.getUTCMonth()]+(d.getUTCMonth()===0?' 1992':d.getUTCMonth()===3?' 1991':''));o+=el('line',{x1:x-1.5,y1:T-22,x2:x-1.5,y2:T+7*S,stroke:'currentColor','stroke-opacity':.3})}
-  const lab=d.getUTCDate()+' '+MESI[d.getUTCMonth()]+' '+d.getUTCFullYear();
-  if(i==null)o+=el('rect',{x,y,width:S-3,height:S-3,fill:'currentColor','fill-opacity':.09,class:'fade',style:D(w,12)+';'},'')
-  else{const e=E12[i],c=BC[e[1]][1];pos.push([x+(S-3)/2,y,i]);
-   o+='<g data-i="'+i+'"'+TA(lab+' · '+e[2].replace('|',' '))+' style="cursor:pointer">'+el('rect',{x:x-3,y:y-3,width:S+3,height:S+3,fill:'none',stroke:c,'stroke-width':1.5,class:'pulse'})+el('rect',{x,y,width:S-3,height:S-3,fill:c,class:'pop',style:D(i,70)})+'</g>'}}
- pos.forEach(([x,y,i],j)=>{const e=E12[i],c=BC[e[1]][1],up=j%2===0,ly=up?24:T+7*S+38+(j===6?0:0),an=x>760?'end':'start',tx=an==='end'?x+6:x-6;
-  o+=el('line',{x1:x,y1:up?T-26:T+7*S,x2:x,y2:up?T-30-(0):ly-26,stroke:c,'stroke-width':1.3});
-  if(up)o+=el('line',{x1:x,y1:y,x2:x,y2:T-26,stroke:c,'stroke-width':1.3,'stroke-dasharray':'2 2'});else o+=el('line',{x1:x,y1:y+S-3,x2:x,y2:T+7*S,stroke:c,'stroke-width':1.3,'stroke-dasharray':'2 2'});
-  const dd=e[0].split('-');o+='<g data-i="'+i+'" style="cursor:pointer">'+el('text',{x:tx,y:up?ly-10:ly-8,'text-anchor':an,style:'font-size:10.5px;opacity:.7'},(+dd[2])+'/'+(+dd[1])+'/'+dd[0])+e[2].split('|').map((t,q)=>el('text',{x:tx,y:(up?ly+5:ly+7)+q*15,'text-anchor':an,style:'font-size:12.5px;font-weight:600;fill:'+(e[1]==='EV'?'currentColor':c)},esc(t))).join('')+'</g>'});
- $('#f12').innerHTML=o}
-$('#f12').onclick=e=>{const g=e.target.closest('[data-i]');if(!g){$('#k12').classList.remove('on');return}const v=E12[+g.dataset.i],d=v[0].split('-');card('#k12',v[2].replace('|',' '),BC[v[1]][0]+' · '+(+d[2])+'/'+(+d[1])+'/'+d[0]+' · '+v[3],v[4])};
-onView('#f12',f12);
-
-/* ===== 09c PRODUTTORI E STUDI ===== */
-const SEA=['London Bridge','Reciprocal','Bad Animals','Studio Litho','Egg','Studio X','Potatohead','The Ranch','Jupiter','Gravelvoice','Private Radio','Space'];
-const PS=[['MH','Superfuzz Bigmuff',1988,['Jack Endino'],['Reciprocal']],['SG','Ultramega OK',1988,['Drew Canulette'],['Dogfish Mobile']],['MLB','Shine (EP)',1989,['Mark Dearnley'],['London Bridge']],['NV','Bleach',1989,['Jack Endino'],['Reciprocal']],['SG','Louder Than Love',1989,['Terry Date'],['London Bridge']],['MH','Mudhoney',1989,['Jack Endino'],['Reciprocal']],
- ['MLB','Apple',1990,['Terry Date','Mark Dearnley','Bruce Calder'],['The Plant','London Bridge']],['AIC','Facelift',1990,['Dave Jerden'],['London Bridge','Capitol']],['TD','Temple of the Dog',1991,['Rick Parashar'],['London Bridge']],['MH','Every Good Boy Deserves Fudge',1991,['Conrad Uno'],['Egg']],['PJ','Ten',1991,['Rick Parashar'],['London Bridge']],['NV','Nevermind',1991,['Butch Vig'],['Sound City','Smart']],['SG','Badmotorfinger',1991,['Terry Date'],['Studio D','Bear Creek','A&M Studios']],
- ['AIC','Dirt',1992,['Dave Jerden'],['Eldorado','London Bridge','One on One']],['MH','Piece of Cake',1992,['Conrad Uno'],['Egg']],['NV','In Utero',1993,['Steve Albini'],['Pachyderm','Bad Animals']],['PJ','Vs.',1993,["Brendan O'Brien"],['The Site','Potatohead']],['AIC','Jar of Flies (EP)',1994,[],['London Bridge']],['SG','Superunknown',1994,['Michael Beinhorn'],['Bad Animals']],['NV','MTV Unplugged in New York',1994,['Scott Litt','Alex Coletti'],['Sony Music Studios']],['PJ','Vitalogy',1994,["Brendan O'Brien"],['Bad Animals','Southern Tracks','Doppler','Kingsway']],
- ['MH','My Brother the Cow',1995,['Jack Endino'],['The Ranch']],['AIC','Alice in Chains',1995,['Toby Wright'],['Bad Animals']],['SG','Down on the Upside',1996,['Adam Kasper'],['Studio Litho','Bad Animals']],['PJ','No Code',1996,["Brendan O'Brien"],['CRC','Kingsway','Studio Litho']],['PJ','Yield',1998,["Brendan O'Brien"],['Studio Litho','Studio X','Doppler','Southern Tracks','casa di Jack Irons']],['MH','Tomorrow Hit Today',1998,['Jim Dickinson'],['Studio Litho','Ardent']],['PJ','Binaural',2000,['Tchad Blake'],['Studio Litho']],
- ['MH','Since We’ve Become Translucent',2002,['Johnny Sangster','Martin Feveyear','Scott Colburn','Jack Endino'],['Jupiter','Egg','Gravelvoice','Private Radio']],['PJ','Riot Act',2002,['Adam Kasper'],['Studio X','Space']]];
-let k13=0,sel13=null;
-function f13(){const key=k13?4:3,cnt={};PS.forEach(a=>a[key].forEach(n=>cnt[n]=(cnt[n]||0)+1));
- const rows=Object.keys(cnt).filter(n=>cnt[n]>1).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b));rows.push(k13?'altri studi (un disco)':'altri produttori (un disco)');if(!k13)rows.push('solo la band');
- const RI=n=>{const i=rows.indexOf(n);return i<0?rows.length-(k13?1:2):i};
- const L=190,CW=23.5,T=120,RH=k13?26:30,X=j=>L+j*CW+CW/2,Y=r=>T+r*RH;let o='';
- const sea=PS.filter(a=>a[4].some(s=>SEA.includes(s))).length;
- if(k13)fh('#h13','Otto dischi ai London Bridge','In quali studi sono stati registrati i dischi del sito · '+sea+' su '+PS.length+' almeno in parte a Seattle (SEA)');
- else fh('#h13','Jack Endino, cinque volte','Chi ha prodotto i dischi del sito, oltre alle band · tocca una riga o un disco');
- rows.forEach((n,r)=>{const on=sel13===n,y=Y(r),loc=k13&&SEA.includes(n);
-  o+=el('rect',{x:0,y:y-RH/2,width:900,height:RH,fill:'currentColor','fill-opacity':r%2?0:.04});
-  o+='<g data-r="'+esc(n)+'" style="cursor:pointer">'+el('rect',{x:0,y:y-RH/2,width:L-6,height:RH,fill:'transparent'})+el('text',{x:L-10,y:y+4,'text-anchor':'end',style:'font-size:12px;font-weight:'+(on?700:500)+';'+(on?'text-decoration:underline':'')},esc(n)+(cnt[n]?'  '+cnt[n]:''))+(loc?el('text',{x:8,y:y+4,style:'font-size:9.5px;opacity:.6;letter-spacing:.06em'},'SEA'):'')+'</g>'});
- let yr=0;PS.forEach((a,j)=>{const x=X(j);if(a[2]!==yr){yr=a[2];o+=el('line',{x1:x-CW/2,y1:T-RH/2,x2:x-CW/2,y2:Y(rows.length-1)+RH/2,stroke:'currentColor','stroke-opacity':.18});o+=el('text',{x:x-CW/2+2,y:Y(rows.length-1)+RH/2+16,style:'font-size:10.5px;opacity:.6'},"'"+String(yr).slice(2))}
-  o+='<g data-j="'+j+'" style="cursor:pointer">'+el('text',{x:x+3,y:T-RH/2-6,transform:'rotate(-55 '+(x+3)+' '+(T-RH/2-6)+')',style:'font-size:10.5px;opacity:.8'},esc(a[1].length>20?a[1].slice(0,19)+'…':a[1]))+'</g>';
-  const list=a[key].length?a[key]:['solo la band'],c=BC[a[0]][1];const rs=[...new Set(list.map(RI))];
-  if(rs.length>1)o+=el('line',{x1:x,y1:Y(Math.min(...rs)),x2:x,y2:Y(Math.max(...rs)),stroke:c,'stroke-width':2,'stroke-opacity':.45});
-  rs.forEach(r=>{const hit=!sel13||rows[r]===sel13,names=list.filter(n=>RI(n)===r);
-   o+='<g data-j="'+j+'"'+TA(a[1]+' ('+a[2]+') · '+names.join(', '))+' style="cursor:pointer"><g class="pop" style="'+D(j,25)+'">'+el('circle',{cx:x,cy:Y(r),r:names.length>1?8.5:7,fill:c,'fill-opacity':hit?1:.15,stroke:hit?'currentColor':'none','stroke-width':1})+(names.length>1?el('text',{x:x,y:Y(r)+3.5,'text-anchor':'middle',style:'font-size:9px;font-weight:700;fill:#141414'},names.length):'')+'</g></g>'})});
- const sv=$('#f13');sv.setAttribute('viewBox','0 0 900 '+(Y(rows.length-1)+RH/2+28));sv.parentNode.style.height=(Y(rows.length-1)+RH/2+28)*0.98+'px';sv.innerHTML=o}
-chips($('#c13'),['produttori','studi di registrazione'],i=>{k13=i;sel13=null;$('#k13').classList.remove('on');f13()});
-$('#f13').onclick=e=>{const r=e.target.closest('[data-r]'),g=e.target.closest('[data-j]');
- if(r){sel13=sel13===r.dataset.r?null:r.dataset.r;f13();return}
- if(!g){$('#k13').classList.remove('on');if(sel13){sel13=null;f13()}return}
- const a=PS[+g.dataset.j];card('#k13',a[1],BC[a[0]][0]+' · '+a[2],'Produzione: '+(a[3].length?a[3].join(', ')+(a[0]==='AIC'&&a[1]==='Jar of Flies (EP)'?'':' con la band'):'la band stessa')+'. Studi: '+a[4].join(', ')+'.')};
-onView('#f13',f13);
-
-/* ===== 11b LOLLAPALOOZA ===== */
-const LOL={1991:['Jane’s Addiction','Siouxsie and the Banshees','Living Colour','Nine Inch Nails','Ice-T & Body Count','Butthole Surfers','Rollins Band','Violent Femmes','Fishbone'],
- 1992:['Red Hot Chili Peppers','Ministry','Ice Cube','Soundgarden','The Jesus and Mary Chain','Pearl Jam','Lush'],
- 1993:['Alice in Chains','Primus','Dinosaur Jr.','Fishbone','Arrested Development','Front 242','Babes in Toyland','Tool','Rage Against the Machine'],
- 1994:['Smashing Pumpkins','Beastie Boys','George Clinton & the P-Funk All Stars','The Breeders','A Tribe Called Quest','Nick Cave and the Bad Seeds','L7','Boredoms','Green Day'],
- 1995:['Sonic Youth','Hole','Cypress Hill','Pavement','Sinéad O’Connor','Elastica','Superchunk','Moby','Beck','The Jesus Lizard','The Mighty Mighty Bosstones'],
- 1996:['Metallica','Soundgarden','Ramones','Rancid','Shaolin monks','Screaming Trees','Psychotica'],
- 1997:['Orbital','Devo','The Prodigy','The Orb','Tool','Snoop Dogg','Tricky','Korn','James','Julian e Damian Marley','Failure']};
-const WA={'Soundgarden':'#4a6fb8','Pearl Jam':'#7d8f52','Alice in Chains':'#e3d14a','Screaming Trees':'#c08a2b'};
-fh('#h14','Il palco principale di Lollapalooza','Gruppi del main stage, 1991–1997 · a colori le band dello stato di Washington',[['#4a6fb8','Soundgarden'],['#7d8f52','Pearl Jam'],['#e3d14a','Alice in Chains'],['#c08a2b','Screaming Trees'],['#b5381f','Nirvana, ritirati','d']]);
-function f14(){const Ys=Object.keys(LOL),CW=124,X=i=>14+i*CW,T=58,RH=27;let o='';
- Ys.forEach((y,i)=>{const L=[...LOL[y]];if(y==='1994')L.unshift('Nirvana');const n=L.filter(b=>WA[b]).length;
-  o+=el('text',{x:X(i)+4,y:24,style:'font-family:Bebas Neue,sans-serif;font-size:24px;letter-spacing:.04em'},y)+el('text',{x:X(i)+60,y:24,style:'font-size:11px;opacity:.7'},n?'★ '+n:'—');
-  L.forEach((b,k)=>{const y0=T+k*RH,c=WA[b],nv=b==='Nirvana'&&y==='1994',t=b.length>17?b.slice(0,16)+'…':b;
-   o+='<g'+TA(nv?'Nirvana · annunciati come headliner, si ritirano il 4 aprile 1994':b+' · Lollapalooza '+y)+'><g class="pop" style="'+D(i*3+k,30)+'">'+el('rect',{x:X(i),y:y0,width:CW-10,height:RH-5,fill:c||(nv?'none':'currentColor'),'fill-opacity':c?1:nv?0:.08,stroke:nv?'#b5381f':'none','stroke-dasharray':nv?'4 3':'','stroke-width':1.5})+
-    el('text',{x:X(i)+6,y:y0+15,style:'font-size:11px;'+(c?'font-weight:700;fill:#141414':nv?'fill:#b5381f;font-weight:700':'opacity:.75')},esc(t))+'</g></g>'})});
- $('#f14').innerHTML=o}
-onView('#f14',f14);
-
-/* ===== SCROLLYTELLING ===== */
-const FIG={t5:i=>{if(s5!==i){s5=i;f5()}},t9:i=>{if(s9!==i){s9=i;f9();$('#k9').classList.remove('on')}},t10:i=>{if(s10!==i){s10=i;f10()}}};
-const stepObs=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;
- const st=e.target,all=[...st.parentNode.children],i=all.indexOf(st);all.forEach(x=>x.classList.toggle('on',x===st));
- const id=st.closest('.ch').id;FIG[id]&&FIG[id](i)}},{rootMargin:'-45% 0px -45% 0px'});
-$$('.step').forEach(s=>stepObs.observe(s));
-f2();f5();f9();f10();onScroll();
-}
+ /* 08 i dischi: tutte le uscite delle tabelle comuni */
+ if(dati){const S=FQ.storia(dati);S.calendario($('#tutte'),$('#tuCard'),{da:1988,a:2003,banda:[1991,1994],controlli:$('#tuCtl')});FQ.fonti(S.T)}
+ if(FQ.animazioni)FQ.animazioni({battito:60});
+});
 </script>
-<footer class="fq-foot" aria-label="Frequenze"><b>FREQUENZE</b><a href="../">Atlante</a><a href="../fonti/">Fonti</a><a href="../risorse/">Risorse</a><a href="../il-progetto/">Il progetto</a><a href="../chi-sono/">Chi sono</a><a href="https://design.frequenze.net/">Design system</a><span class="leg"><a href="../privacy/">Privacy</a><a href="../note-legali/">Note legali</a><a href="../crediti/">Crediti</a></span></footer>
 </body>
 </html>
