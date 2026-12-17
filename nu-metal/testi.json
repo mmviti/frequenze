@@ -1,0 +1,210 @@
+{
+ "capitoli": {
+  "sette-corde": {
+   "voce": "Sette corde",
+   "tk": "Track 01 · Il nu metal, 1993–2003",
+   "titolo": "Sette corde",
+   "sotto": "Da Bakersfield al disco più venduto del 2001 negli Stati Uniti: dieci anni di nu metal raccontati con i dati.",
+   "lede": "Nel 1993 a Bakersfield, in California, nascono i Korn: chitarre a sette corde accordate in basso, una sezione ritmica che pesta, testi cupi. Sono considerati i pionieri del nu metal. Fra il 1998 e il 2005 il genere porta al n. 1 della Billboard 200 album di Korn, Limp Bizkit, System of a Down, Linkin Park, Staind e Disturbed.",
+   "suggerimento": "Scorri o usa la scaletta · l'audio è spento, lo accendi dalla scaletta",
+   "kpi1": "copie di Chocolate Starfish dei Limp Bizkit nella prima settimana (2000)",
+   "kpi2": "album delle sei band al n. 1 negli Stati Uniti fra il 1998 e il 2005",
+   "kpi3": "musicisti nell'albero delle formazioni"
+  },
+  "la-radice-comune": {
+   "voce": "La radice comune",
+   "figure": {
+    "f-tree": {
+     "titolo": "Tre band su sei nascono da un gruppo precedente",
+     "sotto": "Una barra per ogni musicista e periodo · anni 1988–2026 · antenati e band di contorno in grigio",
+     "didascalia": "Fonti: pagine Wikipedia delle band e degli elenchi dei membri; NPR per il ritorno di Sam Rivers nel 2018. Gli anni di Sexart, Soil e L.A.P.D. non sono indicati dalle fonti: le barre tratteggiate sono stime da confermare."
+    }
+   },
+   "tk": "Track 02 · Formazioni 1988–2026",
+   "titolo": "La radice comune",
+   "kick": "Da L.A.P.D. e Sexart ai Korn, da House of Pain ai Limp Bizkit, da Grey Daze ai Linkin Park: le formazioni del nu metal, musicista per musicista.",
+   "lede": "Il nu metal non nasce in una sola città, ma le sue band si toccano: i Korn escono da L.A.P.D. e dai Sexart di Jonathan Davis e Ryan Shuck, che poi fonderà gli Orgy; DJ Lethal arriva nei Limp Bizkit da House of Pain; Chester Bennington canta nei Grey Daze di Phoenix prima dei Linkin Park."
+  },
+  "korn-bakersfield": {
+   "voce": "Korn, Bakersfield",
+   "figure": {
+    "f-korn": {
+     "titolo": "Dal n. 72 al n. 1 in quattro anni",
+     "sotto": "Picco nella Billboard 200 (pieno) e nella classifica britannica (vuoto) · scala logaritmica · album 1994–2005",
+     "didascalia": "Fonti: discografia dei Korn su Wikipedia (picchi Billboard e certificazioni RIAA), Official Charts. La RIAA non restituisce i Korn nella ricerca: certificazioni da confermare. Take a Look in the Mirror: la stessa pagina dice esordio n. 19 nel testo e picco n. 9 in tabella."
+    }
+   },
+   "tk": "Track 03 · Korn · Bakersfield, 1993–2003",
+   "titolo": "Korn, Bakersfield",
+   "kick": "Dal n. 72 dell'esordio prodotto da Ross Robinson al n. 1 di Follow the Leader (1998) e Issues (1999).",
+   "lede": "Il primo album dei Korn esce l'11 ottobre 1994 e arriva al massimo al n. 72 della Billboard 200, più di un anno dopo. Due anni più tardi Life Is Peachy esordisce al n. 3 con 106.000 copie; Follow the Leader è il primo n. 1, con 268.000 copie nella prima settimana."
+  },
+  "deftones-sacramento": {
+   "voce": "Deftones, Sacramento",
+   "figure": {
+    "f-def": {
+     "titolo": "Tre batteristi in cinque anni, poi Abe Cunningham dal 1993 a oggi",
+     "sotto": "Formazione e album dei Deftones · 1988–2026 · rombo = album con picco Billboard 200",
+     "didascalia": "Fonti: Wikipedia (Deftones, pagine degli album), database RIAA. Adrenaline non entra nella Billboard 200 (n. 23 nella Heatseekers) ma è disco di platino nel 2008."
+    }
+   },
+   "tk": "Track 04 · Deftones · Sacramento, 1988–2008",
+   "titolo": "Deftones, Sacramento",
+   "kick": "I più vecchi del gruppo, gli unici con lo stesso produttore per quattro album, i primi a uscire dal genere con White Pony (2000).",
+   "lede": "I Deftones nascono nel 1988, cinque anni prima dei Korn. Terry Date produce i loro primi quattro album; White Pony esordisce al n. 3 dietro Britney Spears ed Eminem e porta alla band il Grammy 2001 per la miglior interpretazione metal con Elite."
+  },
+  "limp-bizkit-jacksonville": {
+   "voce": "Limp Bizkit, Jacksonville",
+   "figure": {
+    "f-fw": {
+     "titolo": "Chocolate Starfish vende più di Meteora e Significant Other",
+     "sotto": "Copie vendute negli Stati Uniti nella prima settimana (Nielsen SoundScan) · album 1996–2005",
+     "didascalia": "Fonti: pagine Wikipedia degli album, che riportano i dati SoundScan da Billboard e MTV News; comunicato Sony per Hypnotize. Issues: 575.000 copie senza indicazione esplicita della prima settimana. Mancano Slipknot, Iowa e gli album dei Deftones prima del 1997."
+    }
+   },
+   "tk": "Track 05 · Limp Bizkit · Jacksonville, 1994–2003",
+   "titolo": "Limp Bizkit, Jacksonville",
+   "kick": "Da un demo fatto ascoltare al bassista dei Korn a 1.054.511 copie in una settimana: il record rock dell'era SoundScan.",
+   "lede": "Fred Durst porta i Korn a bere birra e farsi tatuare quando passano da Jacksonville, e convince Fieldy ad ascoltare un demo. I Korn li portano in tour. Tre anni dopo, Chocolate Starfish and the Hot Dog Flavored Water vende 1.054.511 copie nella prima settimana, circa 400.000 il primo giorno."
+  },
+  "system-of-a-down-glendale": {
+   "voce": "System of a Down, Glendale",
+   "figure": {
+    "f-n1": {
+     "sotto": "Album nu metal al n. 1 della Billboard 200, per data di uscita · 1998–2005 · una riga per band",
+     "didascalia": "Fonti: discografie Wikipedia (picchi Billboard 200), pagina di Toxicity (articolo Billboard del 13/9/2001), comunicato Sony del 30/11/2005."
+    }
+   },
+   "tk": "Track 06 · System of a Down · Glendale, 1994–2006",
+   "titolo": "System of a Down, Glendale",
+   "kick": "Toxicity esce il 4 settembre 2001 e Billboard lo annuncia al n. 1 il 13 settembre; nel 2005 Mezmerize e Hypnotize esordiscono entrambi in vetta.",
+   "lede": "I System of a Down, figli della diaspora armena di Los Angeles, firmano con la American di Rick Rubin dopo un concerto al Roxy il 12 settembre 1997. Il primo album si ferma al n. 124; Toxicity vende circa 220.000 copie nella prima settimana. Nel 2005 sono la prima band a esordire due volte al n. 1 con album di inediti nello stesso anno."
+  },
+  "la-scena": {
+   "voce": "La scena",
+   "tk": "Track 07 · Studi, produttori e tour · 1994–2001",
+   "titolo": "La scena",
+   "kick": "Due studi e quattro produttori: Indigo Ranch a Malibu, NRG a North Hollywood, Ross Robinson, Terry Date, Rick Rubin e Don Gilmore.",
+   "lede": "Una scena senza città ha comunque i suoi luoghi: allo studio Indigo Ranch di Malibu Ross Robinson registra Korn, Life Is Peachy, Three Dollar Bill, Y'all e Slipknot; all'NRG di North Hollywood passano Follow the Leader, Significant Other, Chocolate Starfish, Hybrid Theory e Meteora.",
+   "didascalia": "Costa da Natural Earth; posizioni approssimate al centro della città o del quartiere."
+  },
+  "i-dischi": {
+   "voce": "I dischi",
+   "figure": {
+    "f-tutte": {
+     "titolo": "Tutti gli album",
+     "sotto": "Album per band e data · 1994–2024 · banda chiara: 1998–2003",
+     "didascalia": "Fonti: pagine Wikipedia degli album e discografie delle band."
+    },
+    "f-mx": {
+     "titolo": "Ross Robinson firma i primi album di Korn, Limp Bizkit e Slipknot",
+     "sotto": "Produttori × album · 1994–2004 · un quadrato per ogni credito",
+     "didascalia": "Fonti: infobox delle pagine Wikipedia degli album. Le band sono quasi sempre coprodottrici: non sono mostrate."
+    },
+    "f-tour": {
+     "titolo": "Family Values, Woodstock '99, Family Values: tre tour in tre anni",
+     "sotto": "Tour e festival con le sei band · 1998–2001",
+     "didascalia": "Fonti: Wikipedia (Family Values Tour, Woodstock '99). Date del Family Values 1998 non indicate dalla fonte: barra tratteggiata."
+    }
+   },
+   "tk": "Track 08 · Tutti gli album · 1994–2024",
+   "titolo": "I dischi",
+   "kick": "Trentanove album delle sei band: quasi tutti registrati fra Malibu, North Hollywood e Hollywood, con quattro produttori.",
+   "lede": "Ogni riga è una band, ogni segno un album. Sotto, chi li produce e i tour che tengono insieme la scena fra il 1998 e il 2001."
+  },
+  "slipknot-des-moines": {
+   "voce": "Slipknot, Des Moines",
+   "figure": {
+    "f-sk": {
+     "titolo": "Dal 1999 al 2010 i nove numeri restano agli stessi nove",
+     "sotto": "Chi occupa ogni numero degli Slipknot · 1995–2026 · fuori numero: i membri senza numero",
+     "didascalia": "Fonte: Wikipedia, elenco dei membri degli Slipknot. Paul Gray (#2) muore nel 2010; Joey Jordison (#1) è licenziato nel 2013 e muore nel 2021."
+    }
+   },
+   "tk": "Track 09 · Slipknot · Des Moines, 1995–2026",
+   "titolo": "Slipknot, Des Moines",
+   "kick": "Nove persone numerate da 0 a 8: chi ha occupato ogni numero, anno per anno.",
+   "lede": "Gli Slipknot nascono nel 1995 in Iowa, lontani dalla California. Il primo album, prodotto da Ross Robinson all'Indigo Ranch come quello dei Korn, diventa nel 2000 il primo disco di platino nella storia della Roadrunner. Iowa (2001) arriva al n. 1 nel Regno Unito."
+  },
+  "linkin-park-agoura-hills": {
+   "voce": "Linkin Park, Agoura Hills",
+   "figure": {
+    "f-wk": {
+     "titolo": "Hybrid Theory: 215 settimane, più di Meteora, Chocolate Starfish e Toxicity messi insieme",
+     "sotto": "Settimane nella classifica album britannica (Official Charts) · album 1996–2007",
+     "didascalia": "Fonte: Official Charts, pagine artista. Alcuni album non entrano nella top 100 britannica (Korn 1994, System of a Down 1998 fino al 2025, Adrenaline)."
+    }
+   },
+   "tk": "Track 10 · Linkin Park · Agoura Hills, 1996–2003",
+   "titolo": "Linkin Park, Agoura Hills",
+   "kick": "Hybrid Theory esordisce al n. 16 con 50.000 copie, diventa l'album più venduto del 2001 negli Stati Uniti e resta 215 settimane nella classifica britannica.",
+   "lede": "Gli Xero diventano Hybrid Theory quando entra Chester Bennington, nel marzo 1999, e Linkin Park su consiglio della Warner. L'esordio parte piano: n. 16 e 50.000 copie. Nel 2001 ne vende 4,8 milioni negli Stati Uniti; arriva al n. 2 solo nel 2002."
+  },
+  "le-perdite": {
+   "voce": "Le perdite",
+   "figure": {
+    "f-loss": {
+     "titolo": "Le morti per oppioidi sintetici crescono di 57 volte dal 2002 al 2022",
+     "sotto": "Morti per overdose di oppioidi sintetici diversi dal metadone negli Stati Uniti, all'anno · 1993–2024 · croci: musicisti delle sei band, per causa ufficiale",
+     "didascalia": "Fonti: NCHS Data Brief 491 (2002–2022) e 549 (2023–2024), CDC; pagine Wikipedia dei musicisti; Complex per Sam Rivers. La serie comprende fentanyl, suoi analoghi e tramadolo."
+    }
+   },
+   "tk": "Track 11 · Le perdite · 2008–2025",
+   "titolo": "Le perdite",
+   "kick": "Chi Cheng, Paul Gray, Chester Bennington, Joey Jordison e Sam Rivers: cinque musicisti delle sei band morti fra il 2010 e il 2025.",
+   "lede": "Paul Gray degli Slipknot muore nel 2010 per un'overdose accidentale di morfina e fentanyl, negli anni in cui gli oppioidi sintetici cominciano a crescere negli Stati Uniti. Joey Jordison e Sam Rivers muoiono di malattia, senza che sia stata pubblicata una causa ufficiale.",
+   "aiuto": "Se stai attraversando un momento difficile, non sei da solo: in Italia Telefono Amico risponde al <a href=\"tel:+390223272327\">02 2327 2327</a> tutti i giorni dalle 9 alle 24 (<a href=\"https://www.telefonoamico.it/\">telefonoamico.it</a>). In caso di pericolo immediato chiama il 112."
+  },
+  "quello-che-resta": {
+   "voce": "Quello che resta",
+   "figure": {
+    "f-bub": {
+     "titolo": "Dal 1998 al 2003 quasi ogni bolla grande sta sopra il n. 5",
+     "sotto": "Anno di uscita × picco Billboard 200 (scala log) · area ∝ multipli di platino RIAA (Oro = 0,5, Diamante = 10)",
+     "didascalia": "Fonti: discografie Wikipedia, database RIAA. Adrenaline non è nella Billboard 200 e manca dal grafico."
+    }
+   },
+   "tk": "Track 12 · Dopo il 2003",
+   "titolo": "Quello che resta",
+   "kick": "Dopo il 2003 le sei band prendono strade diverse: pause, cambi di formazione, ritorni al n. 1.",
+   "lede": "I System of a Down vanno in pausa nel 2006, i Korn perdono Head nel 2005 e Silveria nel 2006, i Linkin Park tornano nel 2024 con una nuova voce. Qui il picco di ogni album nella Billboard 200 fino al 2007: dopo il 2003 System of a Down, Slipknot e Linkin Park tornano al n. 1 o al n. 2.",
+   "citazione": "«The last big movement was us. Other bands helped along the way, but we spearheaded that whole thing.»",
+   "citazione_fonte": "Jonathan Davis dei Korn in un'intervista a <a href=\"https://www.kerrang.com/amp/korns-jonathan-davis-on-nu-metal-the-last-big-movement-was-us\">Kerrang!</a> (2019). In italiano: «L'ultimo grande movimento siamo stati noi. Altre band hanno aiutato, ma quella cosa l'abbiamo guidata noi».",
+   "didascalia": "Fonti: discografie Wikipedia e database RIAA. Fascia azzurra = 1993–2003."
+  },
+  "fonti": {
+   "voce": "Fonti",
+   "titolo": "Fonti",
+   "lede": "Dati raccolti il 6 dicembre 2026, pubblicati in <a href=\"https://github.com/mmviti/frequenze-dati/tree/main/generi/nu-metal\">frequenze-dati</a>. Le illustrazioni sono disegnate per Frequenze. Discordanze trovate:",
+   "lede2": "Ancora da raccogliere:"
+  }
+ },
+ "passi": {
+  "la-scena": [
+   {
+    "t": "Sei città, tre stati · 1988–1996",
+    "p": "Le sei band nascono in sei città diverse: quattro in California, una in Florida, una in Iowa."
+   },
+   {
+    "t": "Los Angeles: due band e quattro studi · 1994–2003",
+    "p": "Glendale e Agoura Hills, dove nascono System of a Down e Linkin Park, stanno a meno di 50 km dagli studi dove si registra gran parte del genere."
+   },
+   {
+    "t": "Malibu: Indigo Ranch · 1994–1999",
+    "p": "Ross Robinson registra qui <i>Korn</i>, <i>Life Is Peachy</i>, <i>Three Dollar Bill, Y'all</i> e <i>Slipknot</i>."
+   },
+   {
+    "t": "North Hollywood: NRG · 1998–2003",
+    "p": "<i>Follow the Leader</i>, <i>Significant Other</i>, <i>Chocolate Starfish</i>, <i>Results May Vary</i>, <i>Hybrid Theory</i> e <i>Meteora</i>."
+   },
+   {
+    "t": "Hollywood: Cello · 2001–2002",
+    "p": "Rick Rubin e Daron Malakian registrano <i>Toxicity</i> e <i>Steal This Album!</i>."
+   },
+   {
+    "t": "Rome, New York: Woodstock '99 · 22–25 luglio 1999",
+    "p": "Korn e Limp Bizkit suonano davanti a una folla stimata fra 220.000 e 400.000 persone. Durante e dopo il concerto dei Limp Bizkit scoppiano violenze; nei giorni seguenti vengono denunciate diverse aggressioni sessuali."
+   }
+  ]
+ }
+}
