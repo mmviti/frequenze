@@ -126,6 +126,7 @@ def main():
             "name": "github",
             "repo": "mmviti/frequenze",
             "branch": "main",
+            "auth_methods": ["token"],
             "commit_messages": {"update": "Testi aggiornati dal CMS: {{path}}"},
         },
         "site_url": "https://frequenze.net",
