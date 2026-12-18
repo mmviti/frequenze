@@ -1,0 +1,2627 @@
+# Generato da strumenti/cms.py: non modificare a mano.
+# Sveltia CMS, https://sveltiacms.app/
+backend:
+  name: github
+  repo: mmviti/frequenze
+  branch: main
+  commit_messages:
+    update: 'Testi aggiornati dal CMS: {{path}}'
+site_url: https://frequenze.net
+display_url: https://frequenze.net
+media_folder: comune/caricamenti
+public_folder: /comune/caricamenti
+output:
+  json:
+    indent_style: space
+    indent_size: 1
+collections:
+- name: storie
+  label: Testi delle storie
+  label_singular: Storia
+  description: Titoli, capitoli, didascalie dei grafici e passi delle mappe delle storie sullo scheletro
+    fisso. Si salva direttamente sul sito pubblicato.
+  editor:
+    preview: false
+  files:
+  - name: grunge
+    label: Rumore di fondo (grunge)
+    file: grunge/testi.json
+    format: json
+    fields:
+    - name: capitoli
+      label: Capitoli
+      widget: object
+      collapsed: false
+      fields:
+      - name: rumore-di-fondo
+        label: 01 · Rumore di fondo
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: sotto
+          label: Sottotitolo
+          widget: string
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+        - name: kpi1
+          label: Numero 1, spiegazione
+          widget: string
+          required: false
+        - name: kpi2
+          label: Numero 2, spiegazione
+          widget: string
+          required: false
+        - name: kpi3
+          label: Numero 3, spiegazione
+          widget: string
+          required: false
+        - name: suggerimento
+          label: Suggerimento
+          widget: string
+          required: false
+      - name: la-radice-comune
+        label: 02 · La radice comune
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: string
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+        - name: mudhoney_kick
+          label: Mudhoney kick
+          widget: string
+          required: false
+        - name: mudhoney_lede
+          label: Mudhoney lede
+          widget: text
+          required: false
+        - name: mlb_kick
+          label: Mlb kick
+          widget: string
+          required: false
+        - name: mlb_lede
+          label: Mlb lede
+          widget: text
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: h2
+            label: Grafico h2
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: string
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+          - name: h3
+            label: Grafico h3
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: string
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+          - name: h4
+            label: Grafico h4
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: string
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+        - name: lede2
+          label: Testo (secondo paragrafo)
+          widget: text
+          required: false
+        - name: mudhoney_lede2
+          label: Mudhoney lede2
+          widget: text
+          required: false
+        - name: mlb_lede2
+          label: Mlb lede2
+          widget: text
+          required: false
+      - name: da-aberdeen-al-numero-1
+        label: 03 · Nirvana
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: string
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+        - name: lede2
+          label: Testo (secondo paragrafo)
+          widget: text
+          required: false
+      - name: la-prima-settimana
+        label: 04 · Pearl Jam
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: string
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+        - name: cifra
+          label: Cifra
+          widget: string
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: h6
+            label: Grafico h6
+            widget: object
+            collapsed: true
+            fields:
+            - name: didascalia
+              label: Didascalia
+              widget: string
+              required: false
+          - name: h6b
+            label: Grafico h6b
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: string
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: string
+              required: false
+        - name: lede2
+          label: Testo (secondo paragrafo)
+          widget: text
+          required: false
+      - name: la-salita
+        label: 05 · Soundgarden
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: string
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: h7
+            label: Grafico h7
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: text
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+        - name: lede2
+          label: Testo (secondo paragrafo)
+          widget: text
+          required: false
+      - name: il-lato-piu-scuro
+        label: 06 · Alice in Chains
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: string
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: h8
+            label: Grafico h8
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: text
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+        - name: lede2
+          label: Testo (secondo paragrafo)
+          widget: text
+          required: false
+      - name: una-citta-sotto-la-pioggia
+        label: 07 · La scena
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: string
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+        - name: lede2
+          label: Testo (secondo paragrafo)
+          widget: text
+          required: false
+      - name: i-dischi
+        label: 08 · I dischi
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: text
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: f-tutte
+            label: Grafico f-tutte
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: string
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: string
+              required: false
+          - name: h13
+            label: Grafico h13
+            widget: object
+            collapsed: true
+            fields:
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+      - name: dieci-mesi
+        label: 09 · Il 1991
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: text
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: h12
+            label: Grafico h12
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: string
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+      - name: dal-garage-al-festival
+        label: 10 · Lollapalooza
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: string
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: h14
+            label: Grafico h14
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: string
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+      - name: le-perdite
+        label: 11 · Le perdite
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: string
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: h10
+            label: Grafico h10
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: string
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+        - name: lede2
+          label: Testo (secondo paragrafo)
+          widget: text
+          required: false
+      - name: quello-che-resta
+        label: 12 · Quello che resta
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: text
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: h11
+            label: Grafico h11
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: string
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+        - name: chiusura
+          label: Chiusura
+          widget: string
+          required: false
+        - name: lede2
+          label: Testo (secondo paragrafo)
+          widget: text
+          required: false
+      - name: fonti
+        label: 13 · Fonti
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+        - name: lede2
+          label: Testo (secondo paragrafo)
+          widget: string
+          required: false
+    - name: passi
+      label: Passi delle mappe
+      widget: object
+      collapsed: true
+      fields:
+      - name: da-aberdeen-al-numero-1
+        label: 'Passi della mappa: da-aberdeen-al-numero-1'
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{t}}'
+        fields:
+        - name: t
+          label: Titolo del passo
+          widget: string
+          required: false
+        - name: p
+          label: Testo del passo
+          widget: text
+          required: false
+      - name: una-citta-sotto-la-pioggia
+        label: 'Passi della mappa: una-citta-sotto-la-pioggia'
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{t}}'
+        fields:
+        - name: t
+          label: Titolo del passo
+          widget: string
+          required: false
+        - name: p
+          label: Testo del passo
+          widget: text
+          required: false
+      - name: le-perdite
+        label: 'Passi della mappa: le-perdite'
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{t}}'
+        fields:
+        - name: t
+          label: Titolo del passo
+          widget: string
+          required: false
+        - name: p
+          label: Testo del passo
+          widget: text
+          required: false
+  - name: nu-metal
+    label: Sette corde (nu-metal)
+    file: nu-metal/testi.json
+    format: json
+    fields:
+    - name: capitoli
+      label: Capitoli
+      widget: object
+      collapsed: false
+      fields:
+      - name: sette-corde
+        label: 01 · Sette corde
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: sotto
+          label: Sottotitolo
+          widget: text
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+        - name: suggerimento
+          label: Suggerimento
+          widget: string
+          required: false
+        - name: kpi1
+          label: Numero 1, spiegazione
+          widget: string
+          required: false
+        - name: kpi2
+          label: Numero 2, spiegazione
+          widget: string
+          required: false
+        - name: kpi3
+          label: Numero 3, spiegazione
+          widget: string
+          required: false
+      - name: la-radice-comune
+        label: 02 · La radice comune
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: f-tree
+            label: Grafico f-tree
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: text
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: text
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+      - name: korn-bakersfield
+        label: 03 · Korn, Bakersfield
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: f-korn
+            label: Grafico f-korn
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: text
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: text
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+      - name: deftones-sacramento
+        label: 04 · Deftones, Sacramento
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: f-def
+            label: Grafico f-def
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: string
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: text
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+      - name: limp-bizkit-jacksonville
+        label: 05 · Limp Bizkit, Jacksonville
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: f-fw
+            label: Grafico f-fw
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: text
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: text
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+      - name: system-of-a-down-glendale
+        label: 06 · System of a Down, Glendale
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: f-n1
+            label: Grafico f-n1
+            widget: object
+            collapsed: true
+            fields:
+            - name: sotto
+              label: Sottotitolo
+              widget: text
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: text
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+      - name: la-scena
+        label: 07 · La scena
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: text
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+        - name: didascalia
+          label: Didascalia
+          widget: string
+          required: false
+      - name: i-dischi
+        label: 08 · I dischi
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: f-tutte
+            label: Grafico f-tutte
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: string
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: string
+              required: false
+          - name: f-mx
+            label: Grafico f-mx
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: string
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+          - name: f-tour
+            label: Grafico f-tour
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: string
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: text
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+      - name: slipknot-des-moines
+        label: 09 · Slipknot, Des Moines
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: f-sk
+            label: Grafico f-sk
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: string
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: string
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+      - name: linkin-park-agoura-hills
+        label: 10 · Linkin Park, Agoura Hills
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: f-wk
+            label: Grafico f-wk
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: string
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: text
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+      - name: le-perdite
+        label: 11 · Le perdite
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: f-loss
+            label: Grafico f-loss
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: text
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: text
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+        - name: aiuto
+          label: Aiuto
+          widget: text
+          required: false
+      - name: quello-che-resta
+        label: 12 · Quello che resta
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: f-bub
+            label: Grafico f-bub
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: text
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: text
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+        - name: citazione
+          label: Citazione
+          widget: text
+          required: false
+        - name: citazione_fonte
+          label: Fonte della citazione
+          widget: text
+          required: false
+        - name: didascalia
+          label: Didascalia
+          widget: string
+          required: false
+      - name: fonti
+        label: 13 · Fonti
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+        - name: lede2
+          label: Testo (secondo paragrafo)
+          widget: string
+          required: false
+    - name: passi
+      label: Passi delle mappe
+      widget: object
+      collapsed: true
+      fields:
+      - name: la-scena
+        label: 'Passi della mappa: la-scena'
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{t}}'
+        fields:
+        - name: t
+          label: Titolo del passo
+          widget: string
+          required: false
+        - name: p
+          label: Testo del passo
+          widget: text
+          required: false
+  - name: punk
+    label: Fuori registro (punk)
+    file: punk/testi.json
+    format: json
+    fields:
+    - name: capitoli
+      label: Capitoli
+      widget: object
+      collapsed: false
+      fields:
+      - name: fuori-registro
+        label: 01 · Fuori registro
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: sotto
+          label: Sottotitolo
+          widget: text
+          required: false
+        - name: suggerimento
+          label: Suggerimento
+          widget: string
+          required: false
+        - name: kpi1
+          label: Numero 1, spiegazione
+          widget: string
+          required: false
+        - name: kpi2
+          label: Numero 2, spiegazione
+          widget: string
+          required: false
+        - name: kpi3
+          label: Numero 3, spiegazione
+          widget: string
+          required: false
+      - name: la-radice-comune
+        label: 02 · La radice comune
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: f-tree
+            label: Grafico f-tree
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: string
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: text
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: text
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+      - name: ramones
+        label: 03 · Ramones
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: f-dur
+            label: Grafico f-dur
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: text
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: text
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+      - name: patti-smith-e-television
+        label: 04 · Patti Smith e Television
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: f-tl
+            label: Grafico f-tl
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: string
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: text
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+      - name: sex-pistols
+        label: 05 · Sex Pistols
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: f-cal
+            label: Grafico f-cal
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: string
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: text
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+      - name: the-clash
+        label: 06 · The Clash
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: f-clash
+            label: Grafico f-clash
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: string
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: text
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+      - name: la-scena
+        label: 07 · La scena
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: f-glue
+            label: Grafico f-glue
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: text
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: text
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+        - name: didascalia
+          label: Didascalia
+          widget: text
+          required: false
+        - name: didascalia2
+          label: Seconda didascalia
+          widget: text
+          required: false
+      - name: i-dischi
+        label: 08 · I dischi
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: f-tutte
+            label: Grafico f-tutte
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: string
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: string
+              required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: text
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+      - name: l-atlantico
+        label: 09 · L'Atlantico
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: f-slope
+            label: Grafico f-slope
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: text
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: text
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+          - name: f-rotte
+            label: Grafico f-rotte
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: string
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: text
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: text
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+      - name: quanto-dura-un-esplosione
+        label: 10 · Quanto dura un'esplosione
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: f-life
+            label: Grafico f-life
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: text
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: text
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+      - name: le-perdite
+        label: 11 · Le perdite
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: f-loss
+            label: Grafico f-loss
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: text
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: text
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+      - name: quello-che-resta
+        label: 12 · Quello che resta
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: text
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+        - name: citazione
+          label: Citazione
+          widget: string
+          required: false
+        - name: citazione_fonte
+          label: Fonte della citazione
+          widget: text
+          required: false
+        - name: didascalia
+          label: Didascalia
+          widget: text
+          required: false
+      - name: fonti
+        label: 13 · Fonti
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+        - name: lede2
+          label: Testo (secondo paragrafo)
+          widget: string
+          required: false
+    - name: passi
+      label: Passi delle mappe
+      widget: object
+      collapsed: true
+      fields:
+      - name: nyc
+        label: 'Passi della mappa: nyc'
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{t}}'
+        fields:
+        - name: t
+          label: Titolo del passo
+          widget: string
+          required: false
+        - name: p
+          label: Testo del passo
+          widget: string
+          required: false
+      - name: londra
+        label: 'Passi della mappa: londra'
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{t}}'
+        fields:
+        - name: t
+          label: Titolo del passo
+          widget: string
+          required: false
+        - name: p
+          label: Testo del passo
+          widget: text
+          required: false
+  - name: ska-reggae
+    label: Riddim (ska-reggae)
+    file: ska-reggae/testi.json
+    format: json
+    fields:
+    - name: capitoli
+      label: Capitoli
+      widget: object
+      collapsed: false
+      fields:
+      - name: riddim
+        label: 01 · Riddim
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: sotto
+          label: Sottotitolo
+          widget: text
+          required: false
+        - name: suggerimento
+          label: Suggerimento
+          widget: text
+          required: false
+        - name: kpi1
+          label: Numero 1, spiegazione
+          widget: string
+          required: false
+        - name: kpi2
+          label: Numero 2, spiegazione
+          widget: string
+          required: false
+        - name: kpi3
+          label: Numero 3, spiegazione
+          widget: string
+          required: false
+      - name: la-radice-comune
+        label: 02 · La radice comune
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: f-tree
+            label: Grafico f-tree
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: string
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: text
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+      - name: lo-ska
+        label: 03 · Lo ska
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: f-sing
+            label: Grafico f-sing
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: string
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: text
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+      - name: rocksteady-e-leslie-kong
+        label: 04 · Rocksteady e Leslie Kong
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: f-kong
+            label: Grafico f-kong
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: string
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: text
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+      - name: the-wailers
+        label: 05 · The Wailers
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: f-wail
+            label: Grafico f-wail
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: string
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: text
+          required: false
+      - name: dopo-i-wailers
+        label: 06 · Dopo i Wailers
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: f-solo
+            label: Grafico f-solo
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: string
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: string
+              required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: text
+          required: false
+      - name: sound-system-e-studi
+        label: 07 · La scena
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: f-map
+            label: Grafico f-map
+            widget: object
+            collapsed: true
+            fields:
+            - name: sotto
+              label: Sottotitolo
+              widget: string
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: text
+          required: false
+      - name: i-dischi
+        label: 08 · I dischi
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: f-tutte
+            label: Grafico f-tutte
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: string
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+          - name: f-bub
+            label: Grafico f-bub
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: string
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: text
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+      - name: roots-reggae
+        label: 09 · Roots
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: f-roots
+            label: Grafico f-roots
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: string
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: text
+          required: false
+      - name: kingston-1976-1980
+        label: 10 · Kingston 1976–1980
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: f-hom
+            label: Grafico f-hom
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: string
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: text
+          required: false
+      - name: le-perdite
+        label: 11 · Le perdite
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: f-dead
+            label: Grafico f-dead
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: string
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: text
+          required: false
+      - name: quello-che-resta
+        label: 12 · Quello che resta
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: figure
+          label: Grafici
+          widget: object
+          collapsed: true
+          fields:
+          - name: f-weeks
+            label: Grafico f-weeks
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: string
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: text
+              required: false
+          - name: f-n1
+            label: Grafico f-n1
+            widget: object
+            collapsed: true
+            fields:
+            - name: titolo
+              label: Titolo
+              widget: string
+              required: false
+            - name: sotto
+              label: Sottotitolo
+              widget: string
+              required: false
+            - name: didascalia
+              label: Didascalia
+              widget: string
+              required: false
+        - name: tk
+          label: Traccia (occhiello)
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: kick
+          label: Occhiello
+          widget: text
+          required: false
+        - name: chiusura
+          label: Chiusura
+          widget: text
+          required: false
+        - name: chiusura_fonte
+          label: Fonte della chiusura
+          widget: string
+          required: false
+      - name: fonti
+        label: 13 · Fonti
+        widget: object
+        collapsed: true
+        fields:
+        - name: voce
+          label: Voce nella scaletta
+          widget: string
+          required: false
+        - name: titolo
+          label: Titolo
+          widget: string
+          required: false
+        - name: lede
+          label: Testo
+          widget: text
+          required: false
+        - name: lede2
+          label: Testo (secondo paragrafo)
+          widget: string
+          required: false
+    - name: passi
+      label: Passi delle mappe
+      widget: object
+      collapsed: true
+      fields:
+      - name: sound-system-e-studi
+        label: 'Passi della mappa: sound-system-e-studi'
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{t}}'
+        fields:
+        - name: d
+          label: Data
+          widget: string
+          required: false
+        - name: t
+          label: Titolo del passo
+          widget: string
+          required: false
+        - name: p
+          label: Testo del passo
+          widget: text
+          required: false

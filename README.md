@@ -15,3 +15,9 @@ I dati verificati, con lo stesso schema per tutti i generi, stanno nel repo [fre
 Parti comuni (footer, scaletta, cornice dei grafici, tooltip, helper SVG) nel [design system](https://design.frequenze.net/) (`base/v1/`): vedi `comune/LEGGIMI.md`. Le librerie esterne (d3, Observable Plot, Scrollama) sono copiate in `/comune/vendor/` con le loro licenze, così le pagine non dipendono da un CDN.
 
 Pagine statiche, nessuna build: si pubblicano con GitHub Pages dal branch principale.
+
+## Redazione (Sveltia CMS)
+
+I testi delle storie sullo scheletro fisso (`<storia>/testi.json`) si modificano da [frequenze.net/admin/](https://frequenze.net/admin/) con [Sveltia CMS](https://sveltiacms.app/): niente server, accesso con «Sign In Using Access Token» e un token GitHub (fine-grained, solo il repo `mmviti/frequenze`, permesso *Contents: read and write*). Ogni salvataggio è un commit su `main`, online dopo il deploy di GitHub Pages.
+
+`admin/config.yml` si genera da `strumenti/cms.py` leggendo i `testi.json`: quando una storia nuova ottiene il suo `testi.json` o cambiano le chiavi, rilanciare `python3 strumenti/cms.py`.
